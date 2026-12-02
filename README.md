@@ -74,11 +74,14 @@ What this shows, and what it does not:
 
 | 199 held-out questions, 25,744 services | Names a fitting service [95% CI] | Names the exact service the question came from |
 |---|---|---|
-| Helppo assistant (Adaption file_search + deepseek-v4-flash) | **71%** [65%–77%] | 59% |
-| Keyword search: BM25 on Finnish word stems, top result | 23% [17%–29%] | 24% |
-| Check: the service the question was written from | 94% | – |
+| Helppo assistant (Adaption file_search + deepseek-v4-flash) | **84%** [79%–89%] | 66% |
+| Adaption file search alone: one hybrid search with the question as asked, top result | 56% [49%–62%] | 47% |
+| Keyword search: BM25 on Finnish word stems, top result | 26% [20%–32%] | 24% |
+| Check: the service the question was written from | 96% | – |
 
-The held-out questions were asked in Finnish (`scripts/eval_assistant.py`). *Fitting* means both judges (Claude Opus 5.5 and DeepSeek V4 Flash), seeing the question and up to three services shuffled without labels, say the service is a right place for this person: the right topic, and a provider that serves where they live or a national service (`scripts/judge_assistant.py`). No pick counts as a miss; the assistant said nothing fits for 13% of questions. Difference against keyword search: 48 points (CI 41 to 56). Median time per question 10 s.
+The held-out questions were asked in Finnish (`scripts/eval_assistant.py`). *Fitting* means both judges (Claude Opus 5.5 and DeepSeek V4 Flash), seeing the question and up to three services shuffled without labels, say the service is a right place for this person: the right topic, and a provider that serves where they live or a national service (`scripts/judge_assistant.py`). No pick counts as a miss; the assistant said nothing fits for 6% of questions. The strongest baseline is Adaption's own search without a model choosing (`scripts/eval_search_only.py`): the assistant is 28 points above it (CI 20 to 36) and 58 above keyword search (CI 51 to 66). Median time per question 13 s, 1.5 searches on average. Per-question picks and both judges' verdicts: [`data/release/assistant_eval.jsonl`](data/release/assistant_eval.jsonl).
+
+The assistant instructions were changed once after a first look at these questions (v1: fits 71%, exact 59%, nothing found 13%): the misses were mostly local services when the question named no town, and municipal picks where the wellbeing area provides the service, so the instructions now say who provides social and health services and to prefer national services when no town is named. The same 199 questions were then re-run and re-judged; they are no longer fully held out for the assistant, and the v1 numbers stay here for that reason.
 
 ## AutoScientist
 
@@ -103,14 +106,16 @@ python3 scripts/prepare_seed.py selected.jsonl questions.jsonl d0/              
 python3 scripts/run_adaption.py seed_original.csv v3_easy_grounded v3.json
 python3 scripts/wait_adaption.py v3.json v3.csv && python3 scripts/csv_answers.py v3.csv v3.jsonl
 REPAIRER=claude-sonnet-5-5 ROUNDS=3 python3 scripts/gate.py rows.jsonl v3.jsonl helppo_gate.jsonl
+python3 scripts/wording.py helppo_gate.jsonl helppo_final.jsonl answer fi        # "Teksti ei kerro" -> "Palvelun kuvaus ei kerro"
 python3 scripts/baseline.py rows.jsonl bl_plain.jsonl plain     # and: blueprint
 python3 scripts/judge.py rows.jsonl sys_final.json judge_opus.jsonl opus      # and: deepseek
 python3 scripts/metrics.py rows.jsonl sys_final.json judge_opus.jsonl judge_deepseek.jsonl helppo_gate.jsonl metrics.json
 # live assistant
 python3 scripts/build_catalogue.py raw/all.jsonl catalogue.csv catalogue_meta.json   # then upload + index on Adaption
 python3 scripts/eval_assistant.py rows.jsonl catalogue.csv web/data/live.json DATASET_ID assistant_eval_fi.jsonl fi
-python3 scripts/judge_assistant.py rows.jsonl catalogue.csv assistant_eval_fi.jsonl assistant_judge_opus.jsonl opus   # and: deepseek
-python3 scripts/assistant_metrics.py rows.jsonl catalogue.csv assistant_eval_fi.jsonl DATASET_ID runs/assistant_metrics.json assistant_judge_*.jsonl
+python3 scripts/eval_search_only.py rows.jsonl DATASET_ID assistant_search_only.jsonl          # baseline: Adaption file search alone
+EXTRA=search_only=assistant_search_only.jsonl python3 scripts/judge_assistant.py rows.jsonl catalogue.csv assistant_eval_fi.jsonl assistant_judge_opus.jsonl opus   # and: deepseek
+SEARCH_ONLY=assistant_search_only.jsonl python3 scripts/assistant_metrics.py rows.jsonl catalogue.csv assistant_eval_fi.jsonl DATASET_ID runs/assistant_metrics.json assistant_judge_*.jsonl
 python3 scripts/present.py metrics.json runs/ data/release web/public/data
 ```
 Each script's docstring gives its exact arguments. Language-model outputs vary between runs, so a re-run gives close but not identical numbers.

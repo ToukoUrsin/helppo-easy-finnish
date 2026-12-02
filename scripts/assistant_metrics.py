@@ -3,6 +3,7 @@ Exact match: the assistant names the very service the question was written from 
 provider counts as a miss). Baselines: BM25 on words (recorded by eval_assistant.py) and BM25 on Finnish Snowball stems.
 Fits (if judge files are given): both blind judges (scripts/judge_assistant.py) say the named service is a right place
 for this person; no pick counts as no.
+SEARCH_ONLY env: output of scripts/eval_search_only.py (exact-match baseline); judge files with a search_only key add it to fits.
 Usage: python3 scripts/assistant_metrics.py ROWS_JSONL CATALOGUE_CSV EVAL_JSONL DATASET_ID OUT_JSON [JUDGE_JSONL ...]"""
 import json, sys, os, re, random, statistics as st
 sys.path.insert(0, os.path.dirname(__file__))
@@ -39,6 +40,11 @@ if jfiles:
     both = lambda k: [float(all(J[j][i][k] for j in J)) for i in ids]
     res["fits"] = {"judges": sorted(J), "n": len(ids), "assistant": ci(both("assistant")), "bm25_stem_top1": ci(both("bm25")),
                    "written_from_service": ci(both("gold")), "diff_vs_bm25": ci([a - b for a, b in zip(both("assistant"), both("bm25"))]),
-                   "by_judge": {j: {k: st.mean(float(bool(J[j][i][k])) for i in ids) for k in ("assistant", "bm25", "gold")} for j in J}}
+                   "by_judge": {j: {k: st.mean(float(bool(J[j][i][k])) for i in ids) for k in ("assistant", "bm25", "gold") + (("search_only",) if all("search_only" in J[j][i] for j in J for i in ids) else ())} for j in J}}
+    if ids and all("search_only" in J[j][i] for j in J for i in ids):  # Adaption file_search alone: one search with the question as asked, top result
+        res["fits"]["search_only"] = ci(both("search_only")); res["fits"]["diff_vs_search_only"] = ci([a - b for a, b in zip(both("assistant"), both("search_only"))])
+if os.environ.get("SEARCH_ONLY"):
+    SO = {x["row_id"]: x for x in map(json.loads, open(os.environ["SEARCH_ONLY"]))}
+    res["exact"]["baselines"]["search_only"] = dict(ci([float(bool(SO.get(e["row_id"], {}).get("correct"))) for e in E]), label="Adaption file search alone, question as asked, top result")
 json.dump(res, open(out, "w"), indent=1, ensure_ascii=False)
 print(json.dumps(res)[:1500])

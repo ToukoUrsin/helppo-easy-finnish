@@ -1,6 +1,6 @@
 """Blind relevance judge for the live assistant eval. For each held-out question the judge sees up to three services,
-shuffled and labelled A, B, C: the one the assistant picked, the top BM25 (Finnish stems) result, and the service the
-question was written from. It never sees which is which. For each it says whether the service is a right place for
+shuffled and labelled A, B, C...: the one the assistant picked, the top BM25 (Finnish stems) result, the service the
+question was written from, and the picks of any EXTRA systems. It never sees which is which. For each it says whether the service is a right place for
 this person to get this help (right topic, and a provider that serves them: their municipality or wellbeing area,
 or a national or online service). The written-from service works as a check on the judge.
 Usage: python3 scripts/judge_assistant.py ROWS_JSONL CATALOGUE_CSV EVAL_JSONL OUT_JSONL opus|deepseek"""
@@ -15,6 +15,10 @@ norm = lambda s: re.sub(r"\s+", " ", (s or "").strip().lower())
 by_name = {}
 for d in S.cat: by_name.setdefault((norm(d["service"]), norm(d["organisation"])), d)
 by_id = {d["service_id"]: d for d in S.cat}
+# EXTRA="name=eval.jsonl,...": more systems' picks (row_id, picked, picked_org) judged in the same prompt
+EXTRA = {}
+for kv in filter(None, os.environ.get("EXTRA", "").split(",")):
+    name, p = kv.split("=", 1); EXTRA[name] = {x["row_id"]: x for x in map(json.loads, open(p))}
 done = set()
 if os.path.exists(out): done = {json.loads(l)["row_id"] for l in open(out)}
 PROMPT = """A person in Finland asked this question:
@@ -39,7 +43,8 @@ def work(e):
     gold = by_id.get(r["service_id"]) or by_name.get((norm(r["service_name"]), norm(r["organisation"])))
     pick = by_name.get((norm(e.get("picked")), norm(e.get("picked_org"))))
     top = (S.search(e["q"], 1) or [None])[0]
-    for k, d in (("assistant", pick), ("bm25", top), ("gold", gold)):
+    ext = [(n, by_name.get((norm(m.get(e["row_id"], {}).get("picked")), norm(m.get(e["row_id"], {}).get("picked_org"))))) for n, m in EXTRA.items()]
+    for k, d in [("assistant", pick), ("bm25", top), ("gold", gold)] + ext:
         if d: cand.setdefault(d["service_id"], {"d": d, "who": []})["who"].append(k)
     ids = list(cand); random.Random(int(hashlib.md5(f"{e['row_id']}|{judge}".encode()).hexdigest(), 16)).shuffle(ids)
     labels = {chr(65 + i): sid for i, sid in enumerate(ids)}
@@ -51,11 +56,11 @@ def work(e):
         except Exception as ex:
             j = None; time.sleep(61 if "429" in str(ex) else 5)
     if j is None: return None
-    res = {"row_id": e["row_id"], "judge": judge, "assistant": None, "bm25": None, "gold": None, "why": {}}
+    res = {"row_id": e["row_id"], "judge": judge, "assistant": None, "bm25": None, "gold": None, **{n: None for n in EXTRA}, "why": {}}
     for L, sid in labels.items():
         v = j.get(L, {})
         for who in cand[sid]["who"]: res[who] = bool(v.get("fits")); res["why"][who] = v.get("why", "")
-    res["assistant"] = bool(res["assistant"]); res["bm25"] = bool(res["bm25"])  # no pick / no result = does not fit
+    for k in ["assistant", "bm25", *EXTRA]: res[k] = bool(res[k])  # no pick / no result = does not fit
     return res
 todo = [e for e in E if e["row_id"] not in done]
 print("to judge", len(todo), flush=True)
@@ -63,4 +68,4 @@ with open(out, "a") as f, cf.ThreadPoolExecutor(int(os.environ.get("WORKERS", "6
     for res in ex.map(work, todo):
         if res: f.write(json.dumps(res, ensure_ascii=False) + "\n"); f.flush()
 R = [json.loads(l) for l in open(out)]
-print(judge, len(R), {k: round(sum(bool(x[k]) for x in R) / len(R), 3) for k in ("assistant", "bm25", "gold")})
+print(judge, len(R), {k: round(sum(bool(x[k]) for x in R) / len(R), 3) for k in ("assistant", "bm25", "gold", *EXTRA)})

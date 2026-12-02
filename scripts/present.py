@@ -34,9 +34,10 @@ N = {
    "columns": [{"key": "fits", "label": "Points to a fitting service", "fmt": "pct", "bar": True}, {"key": "exact", "label": "The exact service the question came from", "fmt": "pct"}],
    "systems": [
      {"id": "assistant", "label": "Helppo assistant", "desc": f"{A.get('model', 'deepseek-v4-flash')} on Adaption with Adaption file_search over the catalogue dataset (up to 3 searches).", "ours": True, "m": {"fits": fa["assistant"], "exact": A["exact"]["assistant"]}},
+     *([{"id": "search_only", "label": "Adaption file search alone", "desc": "The same Adaption index, one hybrid search with the question exactly as asked, top result. No model picks or rewrites.", "m": {"fits": fa["search_only"], "exact": A["exact"]["baselines"]["search_only"]}}] if "search_only" in fa else []),
      {"id": "bm25", "label": "Keyword search", "desc": "BM25 on Finnish word stems over the same catalogue text, top result.", "m": {"fits": fa["bm25_stem_top1"], "exact": A["exact"]["baselines"]["stem_top1"]}},
      {"id": "gold", "label": "Check: the service the question was written from", "desc": "Shows how often the judges accept the intended service.", "m": {"fits": fa["written_from_service"]}}],
-   "note": f"Fitting service: both {' and '.join(J.get(j, j) for j in fa['judges'])}, judging blind with the three services shuffled, say the service is a right place for this person (right topic, a provider that serves where they live, or a national service). No pick counts as a miss. Difference against keyword search {sg(fa['diff_vs_bm25']['v'])} points (95% CI {sg(fa['diff_vs_bm25']['lo'], False)} to {sg(fa['diff_vs_bm25']['hi'], False)}). The assistant said nothing fits for {p(A['not_found'])} of questions; median time {A['seconds_median']:.0f} s."}],
+   "note": f"Fitting service: both {' and '.join(J.get(j, j) for j in fa['judges'])}, judging blind with the three services shuffled, say the service is a right place for this person (right topic, a provider that serves where they live, or a national service). No pick counts as a miss. {f"Difference against Adaption file search alone {sg(fa['diff_vs_search_only']['v'])} points (95% CI {sg(fa['diff_vs_search_only']['lo'], False)} to {sg(fa['diff_vs_search_only']['hi'], False)}); against" if "search_only" in fa else "Difference against"} keyword search {sg(fa['diff_vs_bm25']['v'])} points (95% CI {sg(fa['diff_vs_bm25']['lo'], False)} to {sg(fa['diff_vs_bm25']['hi'], False)}). The assistant said nothing fits for {p(A['not_found'])} of questions; median time {A['seconds_median']:.0f} s."}],
  "method": [
   {"h": "What was measured"},
   {"p": f"Each held-out row has a citizen's question, the official Suomi.fi text and 3–6 reference facts listed from that text before any answer was written. For every row, the answers of all {len(S)} systems were shuffled, labelled A, B, C… and judged together by {jn[0]} and, separately, by {jn[1]}. Neither judge saw which system wrote what. They marked which reference facts each answer keeps, listed any claim the official text does not support, and rated directness, Easy Finnish (Selkokeskus guidelines) and language."},
@@ -52,7 +53,7 @@ N = {
   {"p": f"A first full run used an earlier gate that repaired answers with gemma-4-31b on Adaption. Judged by {J['opus']} alone, its answers were usable for {p(PREV['systems']['helppo']['m']['usable']['v'])} of rows, below the prompt-only baselines in that same judging round ({p(PREV['systems']['plain']['m']['usable']['v'])} and {p(PREV['systems']['blueprint']['m']['usable']['v'])}), mostly because repairs copied official wording back in (Easy Finnish {PREV['systems']['helppo']['m']['easy']['v']:.1f}/5). We saw that on the held-out rows, then compared repair models on a separate 30-row development set, picked Claude Sonnet 5.5, re-ran the whole dataset and the gated baseline with the same new gate, and judged everything again. The metric did not change."},
   {"h": "The live assistant"},
   {"p": f"The Ask page answers any question about a Finnish public service. All {A['catalogue_services']:,} citizen services in the Suomi.fi snapshot with 300–8,000 characters of text are an Adaption dataset with a retrieval index (dataset {A['dataset_id']}). Each question goes to Adaption's Responses API ({A.get('model', 'deepseek-v4-flash')}) with Adaption's file_search tool on that index: the model searches, picks one service and answers in Easy Finnish from that service's text, with the same blueprint used to build the dataset. Live answers are not passed through the grounding gate."},
-  {"p": f"Measured on the {A['n']} held-out questions (asked in Finnish, never shown to the assistant before): it named a fitting service for {p(fa['assistant']['v'])} (95% CI {p(fa['assistant']['lo'])}–{p(fa['assistant']['hi'])}) and the exact service the question was written from for {p(A['exact']['assistant']['v'])}. Keyword search over the same texts: {p(fa['bm25_stem_top1']['v'])} and {p(A['exact']['baselines']['stem_top1']['v'])}. Script: scripts/eval_assistant.py, judged by scripts/judge_assistant.py."},
+  {"p": f"Measured on the {A['n']} held-out questions, asked in Finnish (the assistant's instructions were revised once after a first run on these questions, which then named a fitting service for 71%): it named a fitting service for {p(fa['assistant']['v'])} (95% CI {p(fa['assistant']['lo'])}–{p(fa['assistant']['hi'])}) and the exact service the question was written from for {p(A['exact']['assistant']['v'])}. {f"Adaption file search alone on the same index (one search with the question as asked, top result): {p(fa['search_only']['v'])} and {p(A['exact']['baselines']['search_only']['v'])}. " if 'search_only' in fa else ''}Keyword search over the same texts: {p(fa['bm25_stem_top1']['v'])} and {p(A['exact']['baselines']['stem_top1']['v'])}. The assistant's per-question results are in assistant_eval.jsonl. Script: scripts/eval_assistant.py, judged by scripts/judge_assistant.py."},
   {"h": "AutoScientist"},
   *([{"p": F["text"]}] if F else [{"p": "AutoScientist fine-tuned Qwen3.5-4B on the 1,147-row train split; results are in the README."}]),
   {"h": "Adaption's own scores"},
@@ -82,11 +83,25 @@ if F:
                 d = json.loads(l); JJ.setdefault(d["row_id"], {})[j] = d["scores"]
         for rid in sorted(JJ): f.write(json.dumps({"row_id": rid, "base": A_["ft_base"][rid], "finetuned": A_["ft_lora"][rid], "judgements": JJ[rid]}, ensure_ascii=False) + "\n")
 N["assistant"] = A
+# per-question results of the live-assistant eval (picks, the search-only baseline, both judges' verdicts)
+if os.path.exists(os.path.join(runs, "assistant_eval_fi.jsonl")):
+    SO = {x["row_id"]: x for x in map(json.loads, open(os.path.join(runs, "assistant_search_only.jsonl")))} if os.path.exists(os.path.join(runs, "assistant_search_only.jsonl")) else {}
+    AJ = {}
+    for j in ("opus", "deepseek"):
+        pth = os.path.join(runs, f"assistant_judge_{j}.jsonl")
+        if os.path.exists(pth):
+            for x in map(json.loads, open(pth)): AJ.setdefault(x["row_id"], {})[j] = {k: v for k, v in x.items() if k not in ("row_id", "judge")}
+    with open(os.path.join(rel, "assistant_eval.jsonl"), "w") as f:
+        for x in map(json.loads, open(os.path.join(runs, "assistant_eval_fi.jsonl"))):
+            s = SO.get(x["row_id"], {})
+            f.write(json.dumps({"row_id": x["row_id"], "question": x["q"], "assistant": {"service": x.get("picked"), "organisation": x.get("picked_org"), "exact": x.get("correct"), "searches": x.get("searches"), "seconds": x.get("seconds"), "answer": x.get("answer")},
+                                "search_only": {"service": s.get("picked"), "organisation": s.get("picked_org"), "exact": s.get("correct")}, "bm25_words_top1_exact": x.get("bm25_top1"),
+                                "fits": AJ.get(x["row_id"], {})}, ensure_ascii=False) + "\n")
 os.makedirs(out, exist_ok=True)
 # which held-out rows each gate dropped (needed to recompute 'usable' from eval_judgements.jsonl)
 ev_ids = [json.loads(l)["row_id"] for l in open(os.path.join(rel, "eval_judgements.jsonl"))]
 ev_ids = list(dict.fromkeys(ev_ids))
-SY = json.load(open(os.path.join(runs, "sys_final.json")))
+SY = json.load(open(os.environ.get("SYS", os.path.join(runs, "sys_final.json"))))
 G = {k: {json.loads(l)["row_id"]: json.loads(l).get("gate") for l in open(v["path"])} for k, v in SY.items() if v.get("gated")}
 with open(os.path.join(rel, "eval_gate_results.jsonl"), "w") as f:
     for rid in ev_ids: f.write(json.dumps({"row_id": rid, **{k: G[k].get(rid) for k in G}}) + "\n")
@@ -108,6 +123,7 @@ DESC = {
  "eval_judgements.jsonl": "Every blind judgement on the held-out rows, both judges, all systems.",
  "eval_gate_results.jsonl": "For each held-out row, what the grounding gate did to the Helppo answer and to the full-prompt baseline (pass, repaired, dropped): needed to recompute 'usable'.",
  "autoscientist_eval.jsonl": "The AutoScientist evaluation: base and fine-tuned Qwen3.5-4B answers on held-out rows, with both judges' scores.",
+ "assistant_eval.jsonl": "The live-assistant evaluation: for each held-out question, the service the assistant named, the Adaption search-only pick, and both judges' blind fits verdicts.",
  "numbers.json": "Every number on the Results page.",
 }
 files = []

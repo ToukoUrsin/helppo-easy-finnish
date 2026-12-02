@@ -33,9 +33,11 @@ def bm25(q, k1=1.5, b=0.75):
 done = set()
 if os.path.exists(out): done = {json.loads(l)["row_id"] for l in open(out)}
 def same(r, name, org): return norm(name) == norm(r["service_name"]) and norm(org) == norm(r["organisation"])
-with open(out, "a") as f:
-    for r in rows:
-        if r["row_id"] in done: continue
+import threading, concurrent.futures as cf
+lock = threading.Lock()
+f = open(out, "a")
+def one(r):
+    if True:
         q = r["question_fi"] if lang == "fi" else r["question_en"]
         top = bm25(q)
         rec = {"row_id": r["row_id"], "lang": lang, "q": q, "bm25_top1": same(r, top[0]["service"], top[0]["organisation"]) or top[0]["service_id"] == r["service_id"],
@@ -60,7 +62,9 @@ with open(out, "a") as f:
             except Exception as e:
                 rec["err"] = str(e)[:200]
                 time.sleep(61 if "429" in str(e) else 5)
-        f.write(json.dumps(rec, ensure_ascii=False) + "\n"); f.flush()
+        with lock: f.write(json.dumps(rec, ensure_ascii=False) + "\n"); f.flush()
+with cf.ThreadPoolExecutor(int(os.environ.get("WORKERS", "1"))) as ex: list(ex.map(one, [r for r in rows if r["row_id"] not in done]))
+f.close()
 R = [json.loads(l) for l in open(out)]
 k = lambda key: sum(bool(x.get(key)) for x in R) / len(R)
 print(json.dumps({"n": len(R), "assistant_correct": k("correct"), "in_results": k("in_results"), "bm25_top1": k("bm25_top1"), "bm25_top3": k("bm25_top3"), "errors": sum("err" in x and "correct" not in x for x in R)}))

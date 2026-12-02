@@ -23,7 +23,7 @@ function allow(ip: string) {
   if (d !== day) { day = d; used = 0; perIp.clear(); }
   if (used >= DAILY_CAP) return "cap";
   const now = Date.now(), win = (perIp.get(ip) || []).filter(t => now - t < 10 * 60_000);
-  if (win.length >= 12) return "ip";
+  if (win.length >= 30) return "ip";
   win.push(now); perIp.set(ip, win); used++;
   return "ok";
 }
@@ -46,12 +46,14 @@ async function ask(q: string) {
   const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 50_000);
   const t0 = Date.now();
   try {
-    const r = await fetch("https://api.prod.adaptionlabs.ai/api/v1/responses", {
+    const call = () => fetch("https://api.prod.adaptionlabs.ai/api/v1/responses", {
       method: "POST", signal: ctl.signal,
       headers: { Authorization: "Bearer " + KEY, "Content-Type": "application/json" },
       body: JSON.stringify({ model: MODEL, instructions: INSTRUCTIONS, input: q, temperature: 0.2, max_output_tokens: 8000, max_tool_calls: 3,
         tools: [{ type: "file_search", dataset_ids: [CATALOGUE], search_mode: "hybrid" }] }),
     });
+    let r = await call();
+    for (let i = 0; i < 2 && r.status === 429; i++) { await Bun.sleep(4000 * (i + 1)); r = await call(); } // Adaption's rate limit is per account: wait and retry before giving up
     if (r.status === 429) throw new Error("busy");
     if (!r.ok) throw new Error("upstream " + r.status);
     const j: any = await r.json();
@@ -61,7 +63,7 @@ async function ask(q: string) {
       searches.push({ queries: it.queries || [], found });
     }
     let text = String(j.output_text || "").replace(/<think>[\s\S]*?<\/think>/g, "").replace(/\s*\[S\d+\]/g, "").trim();
-    if (!text) throw new Error("empty");
+    if (!text) return { cached: false, model: MODEL, seconds: Math.round((Date.now() - t0) / 100) / 10, searches, service: null, answer: "" }; // no final answer after the searches: shown as "no service fits"
     const m = text.match(/^\**PALVELU:?\**\s*(.+)$/m);
     let service: any = null;
     if (m) {

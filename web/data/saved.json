@@ -49,7 +49,7 @@
   },
   "answer": "Se riippuu siitä, mistä maasta ajokorttisi on.\n\nEU- tai ETA-maan ajokortilla voit ajaa niin kauan kuin se on voimassa. Vaihda kortti viimeistään, kun sen voimassaolo päättyy.\n\nSopimusvaltion ajokortilla voit ajaa 2 vuotta siitä, kun olet muuttanut Suomeen vakituisesti. Vaihda kortti 2 vuoden kuluessa. Aloita vaihto hyvissä ajoin.\n\nMuun Suomen tunnustaman valtion ajokortilla voit ajaa Suomessa turistina ilman määräaikaa. Vaihda kortti 1 vuoden kuluessa siitä, kun osoitetietosi on lisätty väestörekisteriin. Myös tilapäinen osoite lasketaan.\n\nLue ohjeet ajokortin vaihtamisesta. Jätä hakemus Traficomin palveluntuottajan palvelupisteellä. Tarkemmat tiedot ovat Traficomin sivuilla.",
   "question": "I moved to Finland. Do I need to change my driving licence?",
-  "at": "live run, 2 Dec 2026"
+  "at": "2 Dec 2026"
  },
  "miten haen lapsilisää": {
   "model": "deepseek-v4-flash",
@@ -101,7 +101,7 @@
   },
   "answer": "Lapsilisä on Kelan maksama tuki. Kelan etuuksia pitää yleensä itse hakea. Voit hakea lapsilisää verkossa Kelan asiointipalvelu OmaKelassa. OmaKelassa voit myös lähettää hakemuksen liitteitä ja ilmoittaa muutoksista. Voit tarkistaa sieltä hakemuksesi tilanteen ja tuen maksupäivät. Jos tarvitset neuvoja, soita Kelan puhelinpalveluun tai tule käymään Kelan palvelupisteessä.",
   "question": "Miten haen lapsilisää?",
-  "at": "live run, 2 Dec 2026"
+  "at": "2 Dec 2026"
  },
  "mistä saan apua velkoihin": {
   "model": "deepseek-v4-flash",
@@ -153,6 +153,6 @@
   },
   "answer": "Talous- ja velkaneuvonta auttaa sinua velka-asioissa. Se on koko Suomen palvelu. Palvelu on maksutonta ja luottamuksellista.\n\nTalous- ja velkaneuvoja auttaa sinua punnitsemaan erilaisia ratkaisuvaihtoehtoja. Hän auttaa laatimaan maksusopimuksia. Hän avustaa järjestelylainan ja velkajärjestelyn hakemisessa. Sinä teet päätökset omasta taloudestasi.\n\nPalvelusta ei saa rahaa. Voit ottaa yhteyttä, vaikka sinulla ei olisi velkaa tai sitä on vähän.\n\nPalvelua on valtion oikeusaputoimistoissa. Niitä on 23 ympäri Suomen. Voit asioida missä tahansa toimistossa. Voit soittaa toimistoon. Voit asioida sähköisesti. Voit myös sopia tapaamisen.",
   "question": "Mistä saan apua velkoihin?",
-  "at": "live run, 2 Dec 2026"
+  "at": "2 Dec 2026"
  }
 }

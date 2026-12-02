@@ -55,7 +55,7 @@ function showExample(i, push = true) {
         el("span", {}, y.en)))));
   }
   $("#src").replaceChildren("Official text from the ", el("a", { href: x.url, rel: "noopener" }, "Suomi.fi Service Catalogue"), ` (CC0), row ${x.id}.`);
-  if (push) history.replaceState(null, "", "#/e/" + x.id);
+  if (push) history.pushState(null, "", "#/e/" + x.id);
 }
 function renderAnswer(animate = true) {
   const x = EX[idx], a = $("#ans");
@@ -88,14 +88,46 @@ async function loadExamples(wantId) {
   }
   const i = wantId ? EX.findIndex(x => x.id === wantId) : -1;
   showExample(i >= 0 ? i : idx, false);
+  if (wantId && i < 0) history.replaceState(null, "", "#/e/" + EX[idx].id); // unknown id: show where we are, not a wrong id
 }
 
 /* ---------- ask ---------- */
 let busy = false;
+/* Ask page in Finnish or English (the answers are always Easy Finnish) */
+const L = {
+  en: { h: "Ask about any Finnish public service", lede: n => "Ask in Finnish or English. Adaption's file search looks through " + n + " services in the Suomi.fi Service Catalogue and picks the one that fits. A model on Adaption then answers in Easy Finnish, using only that service's official text and the rules this dataset was built with.",
+        label: "Your question", ph: "For example: Miten haen lapsilisää?", ask: "Ask", asking: "Asking…", tryL: "Try", empty: "Write a question first.", wait: "Searching the catalogue and writing the answer. This takes about 5–15 seconds.",
+        saved: "Saved answer from an earlier live run", live: "Live answer", none: "No service in the catalogue fits this question well enough. Try other words, or name the town or the benefit.",
+        found: "Service found", inData: ["This service is also in the Helppo dataset: ", "see its checked answer", "."], checkWith: o => "Written only from this service's official text on Suomi.fi. Not checked by a person: check important details with " + (o || "the organisation") + ".",
+        official: "Official text the answer used", how: n => "How Adaption found it (" + n + (n > 1 ? " searches)" : " search)"), net: "Could not reach the server. Check your connection and try again.", fail: "The request failed. Try again in a moment." },
+  fi: { h: "Kysy julkisista palveluista", lede: n => "Kysy suomeksi tai englanniksi. Haku etsii sinulle sopivan palvelun Suomi.fi-palveluista. Palveluja on " + n + ". Vastaus on selkosuomea. Vastaus kertoo vain sen, mitä palvelun virallinen teksti sanoo.",
+        label: "Sinun kysymyksesi", ph: "Esimerkiksi: Miten haen lapsilisää?", ask: "Kysy", asking: "Haetaan…", tryL: "Kokeile", empty: "Kirjoita ensin kysymys.", wait: "Haetaan palvelua ja kirjoitetaan vastausta. Tämä kestää noin 5–15 sekuntia.",
+        saved: "Tallennettu vastaus aiemmasta hausta", live: "Vastaus juuri nyt", none: "Sopivaa palvelua ei löytynyt. Kokeile muita sanoja. Voit myös kertoa kunnan tai tuen nimen.",
+        found: "Löytyi palvelu", inData: ["Tämä palvelu on myös Helppo-aineistossa: ", "katso tarkistettu vastaus", "."], checkWith: o => "Vastaus on kirjoitettu vain tämän palvelun virallisesta tekstistä Suomi.fi-sivulla. Ihminen ei ole tarkistanut vastausta. Tarkista tärkeät asiat: " + (o || "palvelun järjestäjä") + ".",
+        official: "Virallinen teksti, josta vastaus on kirjoitettu", how: n => "Näin Adaption löysi palvelun (" + n + (n > 1 ? " hakua)" : " haku)"), net: "Yhteys palvelimeen ei toimi. Tarkista yhteys ja yritä uudelleen.", fail: "Pyyntö ei onnistunut. Yritä hetken päästä uudelleen." }
+};
+let lang = (() => { try { const s = localStorage.getItem("helppo-lang"); if (s === "fi" || s === "en") return s; } catch {} return /^fi\b/i.test(navigator.language || "") ? "fi" : "en"; })();
+const T = () => L[lang];
+let svcN = null;
+function applyLang() {
+  const t = T(), v = $("#v-ask"); if (!v) return;
+  if (svcN === null) svcN = ($("#svc-n") || {}).textContent || "25,744";
+  const n = lang === "fi" ? svcN.replace(/,/g, "\u00a0") : svcN;
+  v.setAttribute("lang", lang);
+  $("#ask-h").textContent = t.h; $("#ask-lede").replaceChildren(t.lede(n)); $("#q-l").textContent = t.label; $("#q").placeholder = t.ph;
+  if (!busy) $("#ask").replaceChildren(t.ask);
+  const tl = $("#tries .tries-l"); if (tl) tl.textContent = t.tryL;
+  v.querySelectorAll(".lang-sw button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+}
+document.querySelectorAll("#v-ask .lang-sw button").forEach(b => b.onclick = () => {
+  if (b.dataset.lang === lang) return; lang = b.dataset.lang; try { localStorage.setItem("helppo-lang", lang); } catch {}
+  applyLang(); $("#ask-err").textContent = "";
+  if ($("#ask-out").children.length && !busy) { try { const last = JSON.parse(sessionStorage.getItem("helppo-last") || "null"); if (last && last.j) doAsk(last); } catch {} }
+});
 const TRY = ["I moved to Finland. Do I need to change my driving licence?", "Miten haen lapsilisää?", "Mistä saan apua velkoihin?"];
 function renderTries() {
   const box = $("#tries"); if (!box || box.childElementCount) return;
-  box.append(el("span", { class: "tries-l" }, "Try"), ...TRY.map(q => el("button", { type: "button", class: "chip", onclick: () => { $("#q").value = q; count(); doAsk(); } }, el("span", { lang: /[äö]/.test(q) ? "fi" : "en" }, q))));
+  box.append(el("span", { class: "tries-l" }, T().tryL), ...TRY.map(q => el("button", { type: "button", class: "chip", onclick: () => { $("#q").value = q; count(); doAsk(); } }, el("span", { lang: /[äö]/.test(q) ? "fi" : "en" }, q))));
 }
 const count = () => { $("#count").textContent = $("#q").value.length + " / 300"; };
 $("#q").addEventListener("input", count);
@@ -104,45 +136,50 @@ $("#ask").onclick = () => doAsk();
 function serviceCard(s) {
   const meta = [s.organisation, s.area].filter(Boolean).join(" · ");
   return el("div", { class: "svc" },
-    el("p", { class: "cap" }, "Service found"),
+    el("p", { class: "cap" }, T().found),
     el("p", { class: "nm", lang: "fi" }, s.url ? el("a", { href: s.url, rel: "noopener", target: "_blank" }, s.service) : s.service),
     meta ? el("p", { class: "or", lang: "fi" }, meta) : null,
-    s.helppo_row ? el("p", { class: "note" }, "This service is also in the Helppo dataset: ", el("a", { href: "#/e/" + s.helppo_row }, "see its checked answer"), ".") : null);
+    s.helppo_row ? el("p", { class: "note" }, T().inData[0], el("a", { href: "#/e/" + s.helppo_row }, T().inData[1]), T().inData[2]) : null);
 }
 function howFound(searches) {
   if (!searches || !searches.length) return null;
   const found = f => el("li", { lang: "fi" }, f.service, el("span", { class: "or" }, " · " + [f.organisation, f.area].filter(Boolean).join(" · ")));
   const step = s => el("li", {}, el("span", { class: "qy", lang: "fi" }, "“" + (s.queries || []).join(", ") + "”"), el("ul", {}, (s.found || []).map(found)));
-  const n = searches.length + (searches.length > 1 ? " searches" : " search");
-  return el("details", { class: "how" }, el("summary", {}, svg('<path d="M9 5l7 7-7 7"/>'), "How Adaption found it (" + n + ")"), el("ol", {}, searches.map(step)));
+  return el("details", { class: "how" }, el("summary", {}, svg('<path d="M9 5l7 7-7 7"/>'), T().how(searches.length)), el("ol", {}, searches.map(step)));
 }
-async function doAsk() {
+async function doAsk(pre) {
   if (busy) return;
-  const q = $("#q").value.trim();
+  const q = pre ? pre.q : $("#q").value.trim();
+  if (pre) { $("#q").value = q; count(); }
   $("#ask-err").textContent = "";
-  if (q.length < 3) { $("#ask-err").textContent = "Write a question first."; $("#q").focus(); return; }
+  if (q.length < 3) { $("#ask-err").textContent = T().empty; $("#q").focus(); return; }
   busy = true; $("#ask").disabled = true;
-  $("#ask").replaceChildren(el("span", { class: "spin", "aria-hidden": "true" }), "Asking…");
-  const out = $("#ask-out"); out.replaceChildren(el("div", { class: "out" }, el("p", { class: "note" }, "Searching the catalogue and writing the answer. This takes about 5–15 seconds.")));
+  $("#ask").replaceChildren(el("span", { class: "spin", "aria-hidden": "true" }), T().asking);
+  const out = $("#ask-out"); out.replaceChildren(el("div", { class: "out" }, el("p", { class: "note" }, T().wait)));
   try {
-    const r = await fetch("/api/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question: q }) });
-    const j = await r.json().catch(() => ({}));
-    if (!r.ok) throw new Error(j.error || "The request failed. Try again in a moment.");
+    let j;
+    if (pre) j = pre.j;
+    else {
+      const r = await fetch("/api/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question: q }) });
+      j = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error((lang === "en" && j.error) || T().fail);
+      try { sessionStorage.setItem("helppo-last", JSON.stringify({ q, j })); } catch {}
+    }
     const box = el("div", { class: "out" });
-    box.append(el("p", { class: "cap" }, j.cached ? "Saved answer from an earlier live run" + (j.at ? " (" + j.at + ")" : "") : "Live answer · " + j.model + " on Adaption · " + j.seconds + " s"));
+    box.append(el("p", { class: "cap" }, j.cached ? T().saved + (j.at ? " (" + j.at + ")" : "") : T().live + " · " + j.model + " · Adaption · " + j.seconds + " s"));
     if (j.cached && j.reason) box.append(el("p", { class: "note" }, j.reason));
     if (!j.service) {
-      box.append(el("p", {}, "No service in the catalogue fits this question well enough. Try other words, or name the town or the benefit."));
+      box.append(el("p", {}, T().none));
     } else {
       box.append(serviceCard(j.service), el("div", { class: "ans" }, renderEasy(j.answer)));
-      box.append(el("p", { class: "note" }, "Written only from this service's official text on Suomi.fi. Not checked by a person: check important details with " + (j.service.organisation || "the organisation") + "."));
-      if (j.service.text) box.append(el("details", { class: "how" }, el("summary", {}, svg('<path d="M9 5l7 7-7 7"/>'), "Official text the answer used"), el("div", { class: "official", lang: "fi" }, j.service.text.split(/\n+/).map(t => t.trim()).filter(Boolean).map(t => el("p", {}, rich(t))))));
+      box.append(el("p", { class: "note" }, T().checkWith(j.service.organisation)));
+      if (j.service.text) box.append(el("details", { class: "how" }, el("summary", {}, svg('<path d="M9 5l7 7-7 7"/>'), T().official), el("div", { class: "official", lang: "fi" }, j.service.text.split(/\n+/).map(t => t.trim()).filter(Boolean).map(t => el("p", {}, rich(t))))));
     }
     const h = howFound(j.searches); if (h) box.append(h);
     out.replaceChildren(box);
   } catch (e) {
-    out.replaceChildren(); $("#ask-err").textContent = e.message || "The request failed. Try again in a moment.";
-  } finally { busy = false; $("#ask").disabled = false; $("#ask").replaceChildren("Ask"); }
+    out.replaceChildren(); $("#ask-err").textContent = e instanceof TypeError ? T().net : e.message || T().fail;
+  } finally { busy = false; $("#ask").disabled = false; $("#ask").replaceChildren(T().ask); }
 }
 
 /* ---------- results ---------- */
@@ -193,7 +230,10 @@ function route() {
   for (const s of ["ex", "ask", "results", "data"]) $("#v-" + s).hidden = s !== current;
   document.querySelectorAll(".nav a").forEach(a => a.getAttribute("data-v") === current ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
   if (current === "ex") loadExamples(p === "e" ? arg : null);
-  if (current === "ask") renderTries();
+  if (current === "ask") {
+    renderTries(); applyLang();
+    if (!$("#ask-out").children.length) { try { const last = JSON.parse(sessionStorage.getItem("helppo-last") || "null"); if (last && last.j) doAsk(last); } catch {} } // reload or Back keeps the last answer
+  }
   if (current === "results") loadResults();
   if (current === "data") loadData();
   if (current !== "ex") window.scrollTo(0, 0);
