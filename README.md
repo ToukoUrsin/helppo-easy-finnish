@@ -3,7 +3,7 @@
 An instruction dataset of 1,302 real services from the Suomi.fi Service Catalogue, each with a citizen's question and a grounded answer in Easy Finnish (selkosuomi), built with Adaption's Adaptive Data, plus a live assistant that finds the right service for any question with Adaption's file search.
 
 **Live demo:** https://hk-adaption-dataset-chall.fly.dev (ask your own question in Finnish or English, examples, results, downloads)
-**Video (1:37):** VIDEO_URL
+**Video (1:37):** https://youtu.be/pXaLyMQIvAM
 
 **The number:** on 199 held-out questions judged blind by two model families, Helppo answers are **usable for 71%** against **60%** for the best prompt-only baseline (difference 11 points, 95% CI 2 to 20), keep **92% of the key facts** against 70%, and contain an invented claim in 13% against 27%. The live assistant names a fitting service for **84%** of the same questions out of 25,744 services, against **56%** for Adaption's file search alone and **26%** for keyword search. Every number here is in [`data/release/numbers.json`](data/release/numbers.json); how to reproduce it is under [Reproduce](#reproduce).
 
