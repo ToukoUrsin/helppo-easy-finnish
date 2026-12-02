@@ -330,6 +330,91 @@
     }
    ],
    "note": "Fitting service: both DeepSeek V4 Flash and Claude Opus 5.5, judging blind with the three services shuffled, say the service is a right place for this person (right topic, a provider that serves where they live, or a national service). No pick counts as a miss. Difference against keyword search +48 points (95% CI 41 to 56). The assistant said nothing fits for 13% of questions; median time 10 s."
+  },
+  {
+   "title": "AutoScientist: the model fine-tuned on Helppo against its base model (24 held-out rows)",
+   "columns": [
+    {
+     "key": "usable",
+     "label": "Usable answers",
+     "fmt": "pct",
+     "bar": true
+    },
+    {
+     "key": "facts",
+     "label": "Key facts kept",
+     "fmt": "pct"
+    },
+    {
+     "key": "unsup",
+     "label": "Invented claim",
+     "hint": "lower is better",
+     "fmt": "pct"
+    },
+    {
+     "key": "easy",
+     "label": "Easy Finnish, 1–5",
+     "fmt": "num1"
+    }
+   ],
+   "systems": [
+    {
+     "id": "ft_lora",
+     "label": "Qwen3.5-4B + AutoScientist LoRA",
+     "desc": "Fine-tuned by Adaption AutoScientist on the 1,147-row train split.",
+     "ours": true,
+     "m": {
+      "usable": {
+       "v": 0.3333333333333333,
+       "lo": 0.16666666666666666,
+       "hi": 0.5416666666666666
+      },
+      "facts": {
+       "v": 0.8166666666666667,
+       "lo": 0.7243055555555555,
+       "hi": 0.8986111111111111
+      },
+      "unsup": {
+       "v": 0.6666666666666666,
+       "lo": 0.4583333333333333,
+       "hi": 0.8333333333333334
+      },
+      "easy": {
+       "v": 4.3125,
+       "lo": 4.1875,
+       "hi": 4.416666666666667
+      }
+     }
+    },
+    {
+     "id": "ft_base",
+     "label": "Qwen3.5-4B base",
+     "desc": "The same model and input, no fine-tuning.",
+     "m": {
+      "usable": {
+       "v": 0.0,
+       "lo": 0.0,
+       "hi": 0.0
+      },
+      "facts": {
+       "v": 0.6659722222222222,
+       "lo": 0.5743055555555555,
+       "hi": 0.7583333333333333
+      },
+      "unsup": {
+       "v": 0.875,
+       "lo": 0.7083333333333334,
+       "hi": 1.0
+      },
+      "easy": {
+       "v": 2.3125,
+       "lo": 2.1458333333333335,
+       "hi": 2.4791666666666665
+      }
+     }
+    }
+   ],
+   "note": "Same blind judging and the same 'usable' definition as the first table, on the first 24 held-out rows (a small sample: 95% CI for the difference in usable 12 to 54 points). Method under AutoScientist below."
   }
  ],
  "method": [
@@ -373,7 +458,7 @@
    "h": "AutoScientist"
   },
   {
-   "p": "AutoScientist fine-tuned Qwen3.5-4B on the 1,147-row train split; results are in the README."
+   "p": "AutoScientist fine-tuned Qwen/Qwen3.5-4B on the 1,147-row train split (3 iterations; best: LoRA r32, 5 epochs, learning rate 8e-05). Its own evaluation reported a best win rate of 0.27 against a target of 0.7. We downloaded the adapter and ran base and fine-tuned model ourselves (CPU, greedy, at most 320 new tokens, the same official text + question as input and no instructions) on the first 24 held-out rows, judged blind like the main evaluation. Usable: fine-tuned 33% against base 0% (difference 33 points, 95% CI 12 to 54); key facts kept 82% against 67%; answers with an invented claim 67% against 88%; Easy Finnish 4.3 against 2.3/5; words 71 against 95 (67% of base answers hit the length cap). 24 rows is a small sample: CPU generation took about 1–6 minutes per answer."
   },
   {
    "h": "Adaption's own scores"
@@ -493,6 +578,107 @@
     "unsup": 0.1507537688442211
    }
   }
+ },
+ "finetune": {
+  "n": 24,
+  "judges": [
+   "deepseek",
+   "opus"
+  ],
+  "model": "Qwen/Qwen3.5-4B",
+  "run_id": "1d0048bc-9c14-49eb-970b-847b187a976c",
+  "train_rows": 1147,
+  "iterations": 3.0,
+  "platform_best_win_rate": 0.2659,
+  "platform_target_win_rate": 0.7,
+  "hyperparams": {
+   "training_type": "lora",
+   "n_epochs": 5.0,
+   "learning_rate": 8e-05,
+   "lora_r": 32.0
+  },
+  "systems": {
+   "ft_base": {
+    "usable": {
+     "v": 0.0,
+     "lo": 0.0,
+     "hi": 0.0
+    },
+    "facts": {
+     "v": 0.6659722222222222,
+     "lo": 0.5743055555555555,
+     "hi": 0.7583333333333333
+    },
+    "unsup": {
+     "v": 0.875,
+     "lo": 0.7083333333333334,
+     "hi": 1.0
+    },
+    "easy": {
+     "v": 2.3125,
+     "lo": 2.1458333333333335,
+     "hi": 2.4791666666666665
+    },
+    "language": {
+     "v": 3.0208333333333335,
+     "lo": 2.7291666666666665,
+     "hi": 3.3333333333333335
+    },
+    "words": {
+     "v": 95.16666666666667,
+     "lo": 86.95833333333333,
+     "hi": 102.33333333333333
+    },
+    "capped": {
+     "v": 0.6666666666666666,
+     "lo": 0.4583333333333333,
+     "hi": 0.8333333333333334
+    }
+   },
+   "ft_lora": {
+    "usable": {
+     "v": 0.3333333333333333,
+     "lo": 0.16666666666666666,
+     "hi": 0.5416666666666666
+    },
+    "facts": {
+     "v": 0.8166666666666667,
+     "lo": 0.7243055555555555,
+     "hi": 0.8986111111111111
+    },
+    "unsup": {
+     "v": 0.6666666666666666,
+     "lo": 0.4583333333333333,
+     "hi": 0.8333333333333334
+    },
+    "easy": {
+     "v": 4.3125,
+     "lo": 4.1875,
+     "hi": 4.416666666666667
+    },
+    "language": {
+     "v": 3.875,
+     "lo": 3.6041666666666665,
+     "hi": 4.104166666666667
+    },
+    "words": {
+     "v": 71.45833333333333,
+     "lo": 64.375,
+     "hi": 78.75
+    },
+    "capped": {
+     "v": 0.0,
+     "lo": 0.0,
+     "hi": 0.0
+    }
+   }
+  },
+  "diff_usable": {
+   "v": 0.3333333333333333,
+   "lo": 0.125,
+   "hi": 0.5416666666666666
+  },
+  "text": "AutoScientist fine-tuned Qwen/Qwen3.5-4B on the 1,147-row train split (3 iterations; best: LoRA r32, 5 epochs, learning rate 8e-05). Its own evaluation reported a best win rate of 0.27 against a target of 0.7. We downloaded the adapter and ran base and fine-tuned model ourselves (CPU, greedy, at most 320 new tokens, the same official text + question as input and no instructions) on the first 24 held-out rows, judged blind like the main evaluation. Usable: fine-tuned 33% against base 0% (difference 33 points, 95% CI 12 to 54); key facts kept 82% against 67%; answers with an invented claim 67% against 88%; Easy Finnish 4.3 against 2.3/5; words 71 against 95 (67% of base answers hit the length cap). 24 rows is a small sample: CPU generation took about 1–6 minutes per answer."
  },
  "assistant": {
   "model": "deepseek-v4-flash",

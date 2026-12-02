@@ -6,7 +6,7 @@ import json, sys, re, random, statistics as st
 rows_p, sys_p, as_p, out = sys.argv[1:5]; jps = sys.argv[5:]
 rows = {r["row_id"]: r for r in map(json.loads, open(rows_p))}
 SY = json.load(open(sys_p)); AS = json.load(open(as_p))
-gen = {k: {d["row_id"]: d for d in map(json.loads, open(p))} for k, p in SY.items()}
+gen = {k: {d["row_id"]: d for d in map(json.loads, open(p["path"] if isinstance(p, dict) else p))} for k, p in SY.items()}
 J = {}
 for p in jps:
     for x in map(json.loads, open(p)): J.setdefault(x["judge"], {})[x["row_id"]] = x
@@ -30,11 +30,11 @@ res = {"n": len(ids), "judges": sorted(J), "model": F["model"], "run_id": F["id"
        "diff_usable": ci([per("ft_lora", r)["usable"] - per("ft_base", r)["usable"] for r in ids])}
 p = lambda v: f"{round(v * 100)}%"
 b, l = S["ft_base"], S["ft_lora"]
-res["text"] = (f"AutoScientist fine-tuned {F['model']} on the {AS['train_rows']:,}-row train split ({F['iterations_completed']} iterations; best: LoRA r{hp['lora_r']}, "
-  f"{hp['n_epochs']} epochs, learning rate {hp['learning_rate']:g}). Its own evaluation reported a best win rate of {F['best_win_rate']:.2f} against a target of {F['target_win_rate']:.1f}. "
+res["text"] = (f"AutoScientist fine-tuned {F['model']} on the {AS['train_rows']:,}-row train split ({int(F['iterations_completed'])} iterations; best: LoRA r{int(hp['lora_r'])}, "
+  f"{int(hp['n_epochs'])} epochs, learning rate {hp['learning_rate']:g}). Its own evaluation reported a best win rate of {F['best_win_rate']:.2f} against a target of {F['target_win_rate']:.1f}. "
   f"We downloaded the adapter and ran base and fine-tuned model ourselves (CPU, greedy, at most 320 new tokens, the same official text + question as input and no instructions) "
-  f"on {len(ids)} held-out rows, judged blind like the main evaluation. Usable: fine-tuned {p(l['usable']['v'])} against base {p(b['usable']['v'])}; "
-  f"key facts kept {p(l['facts']['v'])} against {p(b['facts']['v'])}; Easy Finnish {l['easy']['v']:.1f} against {b['easy']['v']:.1f}/5; words {l['words']['v']:.0f} against {b['words']['v']:.0f}"
+  f"on the first {len(ids)} held-out rows, judged blind like the main evaluation. Usable: fine-tuned {p(l['usable']['v'])} against base {p(b['usable']['v'])} (difference {round(res['diff_usable']['v'] * 100)} points, 95% CI {round(res['diff_usable']['lo'] * 100)} to {round(res['diff_usable']['hi'] * 100)}); "
+  f"key facts kept {p(l['facts']['v'])} against {p(b['facts']['v'])}; answers with an invented claim {p(l['unsup']['v'])} against {p(b['unsup']['v'])}; Easy Finnish {l['easy']['v']:.1f} against {b['easy']['v']:.1f}/5; words {l['words']['v']:.0f} against {b['words']['v']:.0f}"
   f" ({p(b['capped']['v'])} of base answers hit the length cap). {len(ids)} rows is a small sample: CPU generation took about 1–6 minutes per answer.")
 json.dump(res, open(out, "w"), indent=1, ensure_ascii=False)
 print(res["text"])

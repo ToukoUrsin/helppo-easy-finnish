@@ -66,7 +66,21 @@ N = {
  ],
  "per_judge": {k: v["m"].get("by_judge") for k, v in S.items()},
 }
-if F: N["finetune"] = F
+if F:
+    N["finetune"] = F
+    fs_ = F["systems"]
+    N["tables"].append({"title": f"AutoScientist: the model fine-tuned on Helppo against its base model ({F['n']} held-out rows)",
+      "columns": [c for c in N["columns"] if c["key"] != "words"],
+      "systems": [{"id": "ft_lora", "label": "Qwen3.5-4B + AutoScientist LoRA", "desc": f"Fine-tuned by Adaption AutoScientist on the {F['train_rows']:,}-row train split.", "ours": True, "m": {k: fs_["ft_lora"][k] for k in ("usable", "facts", "unsup", "easy")}},
+                  {"id": "ft_base", "label": "Qwen3.5-4B base", "desc": "The same model and input, no fine-tuning.", "m": {k: fs_["ft_base"][k] for k in ("usable", "facts", "unsup", "easy")}}],
+      "note": f"Same blind judging and the same 'usable' definition as the first table, on the first {F['n']} held-out rows (a small sample: 95% CI for the difference in usable {round(F['diff_usable']['lo'] * 100)} to {round(F['diff_usable']['hi'] * 100)} points). Method under AutoScientist below."})
+    with open(os.path.join(rel, "autoscientist_eval.jsonl"), "w") as f:
+        A_ = {k: {json.loads(l)["row_id"]: json.loads(l)["answer"] for l in open(os.path.join(runs, k + ".jsonl"))} for k in ("ft_base", "ft_lora")}
+        JJ = {}
+        for j in ("opus", "deepseek"):
+            for l in open(os.path.join(runs, f"ft_judge_{j}.jsonl")):
+                d = json.loads(l); JJ.setdefault(d["row_id"], {})[j] = d["scores"]
+        for rid in sorted(JJ): f.write(json.dumps({"row_id": rid, "base": A_["ft_base"][rid], "finetuned": A_["ft_lora"][rid], "judgements": JJ[rid]}, ensure_ascii=False) + "\n")
 N["assistant"] = A
 os.makedirs(out, exist_ok=True)
 # which held-out rows each gate dropped (needed to recompute 'usable' from eval_judgements.jsonl)
@@ -93,6 +107,7 @@ DESC = {
  "adaption_v3_easy.csv": "Raw Adaption output, Easy Finnish blueprint + context, before the grounding gate.",
  "eval_judgements.jsonl": "Every blind judgement on the held-out rows, both judges, all systems.",
  "eval_gate_results.jsonl": "For each held-out row, what the grounding gate did to the Helppo answer and to the full-prompt baseline (pass, repaired, dropped): needed to recompute 'usable'.",
+ "autoscientist_eval.jsonl": "The AutoScientist evaluation: base and fine-tuned Qwen3.5-4B answers on held-out rows, with both judges' scores.",
  "numbers.json": "Every number on the Results page.",
 }
 files = []

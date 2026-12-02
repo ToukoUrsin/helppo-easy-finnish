@@ -4,16 +4,16 @@
  "n_eval": 199,
  "headline": [
   {
-   "t": "Usable Easy Finnish answers, judged blind: "
+   "t": "Easy Finnish answers that keep "
   },
   {
-   "em": "0% → 67%"
+   "em": "91% of the facts"
   },
   {
-   "t": " on 199 held-out questions, from the official text to the Helppo dataset."
+   "t": ". Prompting alone keeps 56%."
   }
  ],
- "subhead": "Helppo answers keep 91% of the key facts and score 4.8/5 for Easy Finnish. The best prompt-only baseline is about as usable (68%; difference −1 point, 95% CI −9 to 8) but keeps only 56% of the facts. The same grounding gate on full-prompt answers reached 73%, so most of the gain comes from the gate. Of the held-out rows that stay in the released dataset, 84% are usable.",
+ "subhead": "On the primary metric, usable answers, Helppo (67%) ties the best prompt-only baseline (68%; difference −1 point, 95% CI −9 to 8); the official text scores 0%. The difference is in what the answers keep: 91% of the key facts against 56%. The same grounding gate on full-prompt answers reached 73% usable, so most of the gain comes from the gate, not from Adaptive Data. The live assistant built on this work found a fitting service for 71% of the same questions out of 25,744, against 23% for keyword search.",
  "columns": [
   {
    "key": "usable",
@@ -262,7 +262,161 @@
    }
   }
  ],
- "table_note": "199 held-out rows. Brackets: 95% bootstrap intervals over rows. Judges: Claude Opus 5.5 and DeepSeek V4 Flash; scores are the mean of both; 'usable' needs both judges, 'invented claim' counts when either judge found one. Per-judge results are in numbers.json in the repo.",
+ "table_note": "199 held-out rows. Brackets: 95% bootstrap intervals over rows. Judges: Claude Opus 5.5 and DeepSeek V4 Flash; scores are the mean of both; 'usable' needs both judges, 'invented claim' counts when either judge found one. The judges disagree on order: Claude Opus 5.5 rates Helppo most usable (75%, plain prompt 70%), DeepSeek V4 Flash rates the plain prompt highest (92%) and Helppo at 68%. Both put Helppo first on facts kept. Per-judge results are in numbers.json.",
+ "tables": [
+  {
+   "title": "The live assistant: finding the right service for a question (199 held-out questions, 25,744 services)",
+   "columns": [
+    {
+     "key": "fits",
+     "label": "Points to a fitting service",
+     "fmt": "pct",
+     "bar": true
+    },
+    {
+     "key": "exact",
+     "label": "The exact service the question came from",
+     "fmt": "pct"
+    }
+   ],
+   "systems": [
+    {
+     "id": "assistant",
+     "label": "Helppo assistant",
+     "desc": "deepseek-v4-flash on Adaption with Adaption file_search over the catalogue dataset (up to 3 searches).",
+     "ours": true,
+     "m": {
+      "fits": {
+       "v": 0.7135678391959799,
+       "lo": 0.6482412060301508,
+       "hi": 0.7738693467336684
+      },
+      "exact": {
+       "v": 0.5879396984924623,
+       "lo": 0.5226130653266332,
+       "hi": 0.6532663316582915
+      }
+     }
+    },
+    {
+     "id": "bm25",
+     "label": "Keyword search",
+     "desc": "BM25 on Finnish word stems over the same catalogue text, top result.",
+     "m": {
+      "fits": {
+       "v": 0.23115577889447236,
+       "lo": 0.1708542713567839,
+       "hi": 0.2914572864321608
+      },
+      "exact": {
+       "v": 0.24120603015075376,
+       "lo": 0.18090452261306533,
+       "hi": 0.3015075376884422,
+       "label": "BM25 on Finnish stems, top result"
+      }
+     }
+    },
+    {
+     "id": "gold",
+     "label": "Check: the service the question was written from",
+     "desc": "Shows how often the judges accept the intended service.",
+     "m": {
+      "fits": {
+       "v": 0.9447236180904522,
+       "lo": 0.9095477386934674,
+       "hi": 0.9748743718592965
+      }
+     }
+    }
+   ],
+   "note": "Fitting service: both DeepSeek V4 Flash and Claude Opus 5.5, judging blind with the three services shuffled, say the service is a right place for this person (right topic, a provider that serves where they live, or a national service). No pick counts as a miss. Difference against keyword search +48 points (95% CI 41 to 56). The assistant said nothing fits for 13% of questions; median time 10 s."
+  },
+  {
+   "title": "AutoScientist: the model fine-tuned on Helppo against its base model (24 held-out rows)",
+   "columns": [
+    {
+     "key": "usable",
+     "label": "Usable answers",
+     "fmt": "pct",
+     "bar": true
+    },
+    {
+     "key": "facts",
+     "label": "Key facts kept",
+     "fmt": "pct"
+    },
+    {
+     "key": "unsup",
+     "label": "Invented claim",
+     "hint": "lower is better",
+     "fmt": "pct"
+    },
+    {
+     "key": "easy",
+     "label": "Easy Finnish, 1–5",
+     "fmt": "num1"
+    }
+   ],
+   "systems": [
+    {
+     "id": "ft_lora",
+     "label": "Qwen3.5-4B + AutoScientist LoRA",
+     "desc": "Fine-tuned by Adaption AutoScientist on the 1,147-row train split.",
+     "ours": true,
+     "m": {
+      "usable": {
+       "v": 0.3333333333333333,
+       "lo": 0.16666666666666666,
+       "hi": 0.5416666666666666
+      },
+      "facts": {
+       "v": 0.8166666666666667,
+       "lo": 0.7243055555555555,
+       "hi": 0.8986111111111111
+      },
+      "unsup": {
+       "v": 0.6666666666666666,
+       "lo": 0.4583333333333333,
+       "hi": 0.8333333333333334
+      },
+      "easy": {
+       "v": 4.3125,
+       "lo": 4.1875,
+       "hi": 4.416666666666667
+      }
+     }
+    },
+    {
+     "id": "ft_base",
+     "label": "Qwen3.5-4B base",
+     "desc": "The same model and input, no fine-tuning.",
+     "m": {
+      "usable": {
+       "v": 0.0,
+       "lo": 0.0,
+       "hi": 0.0
+      },
+      "facts": {
+       "v": 0.6659722222222222,
+       "lo": 0.5743055555555555,
+       "hi": 0.7583333333333333
+      },
+      "unsup": {
+       "v": 0.875,
+       "lo": 0.7083333333333334,
+       "hi": 1.0
+      },
+      "easy": {
+       "v": 2.3125,
+       "lo": 2.1458333333333335,
+       "hi": 2.4791666666666665
+      }
+     }
+    }
+   ],
+   "note": "Same blind judging and the same 'usable' definition as the first table, on the first 24 held-out rows (a small sample: 95% CI for the difference in usable 12 to 54 points). Method under AutoScientist below."
+  }
+ ],
  "method": [
   {
    "h": "What was measured"
@@ -289,7 +443,22 @@
    "h": "One change after a first look"
   },
   {
-   "p": "A first full run used an earlier gate that repaired answers with gemma-4-31b on Adaption. Judged by Claude Opus 5.5 alone, its answers were usable for 73% of rows, below the prompt-only baselines, mostly because repairs copied official wording back in. We saw that on the held-out rows, then compared repair models on a separate 30-row development set, picked Claude Sonnet 5.5, re-ran the whole dataset and the gated baseline with the same new gate, and judged everything again. The metric did not change."
+   "p": "A first full run used an earlier gate that repaired answers with gemma-4-31b on Adaption. Judged by Claude Opus 5.5 alone, its answers were usable for 73% of rows, below the prompt-only baselines in that same judging round (77% and 75%), mostly because repairs copied official wording back in (Easy Finnish 4.0/5). We saw that on the held-out rows, then compared repair models on a separate 30-row development set, picked Claude Sonnet 5.5, re-ran the whole dataset and the gated baseline with the same new gate, and judged everything again. The metric did not change."
+  },
+  {
+   "h": "The live assistant"
+  },
+  {
+   "p": "The Ask page answers any question about a Finnish public service. All 25,744 citizen services in the Suomi.fi snapshot with 300–8,000 characters of text are an Adaption dataset with a retrieval index (dataset 41b380dc-9047-4b5e-ba1b-40e2566323bf). Each question goes to Adaption's Responses API (deepseek-v4-flash) with Adaption's file_search tool on that index: the model searches, picks one service and answers in Easy Finnish from that service's text, with the same blueprint used to build the dataset. Live answers are not passed through the grounding gate."
+  },
+  {
+   "p": "Measured on the 199 held-out questions (asked in Finnish, never shown to the assistant before): it named a fitting service for 71% (95% CI 65%–77%) and the exact service the question was written from for 59%. Keyword search over the same texts: 23% and 24%. Script: scripts/eval_assistant.py, judged by scripts/judge_assistant.py."
+  },
+  {
+   "h": "AutoScientist"
+  },
+  {
+   "p": "AutoScientist fine-tuned Qwen/Qwen3.5-4B on the 1,147-row train split (3 iterations; best: LoRA r32, 5 epochs, learning rate 8e-05). Its own evaluation reported a best win rate of 0.27 against a target of 0.7. We downloaded the adapter and ran base and fine-tuned model ourselves (CPU, greedy, at most 320 new tokens, the same official text + question as input and no instructions) on the first 24 held-out rows, judged blind like the main evaluation. Usable: fine-tuned 33% against base 0% (difference 33 points, 95% CI 12 to 54); key facts kept 82% against 67%; answers with an invented claim 67% against 88%; Easy Finnish 4.3 against 2.3/5; words 71 against 95 (67% of base answers hit the length cap). 24 rows is a small sample: CPU generation took about 1–6 minutes per answer."
   },
   {
    "h": "Adaption's own scores"
@@ -304,7 +473,8 @@
    "ul": [
     "Questions and reference facts are model-written; the official texts are real. No native-speaker or Easy Language expert has reviewed the rows yet.",
     "All judges are language models. The gate's checker and rewriter (Claude Sonnet) share a model family with one judge (Claude Opus), which may favour its style; the other judge (DeepSeek) is from a different family, 'usable' needs both, and each judge's own results are published.",
-    "The same gate applied to the full-prompt baseline is reported as its own row, so the gate's effect and Adaption's effect can be read apart.",
+    "The same gate applied to the full-prompt baseline is reported as its own row, so the gate's effect and Adaption's effect can be read apart. Which held-out rows each gate dropped is in eval_gate_results.jsonl.",
+    "The live assistant's answers are written on the spot and not checked by the gate or a person; the page says so.",
     "Official texts change; each row records the service id and its last modified date."
    ]
   }
@@ -406,6 +576,202 @@
     "facts": 0.9045226130653267,
     "easy": 4.909547738693467,
     "unsup": 0.1507537688442211
+   }
+  }
+ },
+ "finetune": {
+  "n": 24,
+  "judges": [
+   "deepseek",
+   "opus"
+  ],
+  "model": "Qwen/Qwen3.5-4B",
+  "run_id": "1d0048bc-9c14-49eb-970b-847b187a976c",
+  "train_rows": 1147,
+  "iterations": 3.0,
+  "platform_best_win_rate": 0.2659,
+  "platform_target_win_rate": 0.7,
+  "hyperparams": {
+   "training_type": "lora",
+   "n_epochs": 5.0,
+   "learning_rate": 8e-05,
+   "lora_r": 32.0
+  },
+  "systems": {
+   "ft_base": {
+    "usable": {
+     "v": 0.0,
+     "lo": 0.0,
+     "hi": 0.0
+    },
+    "facts": {
+     "v": 0.6659722222222222,
+     "lo": 0.5743055555555555,
+     "hi": 0.7583333333333333
+    },
+    "unsup": {
+     "v": 0.875,
+     "lo": 0.7083333333333334,
+     "hi": 1.0
+    },
+    "easy": {
+     "v": 2.3125,
+     "lo": 2.1458333333333335,
+     "hi": 2.4791666666666665
+    },
+    "language": {
+     "v": 3.0208333333333335,
+     "lo": 2.7291666666666665,
+     "hi": 3.3333333333333335
+    },
+    "words": {
+     "v": 95.16666666666667,
+     "lo": 86.95833333333333,
+     "hi": 102.33333333333333
+    },
+    "capped": {
+     "v": 0.6666666666666666,
+     "lo": 0.4583333333333333,
+     "hi": 0.8333333333333334
+    }
+   },
+   "ft_lora": {
+    "usable": {
+     "v": 0.3333333333333333,
+     "lo": 0.16666666666666666,
+     "hi": 0.5416666666666666
+    },
+    "facts": {
+     "v": 0.8166666666666667,
+     "lo": 0.7243055555555555,
+     "hi": 0.8986111111111111
+    },
+    "unsup": {
+     "v": 0.6666666666666666,
+     "lo": 0.4583333333333333,
+     "hi": 0.8333333333333334
+    },
+    "easy": {
+     "v": 4.3125,
+     "lo": 4.1875,
+     "hi": 4.416666666666667
+    },
+    "language": {
+     "v": 3.875,
+     "lo": 3.6041666666666665,
+     "hi": 4.104166666666667
+    },
+    "words": {
+     "v": 71.45833333333333,
+     "lo": 64.375,
+     "hi": 78.75
+    },
+    "capped": {
+     "v": 0.0,
+     "lo": 0.0,
+     "hi": 0.0
+    }
+   }
+  },
+  "diff_usable": {
+   "v": 0.3333333333333333,
+   "lo": 0.125,
+   "hi": 0.5416666666666666
+  },
+  "text": "AutoScientist fine-tuned Qwen/Qwen3.5-4B on the 1,147-row train split (3 iterations; best: LoRA r32, 5 epochs, learning rate 8e-05). Its own evaluation reported a best win rate of 0.27 against a target of 0.7. We downloaded the adapter and ran base and fine-tuned model ourselves (CPU, greedy, at most 320 new tokens, the same official text + question as input and no instructions) on the first 24 held-out rows, judged blind like the main evaluation. Usable: fine-tuned 33% against base 0% (difference 33 points, 95% CI 12 to 54); key facts kept 82% against 67%; answers with an invented claim 67% against 88%; Easy Finnish 4.3 against 2.3/5; words 71 against 95 (67% of base answers hit the length cap). 24 rows is a small sample: CPU generation took about 1–6 minutes per answer."
+ },
+ "assistant": {
+  "model": "deepseek-v4-flash",
+  "n": 199,
+  "lang": [
+   "fi"
+  ],
+  "catalogue_services": 25744,
+  "dataset_id": "41b380dc-9047-4b5e-ba1b-40e2566323bf",
+  "exact": {
+   "assistant": {
+    "v": 0.5879396984924623,
+    "lo": 0.5226130653266332,
+    "hi": 0.6532663316582915
+   },
+   "in_search_results": {
+    "v": 0.6080402010050251,
+    "lo": 0.5376884422110553,
+    "hi": 0.6834170854271356
+   },
+   "baselines": {
+    "bm25_top1": {
+     "v": 0.10050251256281408,
+     "lo": 0.06030150753768844,
+     "hi": 0.1457286432160804,
+     "label": "BM25 on words, top result"
+    },
+    "stem_top1": {
+     "v": 0.24120603015075376,
+     "lo": 0.18090452261306533,
+     "hi": 0.3015075376884422,
+     "label": "BM25 on Finnish stems, top result"
+    },
+    "bm25_top3": {
+     "v": 0.1658291457286432,
+     "lo": 0.11557788944723618,
+     "hi": 0.22110552763819097,
+     "label": "BM25 on words, any of top 3"
+    },
+    "stem_top3": {
+     "v": 0.35678391959798994,
+     "lo": 0.2914572864321608,
+     "hi": 0.4221105527638191,
+     "label": "BM25 on Finnish stems, any of top 3"
+    }
+   },
+   "best_baseline": "stem_top1",
+   "diff_vs_best": {
+    "v": 0.34673366834170855,
+    "lo": 0.2663316582914573,
+    "hi": 0.4271356783919598
+   }
+  },
+  "not_found": 0.12562814070351758,
+  "seconds_median": 9.9,
+  "searches_mean": 2.1608040201005023,
+  "fits": {
+   "judges": [
+    "deepseek",
+    "opus"
+   ],
+   "n": 199,
+   "assistant": {
+    "v": 0.7135678391959799,
+    "lo": 0.6482412060301508,
+    "hi": 0.7738693467336684
+   },
+   "bm25_stem_top1": {
+    "v": 0.23115577889447236,
+    "lo": 0.1708542713567839,
+    "hi": 0.2914572864321608
+   },
+   "written_from_service": {
+    "v": 0.9447236180904522,
+    "lo": 0.9095477386934674,
+    "hi": 0.9748743718592965
+   },
+   "diff_vs_bm25": {
+    "v": 0.4824120603015075,
+    "lo": 0.40703517587939697,
+    "hi": 0.5577889447236181
+   },
+   "by_judge": {
+    "opus": {
+     "assistant": 0.7688442211055276,
+     "bm25": 0.2663316582914573,
+     "gold": 0.9899497487437185
+    },
+    "deepseek": {
+     "assistant": 0.7286432160804021,
+     "bm25": 0.23618090452261306,
+     "gold": 0.949748743718593
+    }
    }
   }
  }

@@ -59,10 +59,17 @@
    "desc": "For each held-out row, what the grounding gate did to the Helppo answer and to the full-prompt baseline (pass, repaired, dropped): needed to recompute 'usable'."
   },
   {
+   "name": "autoscientist_eval.jsonl",
+   "path": "/data/release/autoscientist_eval.jsonl",
+   "rows": 24,
+   "bytes": 60054,
+   "desc": "The AutoScientist evaluation: base and fine-tuned Qwen3.5-4B answers on held-out rows, with both judges' scores."
+  },
+  {
    "name": "numbers.json",
    "path": "/data/release/numbers.json",
    "rows": null,
-   "bytes": 18223,
+   "bytes": 24112,
    "desc": "Every number on the Results page."
   }
  ],
