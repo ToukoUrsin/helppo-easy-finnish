@@ -240,3 +240,4 @@ function route() {
 }
 addEventListener("hashchange", route);
 route();
+$("#q").addEventListener("input", () => { if ($("#ask-err").textContent) $("#ask-err").textContent = ""; });

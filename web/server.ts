@@ -13,6 +13,7 @@ const LIVE: { n: number; idx: Record<string, [string, string][]>; helppo: Record
 const sf = file(import.meta.dir + "/data/saved.json");
 const SAVED: Record<string, any> = (await sf.exists()) ? await sf.json() : {}; // answers from earlier live runs, shown when the live model is unavailable
 const URL0 = "https://www.suomi.fi/palvelut/palvelu/";
+const EXAMPLES = new Set<string>(((await file(PUB + "/data/examples.json").json()) as any[]).map(x => x.id));
 const norm = (s: string) => (s || "").trim().toLowerCase().replace(/\s+/g, " ");
 const qkey = (s: string) => norm(s).replace(/[^\p{L}\p{N} ]/gu, "");
 
@@ -34,12 +35,13 @@ function parseChunk(t: string) {
   const head = t.split("\ntext:")[0];
   for (const line of head.split("\n")) { const i = line.indexOf(": "); if (i > 0) m[line.slice(0, i).trim()] = line.slice(i + 2).trim(); }
   const ti = t.indexOf("\ntext:");
-  return { service: m.service || "", organisation: m.organisation || "", area: m.area || "", text: ti >= 0 ? t.slice(ti + 6).trim() : "" };
+  return { service: m.service || "", organisation: m.organisation || "", area: m.area || "", text: ti >= 0 ? t.slice(ti + 6).trim().replace(/\[puhelinnumero\]\d+/g, "[puhelinnumero]") : "" }; // the index removed phone numbers; drop digits the removal left behind
 }
 function lookup(service: string, org: string, area?: string) {
   const c = LIVE.idx[norm(service) + "|" + norm(org)] || [];
   const hit = (area && c.find(x => x[1] === area)) || c[0];
-  return hit ? { id: hit[0], url: URL0 + hit[0], helppo_row: LIVE.helppo[hit[0]] || null } : { id: null, url: null, helppo_row: null };
+  const row = hit && LIVE.helppo[hit[0]];
+  return hit ? { id: hit[0], url: URL0 + hit[0], helppo_row: row && EXAMPLES.has(row) ? row : null } : { id: null, url: null, helppo_row: null }; // link only rows the Examples page shows (held-out rows)
 }
 
 // The model forgets the summary rule now and then, so the server names the question's language in the input.
@@ -120,7 +122,8 @@ Bun.serve({
     if (/^\/(ask|results|data|e\/r\d{4})\/?$/.test(url.pathname)) return new Response(null, { status: 302, headers: { Location: "/#" + url.pathname.replace(/\/$/, "") } }); // the app routes by hash
     let p = decodeURIComponent(url.pathname);
     if (p.includes("..")) return new Response("Not found", { status: 404 });
-    if (p === "/" || !p.includes(".")) p = "/index.html";
+    if (p === "/" || p === "/index.html") p = "/index.html";
+    else if (!p.includes(".")) return new Response('<!doctype html><meta charset="utf-8"><title>Not found</title><p style="font:16px system-ui;margin:3em">Page not found. <a href="/">Helppo home</a></p>', { status: 404, headers: { "Content-Type": "text/html; charset=utf-8" } });
     const f = file(PUB + p);
     if (!(await f.exists())) return new Response("Not found", { status: 404 });
     const ext = p.split(".").pop() || "";

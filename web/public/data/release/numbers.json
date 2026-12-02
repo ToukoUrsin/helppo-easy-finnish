@@ -412,7 +412,7 @@
    "note": "Fitting service: both DeepSeek V4 Flash and Claude Opus 5.5, judging blind with the candidate services shuffled, say the service is a right place for this person (right topic, a provider that serves where they live, or a national service). No pick counts as a miss. Difference against Adaption file search alone +28 points (95% CI 20 to 36); against keyword search +58 points (95% CI 51 to 66). The assistant said nothing fits for 6% of questions; median time 13 s."
   },
   {
-   "title": "AutoScientist: the model fine-tuned on Helppo against its base model (24 held-out rows)",
+   "title": "AutoScientist: a model fine-tuned on an earlier Helppo release against its base model (24 held-out rows)",
    "columns": [
     {
      "key": "usable",
@@ -561,7 +561,9 @@
     "The live assistant's answers are written on the spot and not checked by the gate or a person; the page says so. Its answer rules were edited after the evaluation (mention a missing fact only when asked; the server names the question's language so English and Swedish questions get a summary); how it finds the service is unchanged. Phone numbers and email addresses are removed from its catalogue index, so it points to the service's Suomi.fi page for contact details.",
     "The synthetic questions often name the person's town, which makes finding the right local service easier than for real questions. Few rows come from some big national providers (for example Kela), because the sample is stratified by service class, not by how often people need a service.",
     "43 official texts end in '...' because the catalogue's own summary is cut there; answers are written from the text as published.",
-    "Gate repairs make answers longer: Helppo answers average {round(o['words']['v'])} words against {round(S['official']['m']['words']['v'])} for the official texts.",
+    "Gate repairs make answers longer: Helppo answers average 77 words against 131 for the official texts.",
+    "741 of the 1,302 released answers (57%) say what the service description does not tell ('Palvelun kuvaus ei kerro…'), sometimes about something the question did not ask; 40 use a first-person 'En tiedä…' instead. One train row (r0630) is a catalogue test template ('Mallipohja').",
+    "Two rows (r0098, r0468) carried a group email address and a staff mobile number from the catalogue; both are replaced with [sähköposti] / [puhelinnumero] in every released file, after judging.",
     "Official texts change; each row records the service id and its last modified date."
    ]
   }

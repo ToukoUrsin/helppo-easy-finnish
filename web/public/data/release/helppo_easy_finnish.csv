@@ -2780,7 +2780,7 @@ Nuorisovaltuustotoimintaa ohjaa vapaa-aikapäällikkö
 
 Nuorisolaki (72/2006) velvoittaa nuorten kuulemiseen. Nuorisolaissa sanotaan että, nuorille on järjestettävä mahdollisuus osallistua paikallista ja alueellista nuorisotyötä ja nuorisopolitiikkaa koskevien asioiden käsittelyyn. Lisäksi nuoria on kuultava heitä koskevien asioiden käsittelyssä.
 
-Toimi näin: Nuorisovaltuuston oma sähköpostiosoite on nuvahollola(a)gmail.com.
+Toimi näin: Nuorisovaltuuston oma sähköpostiosoite on [sähköposti].
 
 Edellytykset: Tieto- ja neuvontapalvelut on tarkoitettu alle 29-vuotiaille nuorille.","Voit vaikuttaa Hollolan nuorisovaltuuston kautta.
 
@@ -2789,7 +2789,7 @@ Nuorisovaltuusto on nuorten oma ryhmä. Sen kautta nuoret voivat vaikuttaa pää
 Nuorisolaki on laki nuorista. Sen mukaan nuorilta pitää kysyä mielipidettä asioista, jotka koskevat heitä.
 
 Toimi näin:
-1. Kirjoita ryhmän sähköpostiosoitteeseen: nuvahollola@gmail.com
+1. Kirjoita ryhmän sähköpostiosoitteeseen: [sähköposti]
 
 Neuvontapalvelut on tarkoitettu alle 29-vuotiaille. Sinä olet 16-vuotias.
 
@@ -2800,11 +2800,11 @@ The youth council is young people's own group. Through it, young people can infl
 The Youth Act is a law about young people. According to it, young people must be asked for their opinion on matters that concern them.
 
 Do this:
-1. Write to the group's email address: nuvahollola@gmail.com
+1. Write to the group's email address: [sähköposti]
 
 The counselling services are meant for people under 29. You are 16 years old.
 
-The service description does not say how you can join the group. Ask the youth council about it.","[{""fi"": ""Hollolassa nuorilla on oma vaikuttajaryhmä, nuorisovaltuusto."", ""en"": ""Young people in Hollola have their own advocacy group, the youth council.""}, {""fi"": ""Nuorisovaltuuston kautta nuoret voivat vaikuttaa päätöksentekoon ja toiminnan suunnitteluun."", ""en"": ""Through the youth council, young people can influence decision-making and the planning of activities.""}, {""fi"": ""Nuorisovaltuusto kokoontuu vähintään 11 kertaa vuodessa."", ""en"": ""The youth council meets at least 11 times a year.""}, {""fi"": ""Nuorisovaltuustoon saa yhteyden sähköpostilla osoitteeseen nuvahollola(a)gmail.com."", ""en"": ""The youth council can be contacted by email at nuvahollola(a)gmail.com.""}, {""fi"": ""Tieto- ja neuvontapalvelut on tarkoitettu alle 29-vuotiaille nuorille."", ""en"": ""The information and advice services are intended for young people under 29.""}]",repaired
+The service description does not say how you can join the group. Ask the youth council about it.","[{""fi"": ""Hollolassa nuorilla on oma vaikuttajaryhmä, nuorisovaltuusto."", ""en"": ""Young people in Hollola have their own advocacy group, the youth council.""}, {""fi"": ""Nuorisovaltuuston kautta nuoret voivat vaikuttaa päätöksentekoon ja toiminnan suunnitteluun."", ""en"": ""Through the youth council, young people can influence decision-making and the planning of activities.""}, {""fi"": ""Nuorisovaltuusto kokoontuu vähintään 11 kertaa vuodessa."", ""en"": ""The youth council meets at least 11 times a year.""}, {""fi"": ""Nuorisovaltuustoon saa yhteyden sähköpostilla osoitteeseen [sähköposti]."", ""en"": ""The youth council can be contacted by email at [sähköposti].""}, {""fi"": ""Tieto- ja neuvontapalvelut on tarkoitettu alle 29-vuotiaille nuorille."", ""en"": ""The information and advice services are intended for young people under 29.""}]",repaired
 r0099,train,2cadcde8-8108-48fc-b069-f373f6b2bea8,Karttatuotteet,Vaasan kaupunki,Vaasa,Geospatial data,https://www.suomi.fi/palvelut/palvelu/2cadcde8-8108-48fc-b069-f373f6b2bea8,Tarvitsen tarkan kartan Vaasasta. Mistä voin tilata kartan?,I need a detailed map of Vaasa. Where can I order a map?,"Vaasan kaupungin karttatuotannosta vastaa teknisen toimen kiinteistötoimi, joka palvelee kaikissa kaupunkialueen karttoihin liittyvissä asioissa.
 
 Vaasan kaupungin karttatuotannosta vastaa teknisen toimen kiinteistötoimi, joka palvelee kaikissa kaupunkialueen karttoihin liittyvissä asioissa. 
@@ -12902,9 +12902,9 @@ Palvelua saa suomeksi ja englanniksi. Jos tarvitset asiointia muulla kielellä, 
 
 Toimi näin: Kehittämisasiantuntijaan saat yhteyden puhelimitse, sähköpostilla tai whatsapilla. Ilmoita etukäteen tulkkauksen järjestämiseksi, mikäli haluat asioida muulla kuin suomen tai englannin kielellä.
 
-Kehittämisasiantuntija on tavoitettavissa ma–pe klo 8–15 numerosta +358 (0)40 483 8718 tai sähköpostitse. Asiantuntija on tavattavissa kunnanvirastolla asiointipisteen tiloissa maanantaisin klo 9-12. Mikäli tarvitset tulkkia, sovithan tapaamisesta etukäteen.","Soita Kaustisen kunnan kehittämisasiantuntijalle. Hän neuvoo sinua asunnon ja työn etsimisessä. Palvelu on kaikille kunnan maahanmuuttajille.
+Kehittämisasiantuntija on tavoitettavissa ma–pe klo 8–15 numerosta [puhelinnumero] tai sähköpostitse. Asiantuntija on tavattavissa kunnanvirastolla asiointipisteen tiloissa maanantaisin klo 9-12. Mikäli tarvitset tulkkia, sovithan tapaamisesta etukäteen.","Soita Kaustisen kunnan kehittämisasiantuntijalle. Hän neuvoo sinua asunnon ja työn etsimisessä. Palvelu on kaikille kunnan maahanmuuttajille.
 
-1. Soita numeroon +358 (0)40 483 8718.
+1. Soita numeroon [puhelinnumero].
 2. Soita maanantaista perjantaihin kello 8–15.
 3. Puhu suomea tai englantia.
 
@@ -12914,7 +12914,7 @@ Tarvitsetko tulkin? Tulkki auttaa sinua, kun puhut jotain muuta kieltä. Pyydä 
 
 Voit käyttää myös sähköpostia tai WhatsAppia. Sähköpostiosoitetta tai WhatsApp-numeroa ei ole palvelun kuvauksessa. Kysy ne Kaustisen kunnalta.","Call the development specialist of the municipality of Kaustinen. They advise you on looking for a home and a job. The service is for all immigrants in the municipality.
 
-1. Call +358 (0)40 483 8718.
+1. Call [puhelinnumero].
 2. Call Monday to Friday 8–15.
 3. Speak Finnish or English.
 
@@ -12922,7 +12922,7 @@ You can also meet them on Mondays 9–12. They are at the municipal office, at t
 
 Do you need an interpreter? An interpreter helps you when you speak some other language. Ask for an interpreter in advance. Then also agree on a meeting in advance.
 
-You can also use email or WhatsApp. The email address and WhatsApp number are not in the service description. Ask the municipality of Kaustinen for them.","[{""fi"": ""Palvelu on kaikille kunnan maahanmuuttajille, oleskeluluvan tyypistä tai maassaolon kestosta riippumatta."", ""en"": ""The service is for all immigrants in the municipality, regardless of residence permit type or length of stay.""}, {""fi"": ""Palvelusta saa tietoa ja tukea esimerkiksi asumiseen, opiskeluun ja työnhakuun."", ""en"": ""The service gives information and support with, for example, housing, studying and job seeking.""}, {""fi"": ""Kehittämisasiantuntijaan saa yhteyden puhelimella, sähköpostilla tai WhatsAppilla."", ""en"": ""You can contact the development specialist by phone, email or WhatsApp.""}, {""fi"": ""Asiantuntija on tavoitettavissa ma–pe klo 8–15 numerosta +358 (0)40 483 8718."", ""en"": ""The specialist can be reached Mon–Fri 8–15 at +358 (0)40 483 8718.""}, {""fi"": ""Asiantuntijan voi tavata kunnanvirastolla asiointipisteessä maanantaisin klo 9–12."", ""en"": ""You can meet the specialist at the municipal office service point on Mondays 9–12.""}, {""fi"": ""Palvelua saa suomeksi ja englanniksi; tulkki muulle kielelle pitää pyytää etukäteen."", ""en"": ""The service is in Finnish and English; an interpreter for other languages must be requested in advance.""}]",repaired
+You can also use email or WhatsApp. The email address and WhatsApp number are not in the service description. Ask the municipality of Kaustinen for them.","[{""fi"": ""Palvelu on kaikille kunnan maahanmuuttajille, oleskeluluvan tyypistä tai maassaolon kestosta riippumatta."", ""en"": ""The service is for all immigrants in the municipality, regardless of residence permit type or length of stay.""}, {""fi"": ""Palvelusta saa tietoa ja tukea esimerkiksi asumiseen, opiskeluun ja työnhakuun."", ""en"": ""The service gives information and support with, for example, housing, studying and job seeking.""}, {""fi"": ""Kehittämisasiantuntijaan saa yhteyden puhelimella, sähköpostilla tai WhatsAppilla."", ""en"": ""You can contact the development specialist by phone, email or WhatsApp.""}, {""fi"": ""Asiantuntija on tavoitettavissa ma–pe klo 8–15 numerosta [puhelinnumero]."", ""en"": ""The specialist can be reached Mon–Fri 8–15 at [puhelinnumero].""}, {""fi"": ""Asiantuntijan voi tavata kunnanvirastolla asiointipisteessä maanantaisin klo 9–12."", ""en"": ""You can meet the specialist at the municipal office service point on Mondays 9–12.""}, {""fi"": ""Palvelua saa suomeksi ja englanniksi; tulkki muulle kielelle pitää pyytää etukäteen."", ""en"": ""The service is in Finnish and English; an interpreter for other languages must be requested in advance.""}]",repaired
 r0469,train,d39ede20-a01f-4c8b-b2a8-2aa86f619798,Leppävaaran yksityisen hoidon tuen päiväkodit,Espoon kaupunki,Espoo,Day care,https://www.suomi.fi/palvelut/palvelu/d39ede20-a01f-4c8b-b2a8-2aa86f619798,"Etsin lapselleni yksityistä päiväkotia Espoon Leppävaarasta. Onko siellä päiväkoteja, joissa puhutaan englantia?","I am looking for a private daycare for my child in Leppävaara, Espoo. Are there daycares there where English is spoken?","Alla olevasta listasta löydät kaikki Leppävaaran alueen yksityisen hoidon tuen päiväkodit.
 
 Pääsääntöisesti listatut päiväkodit ovat...

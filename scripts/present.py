@@ -27,6 +27,9 @@ def _er():  # earlier full judging run (7 systems), for the judge-variance note
     ids = [r for r in by if len(by[r]) == 2]
     return {"plain": sum(all(U(by[r][j]["plain"]) for j in by[r]) for r in ids) / len(ids), "n_sys": len(L[0]["scores"])}
 ER = _er()
+NK = {"n": 0, "kerro": 0, "entieda": 0}
+for l in open(os.path.join(rel, "helppo_easy_finnish.jsonl")):
+    a = json.loads(l)["answer_easy_fi"]; NK["n"] += 1; NK["kerro"] += "ei kerro" in a; NK["entieda"] += "En tiedä" in a
 dup_n = 0
 for l in open(os.path.join(rel, "helppo_easy_finnish.jsonl")):
     t = json.loads(l)["official_text"]; ps = [x.strip() for x in t.split("\n") if x.strip()]
@@ -80,7 +83,9 @@ N = {
           "The live assistant's answers are written on the spot and not checked by the gate or a person; the page says so. Its answer rules were edited after the evaluation (mention a missing fact only when asked; the server names the question's language so English and Swedish questions get a summary); how it finds the service is unchanged. Phone numbers and email addresses are removed from its catalogue index, so it points to the service's Suomi.fi page for contact details.",
           "The synthetic questions often name the person's town, which makes finding the right local service easier than for real questions. Few rows come from some big national providers (for example Kela), because the sample is stratified by service class, not by how often people need a service.",
           "43 official texts end in '...' because the catalogue's own summary is cut there; answers are written from the text as published.",
-          "Gate repairs make answers longer: Helppo answers average {round(o['words']['v'])} words against {round(S['official']['m']['words']['v'])} for the official texts.",
+          f"Gate repairs make answers longer: Helppo answers average {round(o['words']['v'])} words against {round(S['official']['m']['words']['v'])} for the official texts.",
+          f"{NK['kerro']} of the {NK['n']:,} released answers ({p(NK['kerro'] / NK['n'])}) say what the service description does not tell ('Palvelun kuvaus ei kerro…'), sometimes about something the question did not ask; {NK['entieda']} use a first-person 'En tiedä…' instead. One train row (r0630) is a catalogue test template ('Mallipohja').",
+          "Two rows (r0098, r0468) carried a group email address and a staff mobile number from the catalogue; both are replaced with [sähköposti] / [puhelinnumero] in every released file, after judging.",
           "Official texts change; each row records the service id and its last modified date."]},
  ],
  "per_judge": {k: v["m"].get("by_judge") for k, v in S.items()},
@@ -88,7 +93,7 @@ N = {
 if F:
     N["finetune"] = F
     fs_ = F["systems"]
-    N["tables"].append({"title": f"AutoScientist: the model fine-tuned on Helppo against its base model ({F['n']} held-out rows)",
+    N["tables"].append({"title": f"AutoScientist: a model fine-tuned on an earlier Helppo release against its base model ({F['n']} held-out rows)",
       "columns": [c for c in N["columns"] if c["key"] != "words"],
       "systems": [{"id": "ft_lora", "label": "Qwen3.5-4B + AutoScientist LoRA", "desc": f"Fine-tuned by Adaption AutoScientist on the {F['train_rows']:,}-row train split of the iteration 2 release.", "ours": True, "m": {k: fs_["ft_lora"][k] for k in ("usable", "facts", "unsup", "easy")}},
                   {"id": "ft_base", "label": "Qwen3.5-4B base", "desc": "The same model and input, no fine-tuning.", "m": {k: fs_["ft_base"][k] for k in ("usable", "facts", "unsup", "easy")}}],

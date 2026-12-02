@@ -6,49 +6,49 @@
    "name": "helppo_easy_finnish.jsonl",
    "path": "/data/release/helppo_easy_finnish.jsonl",
    "rows": 1302,
-   "bytes": 5564639,
+   "bytes": 5564578,
    "desc": "The dataset. One row per service: question (fi, en), official text, Easy Finnish answer, English gloss, reference facts, source link."
   },
   {
    "name": "helppo_easy_finnish.csv",
    "path": "/data/release/helppo_easy_finnish.csv",
    "rows": 1302,
-   "bytes": 5149682,
+   "bytes": 5147601,
    "desc": "The same rows as CSV."
   },
   {
    "name": "helppo_chat_train.jsonl",
    "path": "/data/release/helppo_chat_train.jsonl",
    "rows": 1136,
-   "bytes": 4315283,
+   "bytes": 4315275,
    "desc": "Training split in chat format (system blueprint, official text + question, answer), ready for fine-tuning."
   },
   {
    "name": "seed_original.csv",
    "path": "/data/release/seed_original.csv",
    "rows": 1586,
-   "bytes": 4503360,
+   "bytes": 4500065,
    "desc": "The original dataset sent to Adaption: question, official text as the completion, context."
   },
   {
    "name": "adaption_v1_default.csv",
    "path": "/data/release/adaption_v1_default.csv",
    "rows": 1586,
-   "bytes": 9224252,
+   "bytes": 9224194,
    "desc": "Raw Adaption output, default settings (ablation)."
   },
   {
    "name": "adaption_v3_easy.csv",
    "path": "/data/release/adaption_v3_easy.csv",
    "rows": 1586,
-   "bytes": 7582843,
+   "bytes": 7582791,
    "desc": "Raw Adaption output, iteration 2: Easy Finnish blueprint + context, before the grounding gate."
   },
   {
    "name": "adaption_v4_strict.csv",
    "path": "/data/release/adaption_v4_strict.csv",
    "rows": 1586,
-   "bytes": 7611793,
+   "bytes": 7610154,
    "desc": "Raw Adaption output, iteration 3: strict Easy Finnish blueprint + context, before the grounding gate. The released answers start from these."
   },
   {
