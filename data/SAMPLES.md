@@ -29,37 +29,39 @@ Helsingin kaupunki · Helsinki · [source](https://www.suomi.fi/palvelut/palvelu
 > **Suositus:**
 > Etsi Helsingin kaupungin verkkosivuilta yhteystiedot **Koillisen suurpiirin stadiluotsille**. Hän on henkilökohtainen kontaktisi, joka ohjeistaa sinut eteenpäin riippumatta siitä, haluatko osallistua esimerkiksi asukastilaisuuksiin, jättää palautetta kaavoituksesta tai vaikuttaa muihin paikallisiin hankkeisiin.
 
-**Adaption, official text as context + Easy Finnish blueprint (42 words):**
+**Adaption, official text as context + strict Easy Finnish blueprint, the draft the gate starts from (52 words):**
 
-> Malmilla asuvana sinua auttaa Stadiluotsi Koillinen.
+> Stadiluotsi kertoo, miten voit vaikuttaa asioihin.
 > 
-> Stadiluotsi on henkilö, joka neuvoo kaupunkilaisia.
-> Hän kertoo, miten voit vaikuttaa omalla alueellasi.
-> Hän auttaa sinua osallistumaan alueen kehittämiseen.
-> Stadiluotsi opastaa sinut oikeiden palveluiden ääreen.
+> Asut Malmilla, joka on Koillisen suurpiirissä.
+> Koillisen alueella on oma stadiluotsi.
+> Stadiluotsi on henkilö, joka auttaa kaupunkilaisia.
+> Hän auttaa sinua osallistumaan alueesi kehittämiseen.
+> Stadiluotsilta saat tietoa vaikuttamisesta Helsingissä.
+> Hän auttaa sinua löytämään oikeat tavat osallistua.
 > 
-> Malmi kuuluu Helsingin koilliseen toimialueeseen.
-> Ota yhteyttä Stadiluotsi Koilliseen saadaksesi tietoa.
+> Tekstissä ei kerrota, miten otat yhteyttä stadiluotsiin.
+> Kysy lisätietoja Helsingin kaupungilta.
 
-**Final Helppo answer, after the grounding gate (repaired, 53 words):**
+**Final Helppo answer, after the grounding gate (repaired, 50 words):**
 
-> Stadiluotsi voi kertoa sinulle, miten voit vaikuttaa alueesi asioihin.
+> Koillisen alueen stadiluotsi kertoo sinulle, miten voit vaikuttaa.
 > 
-> Stadiluotsi auttaa kaupunkilaisia kehittämään omaa aluettaan. Hän kertoo, miten voit osallistua ja vaikuttaa Helsingissä.
+> Malmi kuuluu Helsingin koillisalueeseen. Tällä alueella on oma stadiluotsi. Stadiluotsi auttaa asukkaita olemaan mukana alueen kehittämisessä. Kehittää tarkoittaa, että alueesta tulee parempi.
 > 
-> Sinä asut Malmilla. Malmi on Helsingin koillisella alueella. Koillisella alueella on oma stadiluotsi. Palvelun nimi on Stadiluotsi Koillinen suurpiiri.
+> Stadiluotsi kertoo sinulle, miten voit vaikuttaa Helsingissä.
 > 
-> Teksti ei kerro, miten saat yhteyden stadiluotsiin. Kysy siitä Helsingin kaupungilta.
+> Palvelun kuvaus ei kerro, miten tai missä tapaat stadiluotsin. Kysy siitä Helsingin kaupungilta.
 
 **English gloss of the final answer:**
 
-> A stadiluotsi can tell you how you can influence matters in your area.
+> The stadiluotsi of the northeastern area tells you how you can have an influence.
 > 
-> A stadiluotsi helps city residents develop their own area. They tell you how you can take part and have influence in Helsinki.
+> Malmi belongs to the northeastern area of Helsinki. This area has its own stadiluotsi. The stadiluotsi helps residents take part in developing the area. To develop means that the area becomes better.
 > 
-> You live in Malmi. Malmi is in the north-eastern area of Helsinki. The north-eastern area has its own stadiluotsi. The service is called Stadiluotsi Koillinen suurpiiri.
+> The stadiluotsi tells you how you can have an influence in Helsinki.
 > 
-> The text does not say how you can contact the stadiluotsi. Ask the City of Helsinki about it.
+> The service description does not say how or where you meet the stadiluotsi. Ask the City of Helsinki about it.
 
 ---
 
@@ -99,42 +101,120 @@ Turun NMKY ry · Raisio, Pyhäranta, Loimaa · [source](https://www.suomi.fi/pal
 > 
 > He osaavat todennäköisesti ohjata sinut eteenpäin, varata ajan tapaamiselle tai kertoa, millaista apua on tarjolla juuri sinun tilanteeseesi. Älä epäröi ottaa yhteyttä, vaikka kielitaitosi olisi vähäinen – he ovat siellä auttaakseen juuri sinun kaltaisiasi ihmisiä.
 
-**Adaption, official text as context + Easy Finnish blueprint (53 words):**
+**Adaption, official text as context + strict Easy Finnish blueprint, the draft the gate starts from (46 words):**
 
 > Saat apua Turun NMKY:n maahanmuuttajapalveluista.
 > 
-> Palvelu on tarkoitettu sinulle, jos olet maahanmuuttaja ja sinulla on ongelmia.
-> He auttavat asuntoasioissa ja rahaongelmissa.
-> Voit tulla paikalle, vaikka puhut huonosti suomea.
-> Palvelu on suomenkielinen, mutta huono kieli ei haittaa.
-> 
-> Toimi näin:
-> 1. Soita heille arkisin kello 8–16.30.
-> 2. Kerro puhelimitse omista ongelmistasi.
-> 
-> Palvelu toimii Raision alueella.
-
-**Final Helppo answer, after the grounding gate (repaired, 49 words):**
-
-> Voit saada apua Turun NMKY:n maahanmuuttajapalvelusta.
-> 
-> He auttavat asumisen ja rahan ongelmissa. Palvelu on Raisiossa, Pyhärannassa ja Loimaalla. Palvelu on suomenkielinen. Voit silti tulla, vaikka puhut huonosti suomea.
+> Palvelu auttaa sinua, vaikka puhut suomea huonosti.
+> He neuvovat sinua asunto- ja raha-asioissa.
+> Palvelu on tarkoitettu Raisiossa asuville maahanmuuttajille.
+> Voit kysyä heiltä mitä vain.
 > 
 > Toimi näin:
 > 1. Soita heille arkisin kello 8–16.30.
 > 
-> Puhelinnumeroa ei ole tässä tekstissä. Kysy numeroa Turun NMKY:stä. Tekstissä ei kerrota hintaa.
+> Palvelu on suomenkielinen, mutta huono kielitaito ei ole este.
+
+**Final Helppo answer, after the grounding gate (repaired, 47 words):**
+
+> Saat apua Turun NMKY:n maahanmuuttajapalvelusta.
+> 
+> Palvelu auttaa asunto- ja raha-asioissa. Se on sinulle, jos olet maahanmuuttaja ja tarvitset apua. Raisio kuuluu palvelun alueeseen. Palvelu toimii suomeksi. Voit tulla, vaikka osaat suomea huonosti.
+> 
+> Toimi näin:
+> 1. Soita palveluun arkisin kello 8–16.30.
+> 
+> En tiedä puhelinnumeroa. Kysy numeroa Turun NMKY:stä.
 
 **English gloss of the final answer:**
 
-> You can get help from Turun NMKY's immigrant service.
+> You can get help from the immigrant service of Turun NMKY.
 > 
-> They help with housing and money problems. The service is in Raisio, Pyhäranta and Loimaa. The service is in Finnish. You can still come, even if you speak Finnish poorly.
+> The service helps with housing and money matters. It is for you if you are an immigrant and need help. Raisio belongs to the service's area. The service works in Finnish. You can come even if your Finnish is poor.
 > 
 > Do this:
-> 1. Call them on weekdays from 8 to 16.30.
+> 1. Call the service on weekdays from 8 to 16.30.
 > 
-> The phone number is not in this text. Ask Turun NMKY for the number. The text does not say the price.
+> I do not know the phone number. Ask Turun NMKY for the number.
+
+---
+
+## r0002 · Monipalveluliikenne
+
+Muuramen kunta · Muurame · [source](https://www.suomi.fi/palvelut/palvelu/b22c7309-5ced-4755-b391-897509ca5ca1)
+
+**Question:** Asun Muuramessa enkä aja autoa. Voinko päästä kunnan kyydillä kauppaan, ja miten varaan kyydin?  
+*I live in Muurame and I don't drive. Can I get to the shop with the municipality's transport, and how do I book a ride?*
+
+**Original (the official text, 79 words), first 400 characters:**
+
+> Muuramen kunnan sisäisestä palveluliikenteestä vastaa Monipalveluliikenne.
+> 
+> Muuramen kunnan alueella toimii arkipäivisin kunnan järjestämä Monipalveluliikenne, joka koostuu asiointiliikenteestä, koulu- ja sosiaalitoimen kuljetustehtävistä sekä kaikille avoimesta palveluliikenteestä. Monipalveluliikenteen reittejä ja aikatauluja voi tarkastella verkkosivuilta.
+> 
+> Toimi näin: Monipalveluliikenteeseen …
+
+**Adaption, default settings (164 words):**
+
+> Kyllä, voit päästä Muuramen kunnan järjestämällä **Monipalveluliikenteellä** kauppaan, vaikka et omistaisi autoa. Palvelu on tarkoitettu kaikille avoimeksi asiointiliikenteeksi, eikä se rajoitu vain esimerkiksi vanhusten tai vammaisten kuljetuksiin.
+> 
+> Jotta pääset käyttämään palvelua, sinun tulee toimia seuraavasti:
+> 
+> 1.  **Tarkista reitti ja aikataulu:** Ensin kannattaa käydä katsomassa Muuramen kunnan verkkosivuilta Monipalveluliikenteen nykyiset reitit ja aikataulut varmistaaksesi, että bussi kulkee haluamaasi kauppapaikkaan sinulle sopivana ajankohtana.
+> 2.  **Varaa paikka puhelimitse:** Kuljetus ei lähde automaattisesti, vaan se on **varattava erikseen**. Sinun tulee soittaa suoraan kuljetusyrittäjälle (liikennöitsijälle). Yrittäjän yhteystiedot löytyvät todennäköisesti kunnan verkkosivuilta kohdasta, jossa aikataulut julkaistaan.
+> 3.  **Huomioi varausaika:** Ilmoitus kuljetustarpeesta on tehtävä **edellisenä arkipäivänä klo 14.00 mennessä**. Esimerkiksi jos haluat kauppareissulle tiistaina, varaus on tehtävä maanantaina ennen kello 14:tä.
+> 
+> **Huomioitavaa lomien suhteen:**
+> *   Arkipäivisin palvelu toimii normaalisti, mutta **koulujen syys-, joulu- ja talvilomien aikana liikennettä ei ole lainkaan**.
+> *   **Kesäloman aikana** busseja ajetaan vain kerran viikossa, joten tällöin reittien tarkistaminen on erityisen tärkeää.
+> 
+> Koska reitit ajetaan tarpeen mukaan ja aikataulumuutokset ovat mahdollisia, puhelimitse varaaminen on ehdoton edellytys matkan onnistumiselle.
+
+**Adaption, official text as context + strict Easy Finnish blueprint, the draft the gate starts from (55 words):**
+
+> Kyllä, voit päästä kauppaan Muuramen Monipalveluliikenteellä.
+> 
+> Tämä on kaikille avoin palvelu.
+> Kyyti kulkee arkipäivisin.
+> Sinun pitää varata paikka puhelimitse.
+> Soita suoraan kuljetusyrittäjälle.
+> Ilmoita tarpeestasi edellisenä päivänä.
+> Puhelu pitää soittaa klo 14.00 mennessä.
+> Reitit ajetaan tarpeen mukaan.
+> Aikataulut voivat muuttua.
+> Kyyti ei kulje koulujen loma-aikoina.
+> Kesälomalla kyyti kulkee vain kerran viikossa.
+> Tarkista reitit ja ajat verkkosivuilta.
+
+**Final Helppo answer, after the grounding gate (repaired, 84 words):**
+
+> Voit käyttää kunnan kyytiä, mutta palvelun kuvaus ei kerro, meneekö se kauppaan. Kyydin nimi on Monipalveluliikenne. Osa kyydeistä on kaikille.
+> 
+> Näin varaat kyydin:
+> 1. Soita kuljetusyrittäjälle. Hän ajaa kyydit.
+> 2. Kerro, että tarvitset kyydin.
+> 3. Soita edellisenä päivänä ennen kello 14.00.
+> 
+> Kyyti kulkee arkisin. Auto ajaa reitin, kun joku tarvitsee kyydin. Aikataulut voivat muuttua. Reitit ja ajat löytyvät verkkosivuilta.
+> 
+> Kyyti ei kulje koulujen syyslomalla, joululomalla eikä talvilomalla. Koulujen kesälomalla se kulkee kerran viikossa.
+> 
+> Palvelun kuvaus ei kerro puhelinnumeroa eikä hintaa. Kysy ne Muuramen kunnalta.
+
+**English gloss of the final answer:**
+
+> You can use the municipal ride, but the service description does not say if it goes to the shop. The ride is called Monipalveluliikenne. Some of the rides are for everyone.
+> 
+> This is how you book a ride:
+> 1. Call the transport operator. They drive the rides.
+> 2. Say that you need a ride.
+> 3. Call the day before, before 14.00.
+> 
+> The ride runs on weekdays. The vehicle drives the route when someone needs a ride. The timetables can change. You can find the routes and times on the website.
+> 
+> The ride does not run during the schools' autumn holiday, Christmas holiday or winter holiday. During the schools' summer holiday it runs once a week.
+> 
+> The service description does not give the phone number or the price. Ask the municipality of Muurame for them.
 
 ---
 
@@ -170,61 +250,53 @@ Helsingin kaupunki, Kaupunkiympäristön toimiala · Helsinki · [source](https:
 > 
 > Tämä menettely on tarkoitettu elintarviketurvallisuuden varmistamiseen ja eläintautien leviämisen ehkäisyyn, joten se koskee kaikkia pitopaikkoja koosta tai pidon kestosta riippumatta.
 
-**Adaption, official text as context + Easy Finnish blueprint (66 words):**
+**Adaption, official text as context + strict Easy Finnish blueprint, the draft the gate starts from (80 words):**
 
 > Kyllä, sinun pitää ilmoittaa kanat Ruokavirastoon.
 > 
-> Ilmoitus on pakollinen myös kesäkanoille.
+> Ilmoitusvelvollisuus koskee siipikarjaa. Ilmoitus pitää tehdä, vaikka pidät kanoja vain kesän ajan.
 > 
 > Toimi näin:
-> 
 > 1. Tee ensin ilmoitus pitopaikasta.
 > 2. Tee sen jälkeen ilmoitus eläintenpidosta.
-> 3. Käytä Ruokaviraston sähköistä asiointipalvelua.
-> 4. Voit myös täyttää lomakkeen.
-> 5. Anna lomake oman kuntasi maaseutuelinkeinoviranomaiselle.
 > 
-> Tee ilmoitus ennen kuin haet kanat.
+> Voit tehdä ilmoituksen sähköisesti Ruokaviraston asiointipalvelussa. Vaihtoehtoisesti voit täyttää lomakkeen ja antaa sen Helsingin maaseutuelinkeinoviranomaiselle.
 > 
-> Ilmoita myös, jos lopetat kanien pidon.
+> Ilmoitus pitää tehdä ennen kuin aloitat kanien pidon. Sinun pitää ilmoittaa myös, kun lopetat kanien pidon. Ilmoitus pitää tehdä 30 vuorokauden sisällä pidon lopettamisesta.
 > 
-> Tee lopettamisilmoitus 30 vuorokauden kuluessa.
-> 
-> Koirat rekisteröidään eri rekisteriin.
-> 
-> Muista lemmikeistä ei tarvitse ilmoittaa.
+> Muista lemmikeistä ei tarvitse tehdä ilmoitusta, mutta kanat ovat siipikarjaa.
 
-**Final Helppo answer, after the grounding gate (repaired, 84 words):**
+**Final Helppo answer, after the grounding gate (repaired, 82 words):**
 
-> Kyllä, sinun pitää ilmoittaa kanojen pidosta Ruokavirastoon.
+> Kyllä, sinun pitää ilmoittaa kanoista Ruokavirastolle.
 > 
-> Ilmoitus pitää tehdä, vaikka pidät kanoja vain kesän.
+> Ilmoitus pitää tehdä, vaikka pidät kanoja vain vähän aikaa. Kanat ovat siipikarjaa. Siipikarjasta pitää ilmoittaa.
 > 
 > Toimi näin:
+> 1. Ilmoita ensin pitopaikka. Se on paikka, jossa kanat ovat.
+> 2. Ilmoita sitten, että pidät kanoja.
 > 
-> 1. Ilmoita ensin pitopaikka. Pitopaikka on paikka, jossa kanat ovat.
-> 2. Ilmoita sen jälkeen, että pidät kanoja.
-> 3. Tee molemmat ilmoitukset ennen kuin aloitat kanojen pidon.
+> Tee ilmoitukset ennen kuin aloitat.
 > 
-> Voit tehdä ilmoituksen Ruokaviraston sähköisessä palvelussa. Voit tehdä sen myös lomakkeella. Lomake menee kuntasi maaseutuelinkeinoviranomaiselle. Hän on kunnan viranomainen, joka kirjaa eläintenpidon rekisteriin.
+> Voit tehdä ilmoituksen Ruokaviraston sähköisessä palvelussa. Voit tehdä sen myös lomakkeella. Anna lomake kuntasi viranomaiselle, joka hoitaa maaseudun elinkeinoasioita. Hän kirjaa kanojen pidon rekisteriin.
 > 
-> Kun kanojen pito loppuu tai keskeytyy, ilmoita siitä. Tee ilmoitus 30 vuorokauden sisällä. Vuorokausi tarkoittaa päivää ja yötä.
+> Kun kesä loppuu, ilmoita myös, että lopetat kanojen pidon. Tee se 30 vuorokauden sisällä.
 
 **English gloss of the final answer:**
 
-> Yes, you must tell Ruokavirasto that you keep chickens.
+> Yes, you must notify Ruokavirasto about the chickens.
 > 
-> You must make the notification even if you keep chickens only for the summer.
+> You must make the notification even if you keep chickens only for a short time. Chickens are poultry. You must notify about poultry.
 > 
 > Do this:
+> 1. First notify the holding place. It is the place where the chickens are.
+> 2. Then notify that you keep chickens.
 > 
-> 1. First, register the holding. The holding is the place where the chickens are.
-> 2. After that, tell them that you keep chickens.
-> 3. Make both notifications before you start keeping chickens.
+> Make the notifications before you start.
 > 
-> You can make the notification in Ruokavirasto's online service. You can also make it with a form. The form goes to your municipality's rural business authority. This is the municipal official who records animal keeping in the register.
+> You can make the notification in Ruokavirasto's online service. You can also make it with a form. Give the form to the official in your municipality who handles rural business matters. This person records the keeping of the chickens in the register.
 > 
-> When you stop keeping chickens or take a break, tell them about it. Make the notification within 30 days. A day here means a day and a night.
+> When the summer ends, also notify that you stop keeping chickens. Do it within 30 days.
 
 ---
 
@@ -266,58 +338,52 @@ Pelastakaa Lapset ry, ruotsiksi Rädda Barnen rf · koko Suomi · [source](https
 > 
 > Jos tunnet olosi hyvin ahdistuneeksi tai haluat keskustella asiasta heti jonkun kanssa ennen lomakkeen täyttöä, voit soittaa maksuttomaan **Lasten ja nuorten puhelinnumeroon 116 111** (päivystää ympäri vuorokauden).
 
-**Adaption, official text as context + Easy Finnish blueprint (77 words):**
-
-> Kyllä, sinä voit ilmoittaa asiasta.
-> 
-> Sinun ei tarvitse tietää, onko teko rikos.
-> Voit tehdä ilmoituksen kaverisi puolesta.
-> Ilmoitus koskee netissä tapahtunutta häirintää.
-> 
-> Toimi näin:
-> 1. Mene Nettivihjeen lomakkeelle puhelimella tai tietokoneella.
-> 2. Lue sivun oikealla puolella olevat lisätiedot.
-> 3. Täytä Nuorille tarkoitettu lomake mahdollisimman tarkasti.
-> 4. Kaikkia kohtia ei tarvitse osata täyttää.
-> 5. Lähetä lomake vaikka se olisi keskeneräinen.
-> 6. Kirjoita lomakkeelle puhelinnumerosi ja sähköpostiosoitteesi.
-> 
-> He voivat ottaa sinuun yhteyttä tilanteen selvittämiseksi.
-> Lomake on tarkoitettu alle 18-vuotiaille.
-
-**Final Helppo answer, after the grounding gate (repaired, 77 words):**
+**Adaption, official text as context + strict Easy Finnish blueprint, the draft the gate starts from (75 words):**
 
 > Kyllä, voit ilmoittaa asiasta Nettivihjeeseen.
 > 
-> Sinun ei tarvitse tietää, onko se rikos. Ilmoita silti. Voit ilmoittaa myös kaverisi asiasta.
+> Sinun ei tarvitse tietää, onko teko rikos.
+> Voit tehdä ilmoituksen myös kaverin puolesta.
+> Tämä palvelu on tarkoitettu alle 18-vuotiaille.
 > 
 > Toimi näin:
-> 1. Mene puhelimella tai tietokoneella Nettivihjeen lomakkeelle.
+> 1. Mene Nettivihjeen lomakkeelle puhelaimella tai tietokoneella.
+> 2. Lue lisätiedot ja täytä nuorille tarkoitettu lomake.
+> 3. Täytä tiedot niin tarkasti kuin osaat.
+> 4. Kaikkia kohtia ei tarvitse täyttää, vaikka et osaisi.
+> 5. Lähetä lomake joka tapauksessa.
+> 6. Jätä puhelinnumerosi ja sähköpostiosoitteesi lomakkeelle.
+> Viranomaiset voivat olla sinuun yhteydessä niiden kautta.
+
+**Final Helppo answer, after the grounding gate (repaired, 79 words):**
+
+> Kyllä, voit ilmoittaa asiasta Nettivihjeeseen.
+> 
+> Sinun ei tarvitse tietää, onko se rikos. Ilmoita silti. Voit ilmoittaa myös kaverisi puolesta. Nuorten lomake on tarkoitettu kaikille alle 18-vuotiaille.
+> 
+> Toimi näin:
+> 1. Mene älypuhelimen tai tietokoneen selaimella Nettivihjeen lomakkeelle.
 > 2. Lue lisätiedot lomakkeen oikealta puolelta.
-> 3. Täytä Nettivihje nuorille -lomake mahdollisimman tarkasti.
-> 4. Jos et osaa täyttää kaikkea, se ei haittaa. Lähetä lomake silti.
+> 3. Täytä Nettivihje nuorille -lomake niin tarkasti kuin osaat.
+> 4. Jos et osaa täyttää kaikkia kohtia, se ei haittaa. Lähetä lomake silti.
 > 5. Kirjoita lomakkeeseen puhelinnumerosi ja sähköpostiosoitteesi.
 > 
-> Silloin sinuun voidaan ottaa yhteyttä, kun asiaa selvitetään.
-> 
-> Lomake on tarkoitettu kaikille alle 18-vuotiaille. Se sopii siis sinulle.
+> Kun he selvittävät asiaa, he voivat ottaa sinuun yhteyttä.
 
 **English gloss of the final answer:**
 
-> Yes, you can report it to Nettivihje.
+> Yes, you can report the matter to Nettivihje.
 > 
-> You do not need to know if it is a crime. Report it anyway. You can also report something that happened to your friend.
+> You do not need to know if it is a crime. Report it anyway. You can also report on behalf of your friend. The form for young people is meant for everyone under 18 years old.
 > 
 > Do this:
-> 1. Use your phone or computer to go to the Nettivihje form.
-> 2. Read the extra information on the right side of the form.
+> 1. Go to the Nettivihje form with the browser of a smartphone or computer.
+> 2. Read the additional information on the right side of the form.
 > 3. Fill in the Nettivihje nuorille form as carefully as you can.
-> 4. If you cannot fill in everything, that is okay. Send the form anyway.
+> 4. If you cannot fill in all the parts, it does not matter. Send the form anyway.
 > 5. Write your phone number and email address on the form.
 > 
-> Then someone can contact you when the matter is being looked into.
-> 
-> The form is meant for everyone under 18 years old. So it is right for you.
+> When they look into the matter, they can contact you.
 
 ---
 
@@ -354,39 +420,45 @@ Poliisi · koko Suomi · [source](https://www.suomi.fi/palvelut/palvelu/d0a53545
 > 
 > Muista käyttää silmälaseja ajaessasi heti, kun olet saanut tiedon ehdon muuttumisesta, vaikka fyysinen uusi kortti olisi vielä noutamatta.
 
-**Adaption, official text as context + Easy Finnish blueprint (39 words):**
+**Adaption, official text as context + strict Easy Finnish blueprint, the draft the gate starts from (55 words):**
 
 > Saat uuden kortin Ajovarma Oy:n palvelupisteestä.
 > 
-> Toimi näin:
-> 1. Poliisi tekee päätöksen ehdon muutoksesta.
-> 2. Poliisi antaa tarvittaessa väliaikaisen kortin.
-> 3. Hae uutta korttia Ajovarma Oy:n palvelupisteestä.
-> 4. Maksa maksu Ajovarman kanssa asioitaessa.
-> 
+> Poliisi on tehnyt päätöksen ehdoista.
+> Poliisi antaa sinulle tarvittaessa väliaikaisen kortin.
+> Sinun täytyy hakea uutta korttia Ajovarman palvelupisteestä.
+> Maksu suoritetaan, kun asioit Ajovarman kanssa.
 > Tekstissä ei kerrota maksun tarkkaa hintaa.
-
-**Final Helppo answer, after the grounding gate (repaired, 48 words):**
-
-> Saat uuden kortin Ajovarma Oy:n palvelupisteestä. Kortista pitää maksaa.
 > 
-> 1. Poliisi tekee päätöksen kortin ehdon muutoksesta.
-> 2. Poliisi antaa sinulle kortin, jos tarvitset sen. Voit käyttää sitä vähän aikaa.
+> Ajokorttiin voidaan merkitä ehto silmälaseista.
+> Tämä ehto tarkoittaa, että sinun täytyy käyttää silmälaseja ajaessa.
+> Ehto merkitään numeroin kortin taustapuolelle.
+
+**Final Helppo answer, after the grounding gate (repaired, 55 words):**
+
+> Uuden kortin haet Ajovarma Oy:n palvelupisteestä. Siitä pitää maksaa.
+> 
+> 1. Poliisi tekee päätöksen ehtojen muutoksesta.
+> 2. Tarvittaessa poliisi antaa sinulle väliaikaisen kortin.
 > 3. Hae uusi kortti Ajovarma Oy:n palvelupisteestä.
 > 4. Maksa, kun asioit Ajovarmassa.
 > 
-> Tekstissä ei kerrota hintaa. Kysy hinta Ajovarmasta.
+> Palvelun kuvaus ei kerro hintaa. Kysy hinta Ajovarmasta.
+> 
+> Silmälasiehto tarkoittaa, että käytät silmälaseja, kun ajat. Ehdot on merkitty kortin taakse numeroilla.
 
 **English gloss of the final answer:**
 
-> You get a new card from an Ajovarma Oy service point. You must pay for the card.
+> You get the new licence from an Ajovarma Oy service point. You have to pay for it.
 > 
-> 1. The police make a decision about changing the condition on the card.
-> 2. The police give you a card if you need one. You can use it for a short time.
-> 3. Get the new card from an Ajovarma Oy service point.
+> 1. The police make a decision on the change to the conditions.
+> 2. If needed, the police give you a temporary licence.
+> 3. Get the new licence from an Ajovarma Oy service point.
 > 4. Pay when you visit Ajovarma.
 > 
-> The text does not say the price. Ask Ajovarma for the price.
+> The service description does not give the price. Ask Ajovarma for the price.
+> 
+> The glasses condition means that you wear glasses when you drive. The conditions are marked with numbers on the back of the licence.
 
 ---
 
@@ -443,40 +515,36 @@ Espoon kaupunki · Espoo · [source](https://www.suomi.fi/palvelut/palvelu/98676
 > 
 > **Yhteenveto:** Lasku tulee Espoon kaupungilta, koska olet (tai kotitaloutesi on) käyttänyt kaupungin tarjoamaa palvelua. Teksti "Talouspalvelujen yhteystiedot" kertoo vain laskun lähettäneen osaston nimen, ei laskun sisältöä. Tarkista laskun tuoterivit tai ota yhteyttä yllä oleviin numeroihin selvittääksesi maksun kohteen.
 
-**Adaption, official text as context + Easy Finnish blueprint (37 words):**
+**Adaption, official text as context + strict Easy Finnish blueprint, the draft the gate starts from (42 words):**
+
+> Lasku tulee Espoon kaupungin antamasta palvelusta.
+> 
+> Espoon kaupunki lähettää laskuja asukkaille ja muille asiakkaille.
+> Laskut perustuvat sinulle annettuihin palveluihin.
+> Espoon Talouspalvelut laatii nämä myyntilaskut.
+> 
+> Tekstissä ei kerrota tarkemmin, mikä palvelu laskulla on.
+> Ota yhteyttä Espoon kaupungin Talouspalveluihin, jos haluat kysyä laskusta lisää.
+
+**Final Helppo answer, after the grounding gate (repaired, 34 words):**
 
 > Lasku tulee Espoon kaupungin Talouspalveluista.
 > 
-> Espoon kaupunki lähettää laskuja asukkaille.
-> Lasku perustuu sinulle annettuun palveluun.
-> Talouspalvelut laativat nämä myyntilaskut.
-> Kaupunki myös vastaanottaa laskuja yrityksiltä.
-> Tekstissä ei kerrota tarkempaa syytä juuri sinun laskullesi.
-> Kysy lisätietoja Espoon kaupungin Talouspalveluista.
-
-**Final Helppo answer, after the grounding gate (repaired, 41 words):**
-
-> Lasku tulee Espoon kaupungin Talouspalveluista.
+> Talouspalvelut tekevät laskuja Espoon asukkaille. Ne tekevät laskuja myös muille asiakkaille.
 > 
-> Talouspalvelut tekevät laskuja espoolaisille. Ne tekevät laskuja myös muille asiakkaille.
+> Lasku tulee palvelusta, jonka olet saanut.
 > 
-> Kaupunki lähettää laskun palvelusta, jonka olet saanut.
-> 
-> En tiedä, mistä palvelusta sinun laskusi tulee. Kysy sitä Espoon kaupungin Talouspalveluista.
-> 
-> Minulla ei ole heidän puhelinnumeroaan eikä osoitettaan.
+> Tieto ei kerro, mistä palvelusta sinun laskusi tulee. Kysy asiaa Espoon Talouspalveluista.
 
 **English gloss of the final answer:**
 
-> The bill comes from the City of Espoo Talouspalvelut.
+> The invoice comes from the City of Espoo's Talouspalvelut.
 > 
-> Talouspalvelut makes bills for people who live in Espoo. It also makes bills for other customers.
+> Talouspalvelut makes invoices for Espoo residents. It also makes invoices for other customers.
 > 
-> The city sends a bill for a service you have received.
+> The invoice comes from a service that you have received.
 > 
-> I do not know which service your bill is for. Ask the City of Espoo Talouspalvelut about it.
-> 
-> I do not have their phone number or address.
+> The information does not say which service your invoice comes from. Ask about it from Espoo's Talouspalvelut.
 
 ---
 
@@ -512,50 +580,43 @@ Suomen Reumaliitto ry · koko Suomi · [source](https://www.suomi.fi/palvelut/pa
 > 
 > Toivottavasti löydät pian juuri sen oikean ihmisen, jonka kanssa voit jakaa kokemuksiasi.
 
-**Adaption, official text as context + Easy Finnish blueprint (60 words):**
+**Adaption, official text as context + strict Easy Finnish blueprint, the draft the gate starts from (69 words):**
 
-> Voit löytää juteltavan ihmisen Suomen Reumaliitosta.
+> Voit löytää juttelemaan ymmärtävän ihmisen Suomen Reumaliitosta.
 > 
-> Reumaliitto auttaa sinua löytämään vertaistukijan.
-> Vertaistukija on ihminen, jolla on sama sairaus.
-> Hän on saanut koulutusta auttamiseen.
-> Voit jutella hänen kanssaan kahden kesken.
-> 
-> Toimi näin:
-> 1. Mene Reumaliiton Löydä vertaistukija -palveluun.
-> 2. Etsi tukijaa iän, paikkakunnan ja sairauden perusteella.
-> 3. Lue tukijoiden esittelyt palvelussa.
-> 4. Täytä yhteydenottolomake sopivalle tukijalle.
-> 
-> Tekstissä ei kerrota palvelun hintaa.
-
-**Final Helppo answer, after the grounding gate (repaired, 89 words):**
-
-> Löydät sellaisen ihmisen Reumaliitosta. Hän on vertaistukija.
-> 
-> Vertaistukija on koulutettu. Hän haluaa itse auttaa. Hänellä on reuma tai muu tuki- ja liikuntaelinsairaus. Se on sairaus, joka vaivaa kehon liikkumista. Tai hän on sairastavan läheinen. Hän kuuntelee ja ymmärtää. Hän ei kerro asioistasi muille. Te juttelette kahden kesken.
+> Reumaliitto tarjoaa vertaistukijoita. He ovat koulutettuja vapaaehtoisia. Heillä on itsellään reuma tai vastaava sairaus. He voivat olla myös sairaan läheisiä. Vertaistukija kuuntelee ja ymmärtää sinua. Hänellä on vaitiolovelvollisuus.
 > 
 > Toimi näin:
 > 1. Mene Reumaliiton Löydä vertaistukija -hakupalveluun.
-> 2. Hae tukijaa. Voit valita iän, paikkakunnan ja sairauden. Voit valita myös keskustelun aiheen.
-> 3. Lue tukijoiden esittelyt.
-> 4. Täytä yhteydenottolomake. Näin otat yhteyttä sinulle sopivaan tukijaan.
+> 2. Etsi tukijaa iän, paikkakunnan tai diagnoosin perusteella.
+> 3. Lue vertaistukijoiden esittelyt.
+> 4. Täytä palvelussa oleva yhteydenottolomake sopivalle henkilölle.
 > 
-> Teksti ei kerro hintaa. Kysy hinta Reumaliitosta.
+> Näin voit ottaa yhteyttä itsellesi sopivaan vertaistukijaan.
+
+**Final Helppo answer, after the grounding gate (repaired, 87 words):**
+
+> Löydät sellaisen ihmisen Reumaliiton kautta. Hän on vertaistukija. Palvelu on koko Suomessa.
+> 
+> Vertaistukija on vapaaehtoinen. Hän on saanut koulutuksen. Hän sairastaa itse reumaa tai muuta samanlaista sairautta. Hän voi olla myös sairastavan läheinen. Hän kuuntelee ja ymmärtää sinua. Hän ei kerro puheistanne muille. Te juttelette kahden kesken.
+> 
+> Toimi näin:
+> 1. Käytä Reumaliiton hakua. Sen nimi on Löydä vertaistukija.
+> 2. Voit hakea tukijaa iän, paikkakunnan tai sairauden mukaan. Voit hakea myös keskustelun aiheen mukaan.
+> 3. Lue tukijoiden esittelyt.
+> 4. Valitse sopiva tukija. Täytä lomake, jolla voit ottaa yhteyttä.
 
 **English gloss of the final answer:**
 
-> You can find such a person at Reumaliitto. They are a peer supporter.
+> You can find such a person through Reumaliitto. They are a peer supporter. The service is available all over Finland.
 > 
-> The peer supporter is trained. They themselves want to help. They have rheumatism or another musculoskeletal disease. It is a disease that affects how the body moves. Or they are close to someone who is ill. They listen and understand. They do not tell others about your matters. The two of you talk one-on-one.
+> A peer supporter is a volunteer. They have received training. They have rheumatism or another similar illness themselves. They can also be someone close to a person with the illness. They listen to you and understand you. They do not tell others what you talk about. You talk one-on-one.
 > 
 > Do this:
-> 1. Go to Reumaliitto's Löydä vertaistukija search service.
-> 2. Search for a supporter. You can choose age, town and disease. You can also choose the topic of conversation.
+> 1. Use Reumaliitto's search. It is called Löydä vertaistukija.
+> 2. You can search for a supporter by age, place of residence or illness. You can also search by conversation topic.
 > 3. Read the supporters' introductions.
-> 4. Fill in the contact form. This is how you contact a supporter who suits you.
-> 
-> The text does not say the price. Ask Reumaliitto about the price.
+> 4. Choose a suitable supporter. Fill in the form you can use to contact them.
 
 ---
 
@@ -591,179 +652,148 @@ Liikenne- ja viestintävirasto Traficom · koko Suomi · [source](https://www.su
 > 
 > Pääset palveluun osoitteessa [traficom.fi](https://www.traficom.fi) kohdasta "Oma asiointi", jossa tunnistaudut esimerkiksi verkkopankkitunnuksilla tai mobiilivarmenteella.
 
-**Adaption, official text as context + Easy Finnish blueprint (43 words):**
+**Adaption, official text as context + strict Easy Finnish blueprint, the draft the gate starts from (52 words):**
 
 > Voit tarkistaa maksamattomat verot Oma asiointi -palvelussa.
 > 
-> 1. Mene Oma asiointi -palveluun.
-> 2. Katso sieltä omat verovelkatietosi.
-> 3. Palvelu näyttää vain avoimien verojen määrän.
-> 4. Voit tulostaa tai tallentaa saamasi tiedot.
+> Palvelussa näet, onko sinulla maksamatonta ajoneuvoveroa tai autoveroa.
+> Näet myös mahdolliset jälki- ja lisäverot sekä polttoainemaksut.
+> Palvelu näyttää vain avoimien verojen määrän.
+> Voit selvittää vain omat verovelkatietosi.
+> Voit halutessasi tulostaa saamasi tiedot.
+> Voit myös tallentaa tiedot itsellesi.
 > 
-> Palvelussa voit selvittää vain omia tietojasi. Siellä näkyvät ajoneuvovero, autovero ja polttoainemaksu.
+> Käytä Liikenne- ja viestintävirasto Traficomin Oma asiointi -palvelua.
 
-**Final Helppo answer, after the grounding gate (repaired, 76 words):**
+**Final Helppo answer, after the grounding gate (repaired, 71 words):**
 
-> Voit katsoa verovelkasi Traficomin Oma asiointi -palvelussa.
+> Voit katsoa sen Traficomin Oma asiointi -palvelussa.
 > 
 > 1. Käytä Oma asiointi -palvelua.
-> 2. Katso, paljonko veroa on maksamatta.
-> 3. Halutessasi voit tulostaa tai tallentaa tiedot.
+> 2. Katso, paljonko maksamatonta veroa sinulla on.
+> 3. Jos haluat, tulosta tai tallenna tiedot.
 > 
-> Näet maksamattoman ajoneuvoveron. Näet myös maksamattoman autoveron ensirekisteröinnin jälkeen. Ensirekisteröinti tarkoittaa auton ensimmäistä rekisteröintiä.
+> Palvelu näyttää maksamattoman ajoneuvoveron. Se näyttää myös maksamattoman autoveron, kun auto on rekisteröity ensimmäisen kerran.
 > 
-> Näet lisäksi ajoneuvoveron jälkiveron ja lisäveron. Ne liittyvät ajoneuvoveroon. Näet myös polttoainemaksun.
+> Näet palvelussa myös ajoneuvoveron jälkiveron ja lisäveron. Näet siellä myös polttoainemaksun.
 > 
-> Palvelu näyttää vain avoimet verot. Ne ovat veroja, jotka ovat vielä maksamatta. Näet vain omat tietosi.
+> Palvelu näyttää vain maksamattomat verot. Näet vain omat tietosi.
 > 
-> Teksti ei kerro, miten kirjaudut palveluun. Kysy siitä Traficomilta.
+> Palvelun kuvauksessa ei kerrota, miten kirjaudut palveluun. Kysy siitä Traficomista.
 
 **English gloss of the final answer:**
 
-> You can check your tax debt in Traficom's Oma asiointi service.
+> You can check it in Traficom's Oma asiointi service.
 > 
 > 1. Use the Oma asiointi service.
-> 2. See how much tax is unpaid.
-> 3. If you want, you can print or save the information.
+> 2. See how much unpaid tax you have.
+> 3. If you want, print or save the information.
 > 
-> You can see unpaid vehicle tax. You can also see unpaid car tax after first registration. First registration means the first time a car is registered.
+> The service shows unpaid vehicle tax. It also shows unpaid car tax when the car is registered for the first time.
 > 
-> You can also see vehicle tax back tax and additional tax. They are related to vehicle tax. You can also see the fuel fee.
+> In the service you also see vehicle tax supplementary tax and additional tax. You also see the fuel fee there.
 > 
-> The service only shows open taxes. These are taxes that are still unpaid. You can only see your own information.
+> The service shows only unpaid taxes. You see only your own information.
 > 
-> The text does not say how you log in to the service. Ask Traficom about it.
+> The service description does not say how you log in to the service. Ask Traficom about it.
 
 ---
 
-## r0009 · Merikartat
+## r0010 · Laaja-alainen työ- ja toimintakyvyn toiminnallinen arviointi
 
-Väylävirasto · koko Suomi · [source](https://www.suomi.fi/palvelut/palvelu/4574fd30-47f1-44d3-9721-67c052c98965)
+Savonlinnan kaupunki · Rantasalmi, Sulkava, Savonlinna · [source](https://www.suomi.fi/palvelut/palvelu/6d51e684-e91a-4312-9de9-5062e0089969)
 
-**Question:** Minulla on vene. Mistä saan kartan järvelle tai merelle?  
-*I have a boat. Where can I get a map for the lake or the sea?*
+**Question:** Asun Savonlinnassa. Olen ollut kauan työtön ja minulla on sairaus. Voiko joku selvittää, millaista työtä pystyn tekemään?  
+*I live in Savonlinna. I have been unemployed for a long time and I have an illness. Can someone find out what kind of work I am able to do?*
 
-**Original (the official text, 46 words), first 400 characters:**
+**Original (the official text, 134 words), first 400 characters:**
 
-> Liikenneviraston merikartoitus julkaisee Suomen meri - ja järvialueelta painettuja ja elektronisia merikarttoja.
+> Palvelulla on tarkoitus selvittää laaja-alaisesti ja tarkoituksenmukaisilla keinoilla ja menetelmillä työnhakijan työ- ja toimintakykyä.
 > 
-> Liikenneviraston merikartoitus julkaisee Suomen meri - ja järvialueelta painettuja ja elektronisia merikarttoja sekä vastaa karttoihin liittyvän jatkuvan päivityspalvelun toiminnasta. Merikartoitus ylläpitää merikartoitustietojen aineistopalvelua ja julkaisee merikarttoihin liittyviä m…
+> Ohjaamme palveluun työnhakijat, joiden työnsaanti on vaikeutunut eri syistä. Palvelusta voivat hyötyä työnhakijat, joilla on vamma, rajoite, sairaus tai jokin muu syy, jonka arvioimme vaikuttavan mahdollisuuksiin tehdä työtä tai osallistua koulutukseen.
+> 
+> Palvelu…
 
-**Adaption, default settings (61 words):**
+**Adaption, default settings (240 words):**
 
-> Viralliset meri- ja järvikartat Suomessa julkaistaan Väyläviraston (aiemmin Liikennevirasto) Merikartoituksen toimesta. Saat sekä painettuja karttoja että elektronisia kartta-aineistoja heidän verkkokaupastaan tai palveluportaalistaan.
+> Kyllä, kuvaamasi tilanteeseesi (pitkäaikaistyöttömyys ja sairaus) on olemassa juuri tämä mainitsemasi palvelu, joka on suunniteltu selvittämään, millaista työtä pystyt tekemään terveydentilasi huomioon ottaen.
 > 
-> Palvelu löytyy osoitteesta: **merikartat.fi**
+> Palvelun nimi on **Laaja-alainen työ- ja toimintakyvyn toiminnallinen arviointi**, ja sitä järjestää Savonlinnan kaupunki alueellasi (Savonlinna, Rantasalmi, Sulkava).
 > 
-> Tästä osoitteesta voit:
-> *   Tilata painettuja karttoja.
-> *   Ladata elektronisia karttoja (esim. BSB/KAP-muodossa veneen plotteriin).
-> *   Tutustua ajantasaisiin päivitystietoihin ja muihin merenkulun julkaisuihin.
+> Tässä on tiivistettynä, miten pääset hyödyntämään tätä palvelua omassa tilanteessasi:
 > 
-> Karttoja on saatavilla myös monista hyvin varustetuista veneilyliikkeistä ja kirjakaupoista ympäri Suomen.
+> ### 1. Sopivuus tilanteeseesi
+> Kuvaamasi perusteet täyttävät palvelun edellytykset:
+> *   Olet ollut kauan työtön.
+> *   Sinulla on sairaus, joka vaikeuttaa työllistymistä.
+> *   Tavoitteenasi on selvittää, mitä töitä pystyt tekemään rajoitteistasi huolimatta.
+> 
+> Palvelussa tarkastellaan nimenomaan terveydellisiä, sosiaalisia ja elämänhallintaan liittyviä tekijöitä sen selvittämiseksi, mikä olisi sinulle sopiva työ- tai koulutuspolku.
+> 
+> ### 2. Näin toimit (Seuraavat askeleet)
+> Et voi hakea tätä palvelua suoraan itse, vaan prosessi vaatii viranomaisen arvioinnin. Toimi seuraavasti:
+> 
+> 1.  **Ota yhteys omaan työvoimaviranomaiseesi:**
+>     *   Jos olet TE-toimiston asiakas, ota yhteyttä omaan asiantuntijaasi.
+>     *   Jos olet kunnan työllisyyspalveluiden (ns. TYP-palvelut) asiakas Savonlinnassa, ota yhteyttä omaan ohjaajaasi.
+> 2.  **Kysy arviointipalvelusta:** Kerro haluavasi hakeutua "laaja-alaiseen työ- ja toimintakyvyn toiminnalliseen arviointiin". Perustele pyyntöäsi pitkäaikaistyöttömyydelläsi ja sairaudellasi, jotka estävät sinua hahmottamasta sopivia työtehtäviä.
+> 3.  **Työllistymissuunnitelma:** Jos työvoimaviranomainen katsoo palvelun olevan sinulle tarpeellinen, siitä sovitaan virallisesti **työllistymissuunnitelmassasi**. Tämä on edellytys palveluun pääsylle.
+> 
+> ### Yhteenveto
+> Koska asut Savonlinnassa ja kuulut kohderyhmään, sinulla on hyvät mahdollisuudet päästä tähän arviointiin. Arvioinnin tavoitteena on luoda realistinen kuva siitä, millaisissa tehtävissä voisit menestyä sairaudestasi huolimatta, ja tämän pohjalta laaditaan jatkosuunnitelma työllistymiseesi tai kuntoutukseen.
+> 
+> **Suositus:** Ota heti yhteyttä sinua palvelevaan viranomaiseen ja nosta tämä asia esiin seuraavassa tapaamisessasi tai puhelimitse.
 
-**Adaption, official text as context + Easy Finnish blueprint (37 words):**
+**Adaption, official text as context + strict Easy Finnish blueprint, the draft the gate starts from (64 words):**
 
-> Saat meri- ja järvikarttoja Väylävirastolta.
+> Kyllä, Savonlinnassa voi saada selvityksen siitä, mitä töitä pystyt tekemään.
 > 
-> Virasto julkaisee painettuja karttoja.
-> Virasto julkaisee myös sähköisiä karttoja.
-> Kartat kattavat koko Suomen.
-> Ne sopivat merelle ja järville.
-> Virasto päivittää karttoja jatkuvasti.
-> Palvelu löytyy osoitteesta, joka puuttuu tekstistä.
-> Kysy osoitetta suoraan Väylävirastolta.
+> Palvelu selvittää työkykyäsi, jos sinulla on sairaus tai olet ollut pitkään työtön.
+> Arviossa katsotaan terveyttäsi ja elämäntilannettasi.
+> Se auttaa löytämään sopivan työn tai koulutuksen.
+> 
+> Näin toimit:
+> 1. Ota yhteys oman alueesi työvoimaviranomaiseen.
+> 2. Kysy, voitko päästä tähän arviointipalveluun.
+> 
+> Pääset palveluun, jos olet työtön työnhakija.
+> Työvoimaviranomaisen pitää arvioida, että tarvitset palvelua.
+> Asiasta pitää sopia työllistymissuunnitelmassasi.
 
-**Final Helppo answer, after the grounding gate (repaired, 43 words):**
+**Final Helppo answer, after the grounding gate (repaired, 86 words):**
 
-> Väylävirasto julkaisee kartat Suomen merille ja järville.
+> Kyllä, voit kysyä apua. Savonlinnassa on palvelu, joka selvittää työkykyäsi.
 > 
-> Kartat ovat paperilla tai sähköisinä.
+> Työkyky tarkoittaa sitä, miten pystyt tekemään työtä. Palvelu selvittää myös, mikä siihen vaikuttaa. Syy voi olla esimerkiksi sairaus.
 > 
-> Virasto huolehtii myös karttojen päivityspalvelusta. Päivitys tarkoittaa, että kartan tiedot pysyvät uusina.
+> Toimi näin:
+> 1. Ota yhteys oman alueesi työvoimaviranomaiseen.
+> 2. Kysy, pääsetkö palveluun.
 > 
-> Teksti ei kerro palvelun osoitetta. Teksti ei kerro hintaa. Teksti ei kerro, miten karttoja saa.
+> Voit päästä palveluun, jos:
+> - Olet työtön työnhakija.
+> - Olet ollut pitkään työtön. Tai työn saaminen on vaikeaa.
+> - Työvoimaviranomainen näkee, että tarvitset palvelua.
+> - Palvelusta on sovittu työllistymissuunnitelmassasi. Se on suunnitelma siitä, miten pääset töihin.
 > 
-> Kysy nämä asiat Väylävirastolta.
-
-**English gloss of the final answer:**
-
-> Väylävirasto publishes maps of Finland's seas and lakes.
-> 
-> The maps are on paper or digital.
-> 
-> The agency also takes care of the map update service. Updating means that the map information stays new.
-> 
-> The text does not give the address of the service. The text does not give the price. The text does not say how to get the maps.
-> 
-> Ask Väylävirasto about these things.
-
----
-
-## r0011 · Työterveyshuollon palvelut
-
-Lumijoen kunta · Kempele, Liminka, Oulu · [source](https://www.suomi.fi/palvelut/palvelu/b3d6261b-7b0c-4ad9-aa70-c5129865947a)
-
-**Question:** Olen töissä Lumijoella. Kuka hoitaa työterveyden ja missä se on?  
-*I work in Lumijoki. Who provides occupational health care and where is it?*
-
-**Original (the official text, 65 words), first 400 characters:**
-
-> Työterveyshuolto on työntekijöiden terveyden ja työolojen kehittämiseen tähtäävää toimintaa, jolla tuetaan henkilön työkykyisyyttä koko työuran ajan.
-> 
-> Työterveyshuolto on työntekijöiden terveyden ja työolojen kehittämiseen tähtäävää toimintaa, jolla tuetaan henkilön työkykyisyyttä koko työuran ajan. Työnantaja ja työterveyshuollon palveluntuottaja suunnittelevat yhdessä työterveyshuollon toiminnan…
-
-**Adaption, default settings (55 words):**
-
-> Lumijoella työskentelevien työterveydenhuollon järjestää **Lumijoen kunta**, mutta varsinaiset palvelut tuottaa ulkoistettuna **Terveystalo Oy**.
-> 
-> Koska Lumijoen lähin toimipiste sijaitsee naapurikunnassa, sinun tulee hakeutua hoitoon Terveystalon **Kempeleen toimipisteeseen**.
-> 
-> Yhteenveto tiedoista:
-> *   **Palveluntuottaja:** Terveystalo Oy
-> *   **Sijainti:** Kempele (lähin toimipiste)
-> *   **Järjestäjä:** Lumijoen kunta
-> 
-> Suosittelen varaamaan ajan suoraan Terveystalon kautta (verkossa, sovelluksessa tai puhelimitse) ja valitsemaan vastaanottopaikaksi Kempeleen.
-
-**Adaption, official text as context + Easy Finnish blueprint (41 words):**
-
-> Lumijoen työterveyden hoitaa Terveystalo Oy.
-> 
-> Terveystalo on yksityinen lääkäriasema.
-> Lumijoen kunta on ostanut palvelun heiltä.
-> Lähin toimipiste on Kempeleessä.
-> Tekstissä ei kerrota tarkkaa osoitetta.
-> Kysy osoitetta Lumijoen kunnalta tai Terveystalosta.
-> Työnantaja ja Terveystalo suunnittelevat hoidon yhdessä.
-> Hoito tukee jaksamistasi työn aikana.
-
-**Final Helppo answer, after the grounding gate (repaired, 55 words):**
-
-> Lumijoella työterveyshuollon hoitaa Terveystalo Oy.
-> 
-> Työterveyshuolto tukee työntekijöiden terveyttä ja työoloja. Se tukee kykyäsi tehdä työtä koko työuran ajan.
-> 
-> Lumijoen kunta on antanut tämän tehtävän Terveystalolle.
-> 
-> Lähin paikka, jossa voit käydä, on Kempeleessä.
-> 
-> Työnantajasi ja Terveystalo suunnittelevat yhdessä, mitä työterveyshuolto tekee. He katsovat, mitä työpaikka tarvitsee.
-> 
-> Tekstissä ei ole tarkkaa osoitetta. Kysy osoitetta Lumijoen kunnalta.
+> Palvelun kuvaus ei kerro palvelun hintaa. Kysy hinta Savonlinnan kaupungilta.
 
 **English gloss of the final answer:**
 
-> In Lumijoki, occupational health care is provided by Terveystalo Oy.
+> Yes, you can ask for help. In Savonlinna there is a service that assesses your work ability.
 > 
-> Occupational health care supports workers' health and working conditions. It supports your ability to work during your whole working life.
+> Work ability means how well you are able to work. The service also finds out what affects it. The reason can be, for example, an illness.
 > 
-> The Municipality of Lumijoki has given this task to Terveystalo.
+> Do this:
+> 1. Contact the employment authority in your own area.
+> 2. Ask if you can get into the service.
 > 
-> The nearest place you can visit is in Kempele.
+> You can get into the service if:
+> - You are an unemployed jobseeker.
+> - You have been unemployed for a long time. Or it is hard for you to get work.
+> - The employment authority sees that you need the service.
+> - The service has been agreed in your employment plan. It is a plan for how you get into work.
 > 
-> Your employer and Terveystalo plan together what occupational health care does. They look at what the workplace needs.
-> 
-> The text does not have the exact address. Ask the Municipality of Lumijoki for the address.
+> The service description does not give the price of the service. Ask the City of Savonlinna for the price.
 
 ---

@@ -1,26 +1,26 @@
 {
  "title": "Get the data",
- "summary": "1,305 rows of Finnish public-service questions with grounded Easy Finnish answers, built from the Suomi.fi Service Catalogue with Adaption's Adaptive Data. Released under CC0, like its source.",
+ "summary": "1,302 rows of Finnish public-service questions with grounded Easy Finnish answers, built from the Suomi.fi Service Catalogue with Adaption's Adaptive Data. Released under CC0, like its source.",
  "files": [
   {
    "name": "helppo_easy_finnish.jsonl",
    "path": "/data/release/helppo_easy_finnish.jsonl",
-   "rows": 1305,
-   "bytes": 5561805,
+   "rows": 1302,
+   "bytes": 5564639,
    "desc": "The dataset. One row per service: question (fi, en), official text, Easy Finnish answer, English gloss, reference facts, source link."
   },
   {
    "name": "helppo_easy_finnish.csv",
    "path": "/data/release/helppo_easy_finnish.csv",
-   "rows": 1305,
-   "bytes": 5145965,
+   "rows": 1302,
+   "bytes": 5149682,
    "desc": "The same rows as CSV."
   },
   {
    "name": "helppo_chat_train.jsonl",
    "path": "/data/release/helppo_chat_train.jsonl",
-   "rows": 1147,
-   "bytes": 4348447,
+   "rows": 1136,
+   "bytes": 4315283,
    "desc": "Training split in chat format (system blueprint, official text + question, answer), ready for fine-tuning."
   },
   {
@@ -42,20 +42,27 @@
    "path": "/data/release/adaption_v3_easy.csv",
    "rows": 1586,
    "bytes": 7582843,
-   "desc": "Raw Adaption output, Easy Finnish blueprint + context, before the grounding gate."
+   "desc": "Raw Adaption output, iteration 2: Easy Finnish blueprint + context, before the grounding gate."
+  },
+  {
+   "name": "adaption_v4_strict.csv",
+   "path": "/data/release/adaption_v4_strict.csv",
+   "rows": 1586,
+   "bytes": 7611793,
+   "desc": "Raw Adaption output, iteration 3: strict Easy Finnish blueprint + context, before the grounding gate. The released answers start from these."
   },
   {
    "name": "eval_judgements.jsonl",
    "path": "/data/release/eval_judgements.jsonl",
    "rows": 398,
-   "bytes": 521704,
+   "bytes": 637304,
    "desc": "Every blind judgement on the held-out rows, both judges, all systems."
   },
   {
    "name": "eval_gate_results.jsonl",
    "path": "/data/release/eval_gate_results.jsonl",
    "rows": 199,
-   "bytes": 14203,
+   "bytes": 19141,
    "desc": "For each held-out row, what the grounding gate did to the Helppo answer and to the full-prompt baseline (pass, repaired, dropped): needed to recompute 'usable'."
   },
   {
@@ -66,10 +73,17 @@
    "desc": "The AutoScientist evaluation: base and fine-tuned Qwen3.5-4B answers on held-out rows, with both judges' scores."
   },
   {
+   "name": "assistant_eval.jsonl",
+   "path": "/data/release/assistant_eval.jsonl",
+   "rows": 199,
+   "bytes": 397318,
+   "desc": "The live-assistant evaluation: for each held-out question, the service the assistant named, the Adaption search-only pick, and both judges' blind fits verdicts."
+  },
+  {
    "name": "numbers.json",
    "path": "/data/release/numbers.json",
    "rows": null,
-   "bytes": 23534,
+   "bytes": 28926,
    "desc": "Every number on the Results page."
   }
  ],
@@ -81,7 +95,7 @@
    "ul": [
     "`question_fi` / `question_en`: a citizen's question (model-written).",
     "`official_text`: the service description as published in the Suomi.fi Service Catalogue.",
-    "`answer_easy_fi`: the Easy Finnish answer (Adaptive Data + grounding gate); `answer_easy_en`: English gloss.",
+    "`answer_easy_fi`: the Easy Finnish answer (Adaptive Data iteration 3 + grounding gate); `answer_easy_en`: English gloss.",
     "`reference_facts`: the facts a good answer must keep; `source_url`, `service_id`, `organisation`, `area`, `split` (train/eval)."
    ]
   },
@@ -91,7 +105,9 @@
   {
    "ul": [
     "`v1_default`: dataset `1a7a97b8-710c-497e-b23a-151558e5d23a`, 1,586 rows, quoted at 16 credits, status succeeded.",
-    "`v3_easy_grounded`: dataset `79bbc8f4-f71f-4fb8-9c07-1259a16e91eb`, 1,586 rows, quoted at 16 credits, status succeeded."
+    "`v3_easy_grounded`: dataset `79bbc8f4-f71f-4fb8-9c07-1259a16e91eb`, 1,586 rows, quoted at 16 credits, status succeeded.",
+    "`v4_eval`: dataset `2ffd248f-c4df-4247-818d-85e5ae65b218`, 199 rows, quoted at 2 credits, status succeeded.",
+    "`v4_train`: dataset `7774db0d-04f4-4872-9a14-b0a0e4164f4d`, 1,387 rows, quoted at 14 credits, status succeeded."
    ]
   },
   {

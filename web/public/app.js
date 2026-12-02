@@ -99,12 +99,12 @@ const L = {
         label: "Your question", ph: "For example: Miten haen lapsilisää?", ask: "Ask", asking: "Asking…", tryL: "Try", empty: "Write a question first.", wait: "Searching the catalogue and writing the answer. This takes about 5–15 seconds.",
         saved: "Saved answer from an earlier live run", live: "Live answer", none: "No service in the catalogue fits this question well enough. Try other words, or name the town or the benefit.",
         found: "Service found", inData: ["This service is also in the Helppo dataset: ", "see its checked answer", "."], checkWith: o => "Written only from this service's official text on Suomi.fi. Not checked by a person: check important details with " + (o || "the organisation") + ".",
-        official: "Official text the answer used", how: n => "How Adaption found it (" + n + (n > 1 ? " searches)" : " search)"), net: "Could not reach the server. Check your connection and try again.", fail: "The request failed. Try again in a moment." },
+        official: "Official text the answer used", how: n => "How Adaption found it (" + n + (n > 1 ? " searches)" : " search)"), howNone: n => "How Adaption searched (" + n + (n > 1 ? " searches)" : " search)"), net: "Could not reach the server. Check your connection and try again.", fail: "The request failed. Try again in a moment." },
   fi: { h: "Kysy julkisista palveluista", lede: n => "Kysy suomeksi tai englanniksi. Haku etsii sinulle sopivan palvelun Suomi.fi-palveluista. Palveluja on " + n + ". Vastaus on selkosuomea. Vastaus kertoo vain sen, mitä palvelun virallinen teksti sanoo.",
         label: "Sinun kysymyksesi", ph: "Esimerkiksi: Miten haen lapsilisää?", ask: "Kysy", asking: "Haetaan…", tryL: "Kokeile", empty: "Kirjoita ensin kysymys.", wait: "Haetaan palvelua ja kirjoitetaan vastausta. Tämä kestää noin 5–15 sekuntia.",
         saved: "Tallennettu vastaus aiemmasta hausta", live: "Vastaus juuri nyt", none: "Sopivaa palvelua ei löytynyt. Kokeile muita sanoja. Voit myös kertoa kunnan tai tuen nimen.",
         found: "Löytyi palvelu", inData: ["Tämä palvelu on myös Helppo-aineistossa: ", "katso tarkistettu vastaus", "."], checkWith: o => "Vastaus on kirjoitettu vain tämän palvelun virallisesta tekstistä Suomi.fi-sivulla. Ihminen ei ole tarkistanut vastausta. Tarkista tärkeät asiat: " + (o || "palvelun järjestäjä") + ".",
-        official: "Virallinen teksti, josta vastaus on kirjoitettu", how: n => "Näin Adaption löysi palvelun (" + n + (n > 1 ? " hakua)" : " haku)"), net: "Yhteys palvelimeen ei toimi. Tarkista yhteys ja yritä uudelleen.", fail: "Pyyntö ei onnistunut. Yritä hetken päästä uudelleen." }
+        official: "Virallinen teksti, josta vastaus on kirjoitettu", how: n => "Näin Adaption löysi palvelun (" + n + (n > 1 ? " hakua)" : " haku)"), howNone: n => "Näin Adaption haki (" + n + (n > 1 ? " hakua)" : " haku)"), net: "Yhteys palvelimeen ei toimi. Tarkista yhteys ja yritä uudelleen.", fail: "Pyyntö ei onnistunut. Yritä hetken päästä uudelleen." }
 };
 let lang = (() => { try { const s = localStorage.getItem("helppo-lang"); if (s === "fi" || s === "en") return s; } catch {} return /^fi\b/i.test(navigator.language || "") ? "fi" : "en"; })();
 const T = () => L[lang];
@@ -141,11 +141,11 @@ function serviceCard(s) {
     meta ? el("p", { class: "or", lang: "fi" }, meta) : null,
     s.helppo_row ? el("p", { class: "note" }, T().inData[0], el("a", { href: "#/e/" + s.helppo_row }, T().inData[1]), T().inData[2]) : null);
 }
-function howFound(searches) {
+function howFound(searches, hit = true) {
   if (!searches || !searches.length) return null;
   const found = f => el("li", { lang: "fi" }, f.service, el("span", { class: "or" }, " · " + [f.organisation, f.area].filter(Boolean).join(" · ")));
   const step = s => el("li", {}, el("span", { class: "qy", lang: "fi" }, "“" + (s.queries || []).join(", ") + "”"), el("ul", {}, (s.found || []).map(found)));
-  return el("details", { class: "how" }, el("summary", {}, svg('<path d="M9 5l7 7-7 7"/>'), T().how(searches.length)), el("ol", {}, searches.map(step)));
+  return el("details", { class: "how" }, el("summary", {}, svg('<path d="M9 5l7 7-7 7"/>'), (hit ? T().how : T().howNone)(searches.length)), el("ol", {}, searches.map(step)));
 }
 async function doAsk(pre) {
   if (busy) return;
@@ -175,7 +175,7 @@ async function doAsk(pre) {
       box.append(el("p", { class: "note" }, T().checkWith(j.service.organisation)));
       if (j.service.text) box.append(el("details", { class: "how" }, el("summary", {}, svg('<path d="M9 5l7 7-7 7"/>'), T().official), el("div", { class: "official", lang: "fi" }, j.service.text.split(/\n+/).map(t => t.trim()).filter(Boolean).map(t => el("p", {}, rich(t))))));
     }
-    const h = howFound(j.searches); if (h) box.append(h);
+    const h = howFound(j.searches, !!j.service); if (h) box.append(h);
     out.replaceChildren(box);
   } catch (e) {
     out.replaceChildren(); $("#ask-err").textContent = e instanceof TypeError ? T().net : e.message || T().fail;

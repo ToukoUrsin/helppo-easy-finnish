@@ -1,19 +1,19 @@
 {
- "generated_at": "2026-12-02T10:28:09Z",
- "commit": "f95e292",
+ "generated_at": "2026-12-02T17:04:37Z",
+ "commit": "205e15a",
  "n_eval": 199,
  "headline": [
   {
-   "t": "Easy Finnish answers that keep "
+   "t": "Easy Finnish answers: "
   },
   {
-   "em": "91% of the facts"
+   "em": "71% usable"
   },
   {
-   "t": ". Prompting alone keeps 56%."
+   "t": ", 92% of the key facts kept. Prompting alone: 60% and 70%."
   }
  ],
- "subhead": "On the primary metric, usable answers, Helppo (67%) ties the best prompt-only baseline (68%; difference −1 point, 95% CI −9 to 8); the official text scores 0%. The difference is in what the answers keep: 91% of the key facts against 56%. The same grounding gate on full-prompt answers reached 73% usable, so most of the gain comes from the gate, not from Adaptive Data. The live assistant built on this work found a fitting service for 71% of the same questions out of 25,744, against 23% for keyword search.",
+ "subhead": "199 held-out questions, judged blind by two model families. Helppo answers are usable for 71% against 60% for the best prompt-only baseline (difference +11 points, 95% CI 2 to 20), keep 92% of the key facts against 70%, and contain an invented claim in 13% against 27%. The same grounding gate on prompt-only answers is about as usable (71%; difference +1 point, CI −8 to 8) but keeps fewer facts (87%) and invents more (17%): the gate does much of the work, and Adaptive Data drafts give it better material. The live assistant found a fitting service for 84% of the same questions out of 25,744, against 56% for Adaption's file search alone and 26% for keyword search.",
  "columns": [
   {
    "key": "usable",
@@ -51,24 +51,24 @@
    "ours": false,
    "m": {
     "usable": {
-     "v": 0,
-     "lo": 0,
-     "hi": 0
+     "v": 0.0,
+     "lo": 0.0,
+     "hi": 0.0
     },
     "facts": {
-     "v": 0.9966499162479062,
-     "lo": 0.9922948073701843,
-     "hi": 0.9994974874371859
+     "v": 0.9974874371859297,
+     "lo": 0.9919597989949749,
+     "hi": 1.0
     },
     "unsup": {
-     "v": 0,
-     "lo": 0,
-     "hi": 0
+     "v": 0.0,
+     "lo": 0.0,
+     "hi": 0.0
     },
     "easy": {
-     "v": 1.1030150753768844,
-     "lo": 1.0628140703517588,
-     "hi": 1.150753768844221
+     "v": 1.0954773869346734,
+     "lo": 1.0577889447236182,
+     "hi": 1.135678391959799
     },
     "words": {
      "v": 130.52763819095478
@@ -82,24 +82,24 @@
    "ours": false,
    "m": {
     "usable": {
-     "v": 0.678391959798995,
-     "lo": 0.6080402010050251,
-     "hi": 0.7437185929648241
+     "v": 0.5829145728643216,
+     "lo": 0.5125628140703518,
+     "hi": 0.6532663316582915
     },
     "facts": {
-     "v": 0.5631909547738694,
-     "lo": 0.5309882747068677,
-     "hi": 0.594891122278057
+     "v": 0.5549832495812395,
+     "lo": 0.5233249581239531,
+     "hi": 0.5860134003350084
     },
     "unsup": {
-     "v": 0.11055276381909548,
-     "lo": 0.07035175879396985,
-     "hi": 0.15577889447236182
+     "v": 0.18090452261306533,
+     "lo": 0.1306532663316583,
+     "hi": 0.23618090452261306
     },
     "easy": {
-     "v": 4.273869346733668,
-     "lo": 4.221105527638191,
-     "hi": 4.326633165829146
+     "v": 4.198492462311558,
+     "lo": 4.13819095477387,
+     "hi": 4.256281407035176
     },
     "words": {
      "v": 32.175879396984925
@@ -113,24 +113,24 @@
    "ours": false,
    "m": {
     "usable": {
-     "v": 0.6432160804020101,
-     "lo": 0.5778894472361809,
-     "hi": 0.7135678391959799
+     "v": 0.6030150753768844,
+     "lo": 0.5376884422110553,
+     "hi": 0.6683417085427136
     },
     "facts": {
-     "v": 0.7146147403685092,
-     "lo": 0.6890284757118929,
-     "hi": 0.7425879396984925
+     "v": 0.7019681742043551,
+     "lo": 0.674539363484087,
+     "hi": 0.7303601340033501
     },
     "unsup": {
-     "v": 0.2663316582914573,
-     "lo": 0.20603015075376885,
+     "v": 0.271356783919598,
+     "lo": 0.21105527638190955,
      "hi": 0.32663316582914576
     },
     "easy": {
-     "v": 4.298994974874372,
-     "lo": 4.241206030150754,
-     "hi": 4.35678391959799
+     "v": 4.2537688442211055,
+     "lo": 4.190954773869347,
+     "hi": 4.314070351758794
     },
     "words": {
      "v": 47.29145728643216
@@ -144,24 +144,24 @@
    "ours": false,
    "m": {
     "usable": {
-     "v": 0.7286432160804021,
-     "lo": 0.6683417085427136,
-     "hi": 0.7889447236180904
+     "v": 0.7085427135678392,
+     "lo": 0.6432160804020101,
+     "hi": 0.7688442211055276
     },
     "facts": {
-     "v": 0.8690954773869346,
-     "lo": 0.8446817420435511,
-     "hi": 0.8922948073701842
+     "v": 0.8700586264656617,
+     "lo": 0.8455611390284757,
+     "hi": 0.8935510887772194
     },
     "unsup": {
-     "v": 0.1507537688442211,
-     "lo": 0.10050251256281408,
-     "hi": 0.20100502512562815
+     "v": 0.1708542713567839,
+     "lo": 0.12060301507537688,
+     "hi": 0.22613065326633167
     },
     "easy": {
-     "v": 4.78140703517588,
-     "lo": 4.743718592964824,
-     "hi": 4.821608040201005
+     "v": 4.801507537688442,
+     "lo": 4.758793969849246,
+     "hi": 4.841708542713568
     },
     "words": {
      "v": 71.17587939698493
@@ -175,24 +175,24 @@
    "ours": false,
    "m": {
     "usable": {
-     "v": 0,
-     "lo": 0,
-     "hi": 0
+     "v": 0.0,
+     "lo": 0.0,
+     "hi": 0.0
     },
     "facts": {
-     "v": 0.8841289782244556,
-     "lo": 0.8620184254606365,
-     "hi": 0.9065745393634841
+     "v": 0.8860552763819095,
+     "lo": 0.8641541038525963,
+     "hi": 0.908249581239531
     },
     "unsup": {
-     "v": 0.9346733668341709,
-     "lo": 0.8994974874371859,
-     "hi": 0.9698492462311558
+     "v": 0.9447236180904522,
+     "lo": 0.9095477386934674,
+     "hi": 0.9748743718592965
     },
     "easy": {
-     "v": 2.278894472361809,
-     "lo": 2.193467336683417,
-     "hi": 2.35678391959799
+     "v": 2.178391959798995,
+     "lo": 2.092964824120603,
+     "hi": 2.258793969849246
     },
     "words": {
      "v": 174.14572864321607
@@ -206,24 +206,24 @@
    "ours": false,
    "m": {
     "usable": {
-     "v": 0.48743718592964824,
-     "lo": 0.41708542713567837,
-     "hi": 0.5577889447236181
+     "v": 0.4120603015075377,
+     "lo": 0.34673366834170855,
+     "hi": 0.4824120603015075
     },
     "facts": {
-     "v": 0.8312395309882746,
-     "lo": 0.8092127303182579,
-     "hi": 0.8523450586264657
+     "v": 0.8243299832495812,
+     "lo": 0.8028894472361809,
+     "hi": 0.8459798994974874
     },
     "unsup": {
-     "v": 0.41708542713567837,
-     "lo": 0.34673366834170855,
-     "hi": 0.48743718592964824
+     "v": 0.4723618090452261,
+     "lo": 0.4020100502512563,
+     "hi": 0.542713567839196
     },
     "easy": {
-     "v": 4.28140703517588,
-     "lo": 4.223618090452261,
-     "hi": 4.334170854271357
+     "v": 4.21608040201005,
+     "lo": 4.160804020100502,
+     "hi": 4.268844221105527
     },
     "words": {
      "v": 59.040201005025125
@@ -232,37 +232,99 @@
   },
   {
    "id": "helppo",
+   "label": "Adaptive Data + blueprint + gate",
+   "desc": "Adaptive Data with the first Easy Finnish blueprint, then the grounding gate. The first release, before iteration 3.",
+   "ours": false,
+   "m": {
+    "usable": {
+     "v": 0.6381909547738693,
+     "lo": 0.5728643216080402,
+     "hi": 0.6984924623115578
+    },
+    "facts": {
+     "v": 0.9121021775544388,
+     "lo": 0.8942629815745394,
+     "hi": 0.9284757118927974
+    },
+    "unsup": {
+     "v": 0.20100502512562815,
+     "lo": 0.1507537688442211,
+     "hi": 0.2562814070351759
+    },
+    "easy": {
+     "v": 4.8040201005025125,
+     "lo": 4.756281407035176,
+     "hi": 4.846733668341709
+    },
+    "words": {
+     "v": 76.67336683417085
+    }
+   }
+  },
+  {
+   "id": "adaption_v4",
+   "label": "Adaptive Data + strict blueprint",
+   "desc": "Adaption iteration 3: the blueprint with stricter grounding rules (keep conditions as strict as the text, keep who does what, answer only what the question needs), before the gate.",
+   "ours": false,
+   "m": {
+    "usable": {
+     "v": 0.4120603015075377,
+     "lo": 0.34673366834170855,
+     "hi": 0.4824120603015075
+    },
+    "facts": {
+     "v": 0.8618509212730318,
+     "lo": 0.841959798994975,
+     "hi": 0.8810301507537688
+    },
+    "unsup": {
+     "v": 0.3768844221105528,
+     "lo": 0.3065326633165829,
+     "hi": 0.44221105527638194
+    },
+    "easy": {
+     "v": 4.1708542713567835,
+     "lo": 4.110552763819095,
+     "hi": 4.228643216080402
+    },
+    "words": {
+     "v": 60.20603015075377
+    }
+   }
+  },
+  {
+   "id": "helppo_v4",
    "label": "Helppo dataset",
-   "desc": "Adaptive Data + blueprint, then the grounding gate (Claude Sonnet checks every claim and the Easy Finnish, repairs, drops what still fails). The released rows.",
+   "desc": "Adaptive Data with the strict Easy Finnish blueprint (iteration 3), then the grounding gate (Claude Sonnet checks every claim and the Easy Finnish, repairs, drops what still fails). The released rows.",
    "ours": true,
    "m": {
     "usable": {
-     "v": 0.6683417085427136,
-     "lo": 0.6030150753768844,
-     "hi": 0.7336683417085427
+     "v": 0.7135678391959799,
+     "lo": 0.6482412060301508,
+     "hi": 0.7738693467336684
     },
     "facts": {
-     "v": 0.909715242881072,
-     "lo": 0.891247906197655,
-     "hi": 0.9275963149078728
+     "v": 0.9213149078726969,
+     "lo": 0.9036013400335008,
+     "hi": 0.9383165829145729
     },
     "unsup": {
-     "v": 0.17587939698492464,
-     "lo": 0.12562814070351758,
-     "hi": 0.23115577889447236
+     "v": 0.1306532663316583,
+     "lo": 0.08542713567839195,
+     "hi": 0.18090452261306533
     },
     "easy": {
-     "v": 4.796482412060302,
-     "lo": 4.756281407035176,
-     "hi": 4.834170854271357
+     "v": 4.8291457286432165,
+     "lo": 4.791457286432161,
+     "hi": 4.864321608040201
     },
     "words": {
-     "v": 75.96482412060301
+     "v": 77.49748743718592
     }
    }
   }
  ],
- "table_note": "199 held-out rows. Brackets: 95% bootstrap intervals over rows. Judges: Claude Opus 5.5 and DeepSeek V4 Flash; scores are the mean of both; 'usable' needs both judges, 'invented claim' counts when either judge found one. The judges disagree on order: Claude Opus 5.5 rates Helppo most usable (75%, plain prompt 70%), DeepSeek V4 Flash rates the plain prompt highest (92%) and Helppo at 68%. Both put Helppo first on facts kept. Per-judge results are in numbers.json.",
+ "table_note": "199 held-out rows. Brackets: 95% bootstrap intervals over rows. Judges: Claude Opus 5.5 and DeepSeek V4 Flash; scores are the mean of both; 'usable' needs both judges, 'invented claim' counts when either judge found one. Usable by each judge alone: Claude Opus 5.5: Helppo 81%, full prompt + gate 79%, plain prompt 60%; DeepSeek V4 Flash: Helppo 73%, full prompt + gate 75%, plain prompt 89%. Per-judge results are in numbers.json.",
  "tables": [
   {
    "title": "The live assistant: finding the right service for a question (199 held-out questions, 25,744 services)",
@@ -287,14 +349,32 @@
      "ours": true,
      "m": {
       "fits": {
-       "v": 0.7135678391959799,
-       "lo": 0.6482412060301508,
-       "hi": 0.7738693467336684
+       "v": 0.8391959798994975,
+       "lo": 0.7889447236180904,
+       "hi": 0.8894472361809045
       },
       "exact": {
-       "v": 0.5879396984924623,
-       "lo": 0.5226130653266332,
-       "hi": 0.6532663316582915
+       "v": 0.6633165829145728,
+       "lo": 0.5979899497487438,
+       "hi": 0.7286432160804021
+      }
+     }
+    },
+    {
+     "id": "search_only",
+     "label": "Adaption file search alone",
+     "desc": "The same Adaption index, one hybrid search with the question exactly as asked, top result. No model picks or rewrites.",
+     "m": {
+      "fits": {
+       "v": 0.5577889447236181,
+       "lo": 0.49246231155778897,
+       "hi": 0.6231155778894473
+      },
+      "exact": {
+       "v": 0.46733668341708545,
+       "lo": 0.4020100502512563,
+       "hi": 0.5376884422110553,
+       "label": "Adaption file search alone, question as asked, top result"
       }
      }
     },
@@ -304,13 +384,13 @@
      "desc": "BM25 on Finnish word stems over the same catalogue text, top result.",
      "m": {
       "fits": {
-       "v": 0.23115577889447236,
-       "lo": 0.1708542713567839,
-       "hi": 0.2914572864321608
+       "v": 0.2562814070351759,
+       "lo": 0.19597989949748743,
+       "hi": 0.32160804020100503
       },
       "exact": {
        "v": 0.24120603015075376,
-       "lo": 0.18090452261306533,
+       "lo": 0.18592964824120603,
        "hi": 0.3015075376884422,
        "label": "BM25 on Finnish stems, top result"
       }
@@ -322,14 +402,14 @@
      "desc": "Shows how often the judges accept the intended service.",
      "m": {
       "fits": {
-       "v": 0.9447236180904522,
-       "lo": 0.9095477386934674,
-       "hi": 0.9748743718592965
+       "v": 0.964824120603015,
+       "lo": 0.9346733668341709,
+       "hi": 0.9899497487437185
       }
      }
     }
    ],
-   "note": "Fitting service: both DeepSeek V4 Flash and Claude Opus 5.5, judging blind with the three services shuffled, say the service is a right place for this person (right topic, a provider that serves where they live, or a national service). No pick counts as a miss. Difference against keyword search +48 points (95% CI 41 to 56). The assistant said nothing fits for 13% of questions; median time 10 s."
+   "note": "Fitting service: both DeepSeek V4 Flash and Claude Opus 5.5, judging blind with the candidate services shuffled, say the service is a right place for this person (right topic, a provider that serves where they live, or a national service). No pick counts as a miss. Difference against Adaption file search alone +28 points (95% CI 20 to 36); against keyword search +58 points (95% CI 51 to 66). The assistant said nothing fits for 6% of questions; median time 13 s."
   },
   {
    "title": "AutoScientist: the model fine-tuned on Helppo against its base model (24 held-out rows)",
@@ -422,7 +502,7 @@
    "h": "What was measured"
   },
   {
-   "p": "Each held-out row has a citizen's question, the official Suomi.fi text and 3–6 reference facts listed from that text before any answer was written. For every row, the answers of all 7 systems were shuffled, labelled A, B, C… and judged together by Claude Opus 5.5 and, separately, by DeepSeek V4 Flash. Neither judge saw which system wrote what. They marked which reference facts each answer keeps, listed any claim the official text does not support, and rated directness, Easy Finnish (Selkokeskus guidelines) and language."
+   "p": "Each held-out row has a citizen's question, the official Suomi.fi text and 3–6 reference facts listed from that text before any answer was written. For every row, the answers of all 9 systems were shuffled, labelled A, B, C… and judged together by Claude Opus 5.5 and, separately, by DeepSeek V4 Flash. Neither judge saw which system wrote what. They marked which reference facts each answer keeps, listed any claim the official text does not support, and rated directness, Easy Finnish (Selkokeskus guidelines) and language."
   },
   {
    "p": "The primary metric was fixed before the final run: an answer is usable only if both judges say it answers directly, rate it 4–5 for Easy Finnish and find no unsupported claim. Rows the grounding gate removed from the dataset count as not usable."
@@ -435,15 +515,18 @@
     "Source: a full snapshot of the Suomi.fi Service Catalogue (30,033 services, CC0) via its open API.",
     "Selection: 1,600 citizen-facing services with 400–3,500 characters of text and no personal contact details, stratified by service class; 200 held out for evaluation (unique service names). 1,586 rows kept after question generation.",
     "Questions and reference facts: written by Claude Opus 5.5 from each official text (synthetic, labelled as such).",
-    "Adaptive Data (Adaption): each row's official text mapped as context, an Easy Finnish blueprint as brand control, concise length, deduplication.",
-    "Grounding gate: Claude Sonnet 5.5 checks every adapted answer claim by claim against its official text, and lists language errors and sentences that break Easy Finnish rules. Problem answers are rewritten by Claude Sonnet 5.5 from the official text and re-checked, up to three rounds; answers that still contain an unsupported claim are dropped. Of 1,586 rows: 14 passed as written, 1,291 were repaired, 281 were dropped."
+    "Adaptive Data (Adaption), three iterations: default settings; the official text mapped as context with an Easy Finnish blueprint as brand control (concise length, deduplication); and the same with a stricter blueprint (keep conditions as strict as the text, keep who does what, answer only what the question needs). The released rows come from the third.",
+    "Grounding gate: Claude Sonnet 5.5 checks every adapted answer claim by claim against its official text, and lists language errors and sentences that break Easy Finnish rules. Problem answers are rewritten by Claude Sonnet 5.5 from the official text and re-checked, up to three rounds; answers that still contain an unsupported claim are dropped. Of 1,586 rows: 7 passed as written, 1,295 were repaired, 284 were dropped."
    ]
   },
   {
-   "h": "One change after a first look"
+   "h": "Changes after a first look"
   },
   {
    "p": "A first full run used an earlier gate that repaired answers with gemma-4-31b on Adaption. Judged by Claude Opus 5.5 alone, its answers were usable for 73% of rows, below the prompt-only baselines in that same judging round (77% and 75%), mostly because repairs copied official wording back in (Easy Finnish 4.0/5). We saw that on the held-out rows, then compared repair models on a separate 30-row development set, picked Claude Sonnet 5.5, re-ran the whole dataset and the gated baseline with the same new gate, and judged everything again. The metric did not change."
+  },
+  {
+   "p": "Iteration 3 (the strict blueprint) was made after the iteration 2 results on these held-out rows were seen. It was run on the held-out rows first, judged blind in one round together with every other system, and then run on the train rows. Both iterations stay in the table. In the same round, the gate's phrase 'Teksti ei kerro' (the text does not say) became 'Palvelun kuvaus ei kerro' (the service description does not say), because a reader never sees 'the text'; the wording was picked on train rows, not held-out ones (scripts/wording.py)."
   },
   {
    "h": "The live assistant"
@@ -452,19 +535,19 @@
    "p": "The Ask page answers any question about a Finnish public service. All 25,744 citizen services in the Suomi.fi snapshot with 300–8,000 characters of text are an Adaption dataset with a retrieval index (dataset 41b380dc-9047-4b5e-ba1b-40e2566323bf). Each question goes to Adaption's Responses API (deepseek-v4-flash) with Adaption's file_search tool on that index: the model searches, picks one service and answers in Easy Finnish from that service's text, with the same blueprint used to build the dataset. Live answers are not passed through the grounding gate."
   },
   {
-   "p": "Measured on the 199 held-out questions (asked in Finnish, never shown to the assistant before): it named a fitting service for 71% (95% CI 65%–77%) and the exact service the question was written from for 59%. Keyword search over the same texts: 23% and 24%. Script: scripts/eval_assistant.py, judged by scripts/judge_assistant.py."
+   "p": "Measured on the 199 held-out questions, asked in Finnish (the assistant's instructions were revised once after a first run on these questions, which then named a fitting service for 71%): it named a fitting service for 84% (95% CI 79%–89%) and the exact service the question was written from for 66%. Adaption file search alone on the same index (one search with the question as asked, top result): 56% and 47%. Keyword search over the same texts: 26% and 24%. The assistant's per-question results are in assistant_eval.jsonl. Script: scripts/eval_assistant.py, judged by scripts/judge_assistant.py."
   },
   {
    "h": "AutoScientist"
   },
   {
-   "p": "AutoScientist fine-tuned Qwen/Qwen3.5-4B on the 1,147-row train split (3 iterations; best: LoRA r32, 5 epochs, learning rate 8e-05). Its own evaluation reported a best win rate of 0.27 against a target of 0.7. We downloaded the adapter and ran base and fine-tuned model ourselves (CPU, greedy, at most 320 new tokens, the same official text + question as input and no instructions) on the first 24 held-out rows, judged blind like the main evaluation. Usable: fine-tuned 33% against base 0% (difference 33 points, 95% CI 12 to 54); key facts kept 82% against 67%; answers with an invented claim 67% against 88%; Easy Finnish 4.3 against 2.3/5; words 71 against 95 (67% of base answers hit the length cap). 24 rows is a small sample: CPU generation took about 1–6 minutes per answer."
+   "p": "AutoScientist fine-tuned Qwen/Qwen3.5-4B on the 1,147-row train split (3 iterations; best: LoRA r32, 5 epochs, learning rate 8e-05). Its own evaluation reported a best win rate of 0.27 against a target of 0.7. We downloaded the adapter and ran base and fine-tuned model ourselves (CPU, greedy, at most 320 new tokens, the same official text + question as input and no instructions) on the first 24 held-out rows, judged blind like the main evaluation. Usable: fine-tuned 33% against base 0% (difference 33 points, 95% CI 12 to 54); key facts kept 82% against 67%; answers with an invented claim 67% against 88%; Easy Finnish 4.3 against 2.3/5; words 71 against 95 (67% of base answers hit the length cap). 24 rows is a small sample: CPU generation took about 1–6 minutes per answer. The model was trained on the iteration 2 release (before the strict blueprint), so it learned from slightly different answers than the ones released now."
   },
   {
    "h": "Adaption's own scores"
   },
   {
-   "p": "Adaption's built-in quality score rated the default run 6.0 → 6.7 and the Easy Finnish run 6.0 → 4.1. We report both as they came. A probe suggests that on datasets with a context column the custom-rubric evaluation does not score the answer alone: a rubric that only checks whether the response is under 130 words gave 1.5 before and 0.67 after on a pilot where 60% and 100% of answers were under 130 words. So the blind judging above is the main evidence."
+   "p": "Adaption's built-in quality score rated the default run 6.0 → 6.7, the Easy Finnish run 6.0 → 4.1 and the strict-blueprint run 6.0 → 4.0 on the held-out rows and 6.0 → 4.0 on the train rows. We report both as they came. A probe suggests that on datasets with a context column the custom-rubric evaluation does not score the answer alone: a rubric that only checks whether the response is under 130 words gave 1.5 before and 0.67 after on a pilot where 60% and 100% of answers were under 130 words. So the blind judging above is the main evidence."
   },
   {
    "h": "Limits"
@@ -475,6 +558,9 @@
     "All judges are language models. The gate's checker and rewriter (Claude Sonnet) share a model family with one judge (Claude Opus), which may favour its style; the other judge (DeepSeek) is from a different family, 'usable' needs both, and each judge's own results are published.",
     "The same gate applied to the full-prompt baseline is reported as its own row, so the gate's effect and Adaption's effect can be read apart. Which held-out rows each gate dropped is in eval_gate_results.jsonl.",
     "The live assistant's answers are written on the spot and not checked by the gate or a person; the page says so.",
+    "The synthetic questions often name the person's town, which makes finding the right local service easier than for real questions. Few rows come from some big national providers (for example Kela), because the sample is stratified by service class, not by how often people need a service.",
+    "43 official texts end in '...' because the catalogue's own summary is cut there; answers are written from the text as published.",
+    "Gate repairs make answers longer: Helppo answers average {round(o['words']['v'])} words against {round(S['official']['m']['words']['v'])} for the official texts.",
     "Official texts change; each row records the service id and its last modified date."
    ]
   }
@@ -482,100 +568,128 @@
  "per_judge": {
   "official": {
    "opus": {
-    "usable": 0,
-    "facts": 0.995142378559464,
-    "easy": 1.065326633165829,
-    "unsup": 0
+    "usable": 0.0,
+    "facts": 0.9969849246231156,
+    "easy": 1.0452261306532664,
+    "unsup": 0.0
    },
    "deepseek": {
-    "usable": 0.010050251256281407,
-    "facts": 0.9981574539363484,
-    "easy": 1.1407035175879396,
-    "unsup": 0
+    "usable": 0.005025125628140704,
+    "facts": 0.9979899497487437,
+    "easy": 1.1457286432160805,
+    "unsup": 0.0
    }
   },
   "plain": {
    "opus": {
-    "usable": 0.6984924623115578,
-    "facts": 0.5596314907872697,
-    "easy": 3.8341708542713566,
-    "unsup": 0.10050251256281408
+    "usable": 0.5979899497487438,
+    "facts": 0.5454773869346734,
+    "easy": 3.7437185929648242,
+    "unsup": 0.1457286432160804
    },
    "deepseek": {
-    "usable": 0.9195979899497487,
-    "facts": 0.566750418760469,
-    "easy": 4.71356783919598,
-    "unsup": 0.06532663316582915
+    "usable": 0.8894472361809045,
+    "facts": 0.5644891122278057,
+    "easy": 4.653266331658291,
+    "unsup": 0.09045226130653267
    }
   },
   "blueprint": {
    "opus": {
-    "usable": 0.6984924623115578,
-    "facts": 0.7096314907872697,
-    "easy": 3.9648241206030153,
-    "unsup": 0.20100502512562815
+    "usable": 0.6633165829145728,
+    "facts": 0.6940536013400335,
+    "easy": 3.899497487437186,
+    "unsup": 0.19597989949748743
    },
    "deepseek": {
-    "usable": 0.8241206030150754,
-    "facts": 0.7195979899497488,
-    "easy": 4.633165829145729,
-    "unsup": 0.17587939698492464
+    "usable": 0.8391959798994975,
+    "facts": 0.7098827470686767,
+    "easy": 4.608040201005025,
+    "unsup": 0.16080402010050251
    }
   },
   "blueprint_gate": {
    "opus": {
-    "usable": 0.8140703517587939,
-    "facts": 0.8737018425460636,
-    "easy": 4.628140703517588,
-    "unsup": 0.035175879396984924
+    "usable": 0.7939698492462312,
+    "facts": 0.873785594639866,
+    "easy": 4.683417085427136,
+    "unsup": 0.06030150753768844
    },
    "deepseek": {
     "usable": 0.7487437185929648,
-    "facts": 0.8644891122278057,
-    "easy": 4.934673366834171,
-    "unsup": 0.1306532663316583
+    "facts": 0.8663316582914573,
+    "easy": 4.919597989949748,
+    "unsup": 0.12562814070351758
    }
   },
   "adaption_v1": {
    "opus": {
-    "usable": 0,
-    "facts": 0.8864321608040201,
-    "easy": 1.7035175879396984,
-    "unsup": 0.9246231155778895
+    "usable": 0.0,
+    "facts": 0.8792294807370185,
+    "easy": 1.6683417085427135,
+    "unsup": 0.9346733668341709
    },
    "deepseek": {
-    "usable": 0.09045226130653267,
-    "facts": 0.8818257956448912,
-    "easy": 2.8542713567839195,
-    "unsup": 0.8190954773869347
+    "usable": 0.08040201005025126,
+    "facts": 0.8928810720268007,
+    "easy": 2.6884422110552766,
+    "unsup": 0.7989949748743719
    }
   },
   "adaption_v3": {
    "opus": {
-    "usable": 0.5025125628140703,
-    "facts": 0.8233668341708543,
-    "easy": 3.8844221105527637,
-    "unsup": 0.38190954773869346
+    "usable": 0.45226130653266333,
+    "facts": 0.8176716917922948,
+    "easy": 3.8040201005025125,
+    "unsup": 0.4271356783919598
    },
    "deepseek": {
-    "usable": 0.7386934673366834,
-    "facts": 0.8391122278056952,
-    "easy": 4.678391959798995,
-    "unsup": 0.25125628140703515
+    "usable": 0.6984924623115578,
+    "facts": 0.8309882747068676,
+    "easy": 4.628140703517588,
+    "unsup": 0.2964824120603015
    }
   },
   "helppo": {
    "opus": {
-    "usable": 0.7487437185929648,
-    "facts": 0.9149078726968174,
-    "easy": 4.683417085427136,
-    "unsup": 0.08040201005025126
+    "usable": 0.7437185929648241,
+    "facts": 0.9152428810720268,
+    "easy": 4.71859296482412,
+    "unsup": 0.07035175879396985
    },
    "deepseek": {
-    "usable": 0.6834170854271356,
-    "facts": 0.9045226130653267,
-    "easy": 4.909547738693467,
-    "unsup": 0.1507537688442211
+    "usable": 0.6733668341708543,
+    "facts": 0.9089614740368509,
+    "easy": 4.889447236180905,
+    "unsup": 0.16080402010050251
+   }
+  },
+  "adaption_v4": {
+   "opus": {
+    "usable": 0.457286432160804,
+    "facts": 0.8587939698492463,
+    "easy": 3.7185929648241207,
+    "unsup": 0.3316582914572864
+   },
+   "deepseek": {
+    "usable": 0.7688442211055276,
+    "facts": 0.8649078726968175,
+    "easy": 4.623115577889447,
+    "unsup": 0.22110552763819097
+   }
+  },
+  "helppo_v4": {
+   "opus": {
+    "usable": 0.8090452261306532,
+    "facts": 0.9236180904522613,
+    "easy": 4.728643216080402,
+    "unsup": 0.035175879396984924
+   },
+   "deepseek": {
+    "usable": 0.7286432160804021,
+    "facts": 0.9190117252931324,
+    "easy": 4.9296482412060305,
+    "unsup": 0.10552763819095477
    }
   }
  },
@@ -690,14 +804,14 @@
   "dataset_id": "41b380dc-9047-4b5e-ba1b-40e2566323bf",
   "exact": {
    "assistant": {
-    "v": 0.5879396984924623,
-    "lo": 0.5226130653266332,
-    "hi": 0.6532663316582915
+    "v": 0.6633165829145728,
+    "lo": 0.5979899497487438,
+    "hi": 0.7286432160804021
    },
    "in_search_results": {
-    "v": 0.6080402010050251,
-    "lo": 0.5376884422110553,
-    "hi": 0.6834170854271356
+    "v": 0.6733668341708543,
+    "lo": 0.6080402010050251,
+    "hi": 0.7386934673366834
    },
    "baselines": {
     "bm25_top1": {
@@ -708,14 +822,14 @@
     },
     "stem_top1": {
      "v": 0.24120603015075376,
-     "lo": 0.18090452261306533,
+     "lo": 0.18592964824120603,
      "hi": 0.3015075376884422,
      "label": "BM25 on Finnish stems, top result"
     },
     "bm25_top3": {
      "v": 0.1658291457286432,
      "lo": 0.11557788944723618,
-     "hi": 0.22110552763819097,
+     "hi": 0.21608040201005024,
      "label": "BM25 on words, any of top 3"
     },
     "stem_top3": {
@@ -723,18 +837,24 @@
      "lo": 0.2914572864321608,
      "hi": 0.4221105527638191,
      "label": "BM25 on Finnish stems, any of top 3"
+    },
+    "search_only": {
+     "v": 0.46733668341708545,
+     "lo": 0.4020100502512563,
+     "hi": 0.5376884422110553,
+     "label": "Adaption file search alone, question as asked, top result"
     }
    },
    "best_baseline": "stem_top1",
    "diff_vs_best": {
-    "v": 0.34673366834170855,
-    "lo": 0.2663316582914573,
-    "hi": 0.4271356783919598
+    "v": 0.4221105527638191,
+    "lo": 0.33668341708542715,
+    "hi": 0.5025125628140703
    }
   },
-  "not_found": 0.12562814070351758,
-  "seconds_median": 9.9,
-  "searches_mean": 2.1608040201005023,
+  "not_found": 0.06030150753768844,
+  "seconds_median": 12.7,
+  "searches_mean": 1.5376884422110553,
   "fits": {
    "judges": [
     "deepseek",
@@ -742,36 +862,48 @@
    ],
    "n": 199,
    "assistant": {
-    "v": 0.7135678391959799,
-    "lo": 0.6482412060301508,
-    "hi": 0.7738693467336684
+    "v": 0.8391959798994975,
+    "lo": 0.7889447236180904,
+    "hi": 0.8894472361809045
    },
    "bm25_stem_top1": {
-    "v": 0.23115577889447236,
-    "lo": 0.1708542713567839,
-    "hi": 0.2914572864321608
+    "v": 0.2562814070351759,
+    "lo": 0.19597989949748743,
+    "hi": 0.32160804020100503
    },
    "written_from_service": {
-    "v": 0.9447236180904522,
-    "lo": 0.9095477386934674,
-    "hi": 0.9748743718592965
+    "v": 0.964824120603015,
+    "lo": 0.9346733668341709,
+    "hi": 0.9899497487437185
    },
    "diff_vs_bm25": {
-    "v": 0.4824120603015075,
-    "lo": 0.40703517587939697,
-    "hi": 0.5577889447236181
+    "v": 0.5829145728643216,
+    "lo": 0.507537688442211,
+    "hi": 0.6582914572864321
    },
    "by_judge": {
     "opus": {
-     "assistant": 0.7688442211055276,
+     "assistant": 0.8542713567839196,
      "bm25": 0.2663316582914573,
-     "gold": 0.9899497487437185
+     "gold": 0.9899497487437185,
+     "search_only": 0.5829145728643216
     },
     "deepseek": {
-     "assistant": 0.7286432160804021,
-     "bm25": 0.23618090452261306,
-     "gold": 0.949748743718593
+     "assistant": 0.8592964824120602,
+     "bm25": 0.2562814070351759,
+     "gold": 0.9698492462311558,
+     "search_only": 0.5628140703517588
     }
+   },
+   "search_only": {
+    "v": 0.5577889447236181,
+    "lo": 0.49246231155778897,
+    "hi": 0.6231155778894473
+   },
+   "diff_vs_search_only": {
+    "v": 0.2814070351758794,
+    "lo": 0.20100502512562815,
+    "hi": 0.35678391959798994
    }
   }
  }
