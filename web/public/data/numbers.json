@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-02T10:27:25Z",
- "commit": "ffa515e",
+ "generated_at": "2026-12-02T10:28:09Z",
+ "commit": "0f481f7",
  "n_eval": 199,
  "headline": [
   {
@@ -281,7 +281,7 @@
     "Selection: 1,600 citizen-facing services with 400–3,500 characters of text and no personal contact details, stratified by service class; 200 held out for evaluation (unique service names). 1,586 rows kept after question generation.",
     "Questions and reference facts: written by Claude Opus 5.5 from each official text (synthetic, labelled as such).",
     "Adaptive Data (Adaption): each row's official text mapped as context, an Easy Finnish blueprint as brand control, concise length, deduplication.",
-    "Grounding gate: Claude Sonnet 5.5 checks every adapted answer claim by claim against its official text, and lists language errors and sentences that break Easy Finnish rules. Problem answers are rewritten by Claude Sonnet 5.5 from the official text and re-checked, up to three rounds; answers that still contain an unsupported claim are dropped. Of 1586 rows: 14 passed as written, 1291 were repaired, 281 were dropped."
+    "Grounding gate: Claude Sonnet 5.5 checks every adapted answer claim by claim against its official text, and lists language errors and sentences that break Easy Finnish rules. Problem answers are rewritten by Claude Sonnet 5.5 from the official text and re-checked, up to three rounds; answers that still contain an unsupported claim are dropped. Of 1,586 rows: 14 passed as written, 1,291 were repaired, 281 were dropped."
    ]
   },
   {

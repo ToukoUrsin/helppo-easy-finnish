@@ -152,7 +152,7 @@ async function loadResults() {
       cols.map(c => {
         const m = s.m[c.key]; if (!m) return el("td", { class: "num" }, "–");
         const val = c.fmt === "pct" ? pct(m.v) : c.fmt === "int" ? String(Math.round(m.v)) : m.v.toFixed(1);
-        return el("td", { class: "num" }, val, m.lo != null ? el("span", { class: "ci" }, c.fmt === "pct" ? pct(m.lo) + "–" + pct(m.hi) : m.lo.toFixed(1) + "–" + m.hi.toFixed(1)) : null,
+        return el("td", { class: "num", "data-l": c.label }, val, m.lo != null ? el("span", { class: "ci" }, c.fmt === "pct" ? pct(m.lo) + "–" + pct(m.hi) : m.lo.toFixed(1) + "–" + m.hi.toFixed(1)) : null,
           c.bar ? el("div", { class: "bar" }, el("i", { style: "width:" + Math.max(2, Math.round((c.fmt === "pct" ? m.v : m.v / c.max) * 100)) + "%" })) : null);
       })))));
   const prose = el("div", { class: "prose" }, N.method.map(b => b.h ? el("h2", {}, b.h) : b.ul ? el("ul", {}, b.ul.map(t => el("li", {}, t))) : el("p", {}, b.p)));

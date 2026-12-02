@@ -116,7 +116,7 @@ th{text-align:left;font-weight:560;color:var(--dim);font-size:13px;padding:0 16p
 td{padding:16px 16px 16px 0;border-bottom:1px solid var(--line);vertical-align:top}
 td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
 td .ci{display:block;font-size:12px;color:var(--faint)}
-tr.ours td{background:linear-gradient(90deg,rgba(245,184,65,.16),rgba(245,184,65,0))}
+tr.ours td{background:rgba(245,184,65,.13)}
 td .sys{font-weight:600}
 td .desc{display:block;font-size:13px;color:var(--dim);margin-top:2px;max-width:28em}
 .bar{height:6px;border-radius:3px;background:var(--line);margin-top:8px;width:120px;overflow:hidden}
@@ -151,3 +151,15 @@ tr.ours .bar i{background:var(--amber-ink)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
 .nw { white-space: nowrap; }
+@media (max-width:600px){
+  .table-wrap{overflow:visible}
+  table{min-width:0;display:block}
+  thead{display:none}
+  tbody,tr{display:block}
+  tr{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;padding:18px 0;border-bottom:1px solid var(--line)}
+  td{display:block;padding:0!important;border:0!important}
+  td:first-child{grid-column:1/-1}
+  td.num::before{content:attr(data-l);display:block;font-family:var(--sans,inherit);font-size:12px;color:var(--dim);margin-bottom:2px}
+  tr.ours{background:rgba(245,184,65,.13);padding:18px 12px;border-radius:10px}
+  tr.ours td{background:none}
+}

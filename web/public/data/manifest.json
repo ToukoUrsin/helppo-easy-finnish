@@ -76,8 +76,8 @@
   },
   {
    "ul": [
-    "v1_default: dataset 1a7a97b8-710c-497e-b23a-151558e5d23a, 1586 rows, estimate 16.0 credits, status succeeded.",
-    "v3_easy_grounded: dataset 79bbc8f4-f71f-4fb8-9c07-1259a16e91eb, 1586 rows, estimate 16.0 credits, status succeeded."
+    "v1_default: dataset 1a7a97b8-710c-497e-b23a-151558e5d23a, 1,586 rows, quoted at 16 credits, status succeeded.",
+    "v3_easy_grounded: dataset 79bbc8f4-f71f-4fb8-9c07-1259a16e91eb, 1,586 rows, quoted at 16 credits, status succeeded."
    ]
   },
   {
