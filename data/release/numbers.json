@@ -13,7 +13,7 @@
    "t": " on 199 held-out questions, from the official text to the Helppo dataset."
   }
  ],
- "subhead": "Helppo answers keep 91% of the key facts and score 4.8/5 for Easy Finnish. The best prompt-only baseline is about as usable (68%; difference -1 points, 95% CI -9 to 8) but keeps only 56% of the facts. The same grounding gate on full-prompt answers reached 73%, so most of the gain comes from the gate. Of the held-out rows that stay in the released dataset, 84% are usable.",
+ "subhead": "Helppo answers keep 91% of the key facts and score 4.8/5 for Easy Finnish. The best prompt-only baseline is about as usable (68%; difference −1 point, 95% CI −9 to 8) but keeps only 56% of the facts. The same grounding gate on full-prompt answers reached 73%, so most of the gain comes from the gate. Of the held-out rows that stay in the released dataset, 84% are usable.",
  "columns": [
   {
    "key": "usable",
@@ -28,7 +28,8 @@
   },
   {
    "key": "unsup",
-   "label": "Has an invented claim",
+   "label": "Invented claim",
+   "hint": "lower is better",
    "fmt": "pct"
   },
   {
@@ -261,7 +262,7 @@
    }
   }
  ],
- "table_note": "199 held-out rows. Brackets: 95% bootstrap intervals over rows. Judges: Claude Opus 5.5 and DeepSeek V4 Flash; scores are the mean of both; 'usable' needs both judges, 'has an invented claim' counts when either judge found one. Per-judge results are in numbers.json in the repo.",
+ "table_note": "199 held-out rows. Brackets: 95% bootstrap intervals over rows. Judges: Claude Opus 5.5 and DeepSeek V4 Flash; scores are the mean of both; 'usable' needs both judges, 'invented claim' counts when either judge found one. Per-judge results are in numbers.json in the repo.",
  "method": [
   {
    "h": "What was measured"

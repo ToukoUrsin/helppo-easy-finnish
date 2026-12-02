@@ -11,6 +11,10 @@ const el = (tag, attrs = {}, ...kids) => {
 const svg = (d, cls) => { const s = document.createElementNS("http://www.w3.org/2000/svg", "svg"); s.setAttribute("viewBox", "0 0 24 24"); if (cls) s.setAttribute("class", cls); s.innerHTML = d; return s; };
 const words = t => (t.match(/[\p{L}\p{N}]+(?:[-'’][\p{L}\p{N}]+)*/gu) || []).length;
 const pct = v => Math.round(v * 100) + "%";
+// keep number ranges like 9–12 on one line
+const rich = t => t.split(/(\d+(?:[.,:]\d+)?\s?[–-]\s?\d+(?:[.,:]\d+)?)/).map((p, i) => i % 2 ? el("span", { class: "nw" }, p) : p);
+// `code` spans in generated text
+const inl = t => String(t).split("`").map((p, i) => i % 2 ? el("code", {}, p) : p);
 const cache = {};
 const get = p => cache[p] || (cache[p] = fetch(p).then(r => { if (!r.ok) throw new Error(p + " " + r.status); return r.json(); }));
 
@@ -21,8 +25,8 @@ function renderEasy(text) {
   for (const raw of text.split(/\n+/)) {
     const line = raw.trim(); if (!line) continue;
     const m = line.match(/^(\d+)[.)]\s+(.*)$/);
-    if (m) { if (!ol) { ol = el("ol"); box.append(ol); } ol.append(el("li", {}, m[2])); }
-    else { ol = null; box.append(el("p", {}, line.replace(/^[-•]\s+/, ""))); }
+    if (m) { if (!ol) { ol = el("ol"); box.append(ol); } ol.append(el("li", {}, rich(m[2]))); }
+    else { ol = null; box.append(el("p", {}, rich(line.replace(/^[-•]\s+/, "")))); }
   }
   return box;
 }
@@ -56,8 +60,8 @@ function showExample(i, push = true) {
 function renderAnswer(animate = true) {
   const x = EX[idx], a = $("#ans");
   const paint = () => {
-    a.replaceChildren(mode === "easy" ? renderEasy(x.easy) : el("div", { class: "official", lang: "fi" }, x.official));
-    $("#en").textContent = mode === "easy" ? x.easy_en : (x.official_en || "English gloss is shown for the Easy Finnish answer.");
+    a.replaceChildren(mode === "easy" ? renderEasy(x.easy) : el("div", { class: "official", lang: "fi" }, x.official.split(/\n+/).map(t => t.trim()).filter(Boolean).map(t => el("p", {}, rich(t)))));
+    $("#en").textContent = x.easy_en; $("#gloss").hidden = mode !== "easy";
     a.classList.remove("swap");
   };
   $("#t-easy").setAttribute("aria-pressed", mode === "easy");
@@ -98,10 +102,11 @@ function search(q) {
   const list = $("#svc-list"); list.replaceChildren();
   if (!SVC || q.trim().length < 2) return;
   const terms = norm(q).split(/\s+/).filter(Boolean);
-  const hits = SVC.filter(s => terms.every(t => s.k.includes(t))).slice(0, 8);
+  const score = s => { const nm = norm(s.s), or = norm(s.o); return terms.reduce((a, t) => a + (nm.startsWith(t) ? 4 : nm.includes(t) ? 3 : or.includes(t) ? 2 : 0), 0); };
+  const hits = SVC.filter(s => terms.every(t => s.k.includes(t))).map(s => [score(s), s]).sort((a, b) => b[0] - a[0]).slice(0, 6).map(x => x[1]);
   if (!hits.length) { list.append(el("li", { class: "note" }, "No service matches. Try a shorter word.")); return; }
   for (const s of hits) list.append(el("li", { role: "option" }, el("button", { type: "button", onclick: () => pick(s) },
-    el("span", { class: "nm", lang: "fi" }, s.s), el("span", { class: "or" }, " · " + s.o + " · " + s.a))));
+    el("span", { class: "nm", lang: "fi" }, s.s), el("span", { class: "or" }, s.o + " · " + s.a))));
 }
 function pick(s) {
   picked = s; $("#svc-list").replaceChildren(); $("#svc").value = ""; $("#svc").hidden = true;
@@ -112,6 +117,14 @@ function pick(s) {
   $("#q").value = ""; $("#q").focus(); updateAsk();
 }
 function unpick() { picked = null; $("#picked").replaceChildren(); $("#svc").hidden = false; $("#svc").focus(); $("#q").placeholder = "Choose a service first"; updateAsk(); }
+const TRY = [["r0213", "I moved to Finland. Do I need to change my driving licence?"], ["r0152", "Voinko saada apua Kelan asioissa kirjastossa?"], ["r0613", "Can I get help paying my rent?"]];
+async function renderTries() {
+  const box = $("#tries"); if (!box || box.childElementCount) return;
+  await loadServices(); if (!SVC) return;
+  const items = TRY.map(([id, q]) => [SVC.find(s => s.id === id), q]).filter(x => x[0]);
+  if (!items.length) return;
+  box.append(el("span", { class: "tries-l" }, "Try"), ...items.map(([s, q]) => el("button", { type: "button", class: "chip", onclick: () => { pick(s); $("#q").value = q; } }, el("span", { lang: /[äö]|Voinko/.test(q) ? "fi" : "en" }, q))));
+}
 function updateAsk() { $("#ask").disabled = busy || !picked; }
 $("#svc").addEventListener("input", e => search(e.target.value));
 $("#svc").addEventListener("focus", loadServices);
@@ -146,13 +159,13 @@ async function loadResults() {
   const head = el("h1", { class: "big" }, N.headline.map(s => s.em ? el("em", {}, s.em) : s.t));
   const cols = N.columns;
   const table = el("table", {},
-    el("thead", {}, el("tr", {}, el("th", {}, "System"), cols.map(c => el("th", {}, c.label)))),
+    el("thead", {}, el("tr", {}, el("th", {}, "System"), cols.map(c => el("th", { class: "num" }, c.label, c.hint ? el("span", { class: "th-h" }, c.hint) : null)))),
     el("tbody", {}, N.systems.map(s => el("tr", { class: s.ours ? "ours" : "" },
       el("td", {}, el("span", { class: "sys" }, s.label), el("span", { class: "desc" }, s.desc)),
       cols.map(c => {
         const m = s.m[c.key]; if (!m) return el("td", { class: "num" }, "–");
         const val = c.fmt === "pct" ? pct(m.v) : c.fmt === "int" ? String(Math.round(m.v)) : m.v.toFixed(1);
-        return el("td", { class: "num", "data-l": c.label }, val, m.lo != null ? el("span", { class: "ci" }, c.fmt === "pct" ? pct(m.lo) + "–" + pct(m.hi) : m.lo.toFixed(1) + "–" + m.hi.toFixed(1)) : null,
+        return el("td", { class: "num", "data-l": c.label + (c.hint ? " (" + c.hint + ")" : "") }, val, m.lo != null ? el("span", { class: "ci" }, c.fmt === "pct" ? pct(m.lo) + "–" + pct(m.hi) : m.lo.toFixed(1) + "–" + m.hi.toFixed(1)) : null,
           c.bar ? el("div", { class: "bar" }, el("i", { style: "width:" + Math.max(2, Math.round((c.fmt === "pct" ? m.v : m.v / c.max) * 100)) + "%" })) : null);
       })))));
   const prose = el("div", { class: "prose" }, N.method.map(b => b.h ? el("h2", {}, b.h) : b.ul ? el("ul", {}, b.ul.map(t => el("li", {}, t))) : el("p", {}, b.p)));
@@ -171,7 +184,7 @@ async function loadData() {
   v.replaceChildren(el("div", { class: "narrow" },
     el("h1", { class: "h1" }, M.title), el("p", { class: "lede" }, M.summary),
     el("ul", { class: "dl" }, M.files.map(f => el("li", {}, el("div", {}, el("a", { href: f.path, download: "" }, f.name), el("div", { class: "note" }, f.desc)), el("span", { class: "meta" }, (f.rows ? f.rows.toLocaleString("en") + " rows · " : "") + kb(f.bytes))))),
-    el("div", { class: "prose" }, M.card.map(b => b.h ? el("h2", {}, b.h) : b.ul ? el("ul", {}, b.ul.map(t => el("li", {}, t))) : b.pre ? el("pre", {}, b.pre) : el("p", {}, b.p)))));
+    el("div", { class: "prose" }, M.card.map(b => b.h ? el("h2", {}, b.h) : b.ul ? el("ul", {}, b.ul.map(t => el("li", {}, inl(t)))) : b.pre ? el("pre", {}, b.pre) : el("p", {}, inl(b.p))))));
   v.dataset.done = 1;
 }
 
@@ -184,7 +197,7 @@ function route() {
   for (const s of ["ex", "ask", "results", "data"]) $("#v-" + s).hidden = s !== current;
   document.querySelectorAll(".nav a").forEach(a => a.getAttribute("data-v") === current ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
   if (current === "ex") loadExamples(p === "e" ? arg : null);
-  if (current === "ask") loadServices();
+  if (current === "ask") { loadServices(); renderTries(); }
   if (current === "results") loadResults();
   if (current === "data") loadData();
   if (current !== "ex") window.scrollTo(0, 0);

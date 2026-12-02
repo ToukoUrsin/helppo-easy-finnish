@@ -6,6 +6,7 @@ M = json.load(open(sys.argv[1])); runs = sys.argv[2]; rel = sys.argv[3]; out = s
 PREV = json.load(open(os.path.join(runs, "metrics_prev_gate_opus_only.json")))  # first full run, earlier gate, Opus judge only
 S = M["systems"]; ours = M["ours"]; best = M["best_baseline"]; n = M["n_eval"]
 p = lambda v: f"{round(v * 100)}%"
+sg = lambda v, plus=True: (f"{round(v * 100):+d}" if plus else f"{round(v * 100)}").replace("-", "\u2212")
 meta = {c: json.load(open(os.path.join(runs, c + ".json"))) for c in ("v1_default", "v3_easy_grounded")}
 q = {c: m.get("evaluation", {}).get("quality", {}) for c, m in meta.items()}
 gc = M["gate_counts"]; total_g = sum(gc.values())
@@ -16,14 +17,14 @@ d = M["diff_vs_best"]
 N = {
  "generated_at": M["generated_at"], "commit": M["commit"], "n_eval": n,
  "headline": [{"t": "Usable Easy Finnish answers, judged blind: "}, {"em": f"{p(S['official']['m']['usable']['v'])} → {p(o['usable']['v'])}"}, {"t": f" on {n} held-out questions, from the official text to the Helppo dataset."}],
- "subhead": f"Helppo answers keep {p(o['facts']['v'])} of the key facts and score {o['easy']['v']:.1f}/5 for Easy Finnish. The best prompt-only baseline is about as usable ({p(b['usable']['v'])}; difference {round(d['v']*100):+d} points, 95% CI {round(d['lo']*100)} to {round(d['hi']*100)}) but keeps only {p(b['facts']['v'])} of the facts. The same grounding gate on full-prompt answers reached {p(S['blueprint_gate']['m']['usable']['v'])}, so most of the gain comes from the gate. Of the held-out rows that stay in the released dataset, {p(o['usable']['v'] * n / (n - o['n_dropped']))} are usable.",
+ "subhead": f"Helppo answers keep {p(o['facts']['v'])} of the key facts and score {o['easy']['v']:.1f}/5 for Easy Finnish. The best prompt-only baseline is about as usable ({p(b['usable']['v'])}; difference {sg(d['v'])} {'point' if abs(round(d['v']*100)) == 1 else 'points'}, 95% CI {sg(d['lo'], False)} to {sg(d['hi'], False)}) but keeps only {p(b['facts']['v'])} of the facts. The same grounding gate on full-prompt answers reached {p(S['blueprint_gate']['m']['usable']['v'])}, so most of the gain comes from the gate. Of the held-out rows that stay in the released dataset, {p(o['usable']['v'] * n / (n - o['n_dropped']))} are usable.",
  "columns": [{"key": "usable", "label": "Usable answers", "fmt": "pct", "bar": True},
              {"key": "facts", "label": "Key facts kept", "fmt": "pct"},
-             {"key": "unsup", "label": "Has an invented claim", "fmt": "pct"},
+             {"key": "unsup", "label": "Invented claim", "hint": "lower is better", "fmt": "pct"},
              {"key": "easy", "label": "Easy Finnish, 1–5", "fmt": "num1"},
              {"key": "words", "label": "Words", "fmt": "int"}],
  "systems": [dict(id=k, label=v["label"], desc=v["desc"], ours=v["ours"], m={c: v["m"][c] for c in ("usable", "facts", "unsup", "easy", "words")}) for k, v in S.items()],
- "table_note": f"{n} held-out rows. Brackets: 95% bootstrap intervals over rows. Judges: {' and '.join(jn)}; scores are the mean of both; 'usable' needs both judges, 'has an invented claim' counts when either judge found one. Per-judge results are in numbers.json in the repo.",
+ "table_note": f"{n} held-out rows. Brackets: 95% bootstrap intervals over rows. Judges: {' and '.join(jn)}; scores are the mean of both; 'usable' needs both judges, 'invented claim' counts when either judge found one. Per-judge results are in numbers.json in the repo.",
  "method": [
   {"h": "What was measured"},
   {"p": f"Each held-out row has a citizen's question, the official Suomi.fi text and 3–6 reference facts listed from that text before any answer was written. For every row, the answers of all {len(S)} systems were shuffled, labelled A, B, C… and judged together by {jn[0]} and, separately, by {jn[1]}. Neither judge saw which system wrote what. They marked which reference facts each answer keeps, listed any claim the official text does not support, and rated directness, Easy Finnish (Selkokeskus guidelines) and language."},
@@ -76,11 +77,11 @@ man = {"title": "Get the data",
  "files": files,
  "card": [
   {"h": "One row"},
-  {"ul": ["question_fi / question_en: a citizen's question (model-written).", "official_text: the service description as published in the Suomi.fi Service Catalogue.",
-          "answer_easy_fi: the Easy Finnish answer (Adaptive Data + grounding gate); answer_easy_en: English gloss.",
-          "reference_facts: the facts a good answer must keep; source_url, service_id, organisation, area, split (train/eval)."]},
+  {"ul": ["`question_fi` / `question_en`: a citizen's question (model-written).", "`official_text`: the service description as published in the Suomi.fi Service Catalogue.",
+          "`answer_easy_fi`: the Easy Finnish answer (Adaptive Data + grounding gate); `answer_easy_en`: English gloss.",
+          "`reference_facts`: the facts a good answer must keep; `source_url`, `service_id`, `organisation`, `area`, `split` (train/eval)."]},
   {"h": "Adaption runs"},
-  {"ul": [f"{c}: dataset {m['dataset_id']}, {m.get('rows_in'):,} rows, quoted at {m.get('estimate',{}).get('credits'):g} credits, status {m.get('final_status')}." for c, m in meta.items()]},
+  {"ul": [f"`{c}`: dataset `{m['dataset_id']}`, {m.get('rows_in'):,} rows, quoted at {m.get('estimate',{}).get('credits'):g} credits, status {m.get('final_status')}." for c, m in meta.items()]},
   {"h": "Reproduce"},
   {"pre": "git clone https://github.com/ToukoUrsin/helppo-easy-finnish\ncd helppo-easy-finnish && cat README.md   # every step, in order"},
   {"h": "Licence"},

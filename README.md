@@ -4,7 +4,7 @@ An instruction dataset of 1,305 real Finnish public services, each with a citize
 
 **Live demo:** https://hk-adaption-dataset-chall.fly.dev (examples, ask your own question, results, downloads)
 
-**The number:** on 199 held-out questions, answers that two blind judges both rated usable went from **0% (official text) to 67% (Helppo)**. Helppo answers keep **91% of the key facts**; the best prompt-only baseline is about as usable (68%, difference -1 points, 95% CI -9 to 8) but keeps only 56% (difference 35 points, CI 31 to 38). Every number here is in [`web/public/data/numbers.json`](web/public/data/numbers.json), computed by `scripts/metrics.py` on commit `0f481f7`.
+**The number:** on 199 held-out questions, answers that two blind judges both rated usable went from **0% (official text) to 67% (Helppo)**. Helppo answers keep **91% of the key facts**; the best prompt-only baseline is about as usable (68%, difference −1 point, 95% CI −9 to 8) but keeps only 56% (difference 35 points, CI 31 to 38). Every number here is in [`web/public/data/numbers.json`](web/public/data/numbers.json), computed by `scripts/metrics.py` on commit `0f481f7`.
 
 Built by Touko Ursin with AI agents (Claude).
 
@@ -62,7 +62,7 @@ Systems: *Official text* is the seed. *Plain prompt*: gemma-4-31b on Adaption as
 What this shows, and what it does not:
 - **Before → after:** the official text is never usable as an Easy Finnish answer (Easy Finnish 1.1/5); Helppo is usable for 67% of held-out questions and, counting only rows that stay in the released dataset, 84%.
 - **Against prompting:** the plain prompt is about as usable but drops 44% of the key facts; Helppo keeps 91%.
-- **The gate does most of the work.** The same gate on full-prompt answers reached 73% usable (Helppo minus that: -6 points, CI -13 to 1). Adaptive Data's own Easy Finnish output had invented claims in 42% of answers before the gate.
+- **The gate does most of the work.** The same gate on full-prompt answers reached 73% usable (Helppo minus that: −6 points, CI −13 to 1). Adaptive Data's own Easy Finnish output had invented claims in 42% of answers before the gate.
 - **One change after a first look.** A first full run used a gate that repaired with gemma-4-31b; judged by Opus alone it was usable for 73% of rows, because repairs copied official wording back in. I saw that on the held-out rows, compared repair models on a separate 30-row development set, switched to Claude Sonnet 5.5, re-ran the whole dataset and the gated baseline with the same new gate, and judged everything again. The metric did not change.
 - **Judges disagree in level, not in order of the main systems:** per-judge numbers are in `numbers.json` (`per_judge`).
 

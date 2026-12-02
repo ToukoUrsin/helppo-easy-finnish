@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#f4f1ea">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='7' fill='%23F5B841'/%3E%3C/svg%3E">
 <link rel="preload" href="/fonts/InterTight.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=2">
+<link rel="stylesheet" href="/style.css?v=3">
 </head>
 <body>
 <header class="top">
@@ -22,6 +22,7 @@
 </header>
 <main>
   <section class="view" id="v-ex" aria-live="polite">
+    <p class="cap kick">Helppo · an Easy Finnish dataset</p>
     <p class="intro" id="intro">Official Finnish public-service texts, rewritten as Easy Finnish answers for the <span class="nw">11–14%</span> of people in Finland who need plain language. One row of the Helppo dataset, drafted with Adaption and checked against the official text:</p>
     <div class="ex">
       <div class="ex-left">
@@ -52,6 +53,7 @@
   <section class="view narrow" id="v-ask" hidden>
     <h1 class="h1">Ask about a real service</h1>
     <p class="lede">Pick one of <span id="svc-n">1,305</span> Finnish public services, then ask in Finnish or English. The answer comes in Easy Finnish, written only from that service's official text by a model hosted on Adaption, guided by two rows of this dataset.</p>
+    <div class="tries" id="tries"></div>
     <div class="field">
       <label for="svc">Service</label>
       <input class="input" id="svc" type="search" autocomplete="off" placeholder="Try: Kela, oleskelulupa, Helsinki, library" aria-controls="svc-list">
@@ -75,6 +77,6 @@
   <span>Source texts: <a href="https://www.suomi.fi/palvelut" rel="noopener">Suomi.fi Service Catalogue</a>, CC0.</span>
   <span>Dataset made with <a href="https://adaptionlabs.ai" rel="noopener">Adaption</a> Adaptive Data.</span>
 </footer>
-<script src="/app.js?v=2" defer></script>
+<script src="/app.js?v=3" defer></script>
 </body>
 </html>

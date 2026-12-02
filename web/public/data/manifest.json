@@ -55,7 +55,7 @@
    "name": "numbers.json",
    "path": "/data/release/numbers.json",
    "rows": null,
-   "bytes": 12196,
+   "bytes": 12198,
    "desc": "Every number on the Results page."
   }
  ],
@@ -65,10 +65,10 @@
   },
   {
    "ul": [
-    "question_fi / question_en: a citizen's question (model-written).",
-    "official_text: the service description as published in the Suomi.fi Service Catalogue.",
-    "answer_easy_fi: the Easy Finnish answer (Adaptive Data + grounding gate); answer_easy_en: English gloss.",
-    "reference_facts: the facts a good answer must keep; source_url, service_id, organisation, area, split (train/eval)."
+    "`question_fi` / `question_en`: a citizen's question (model-written).",
+    "`official_text`: the service description as published in the Suomi.fi Service Catalogue.",
+    "`answer_easy_fi`: the Easy Finnish answer (Adaptive Data + grounding gate); `answer_easy_en`: English gloss.",
+    "`reference_facts`: the facts a good answer must keep; `source_url`, `service_id`, `organisation`, `area`, `split` (train/eval)."
    ]
   },
   {
@@ -76,8 +76,8 @@
   },
   {
    "ul": [
-    "v1_default: dataset 1a7a97b8-710c-497e-b23a-151558e5d23a, 1,586 rows, quoted at 16 credits, status succeeded.",
-    "v3_easy_grounded: dataset 79bbc8f4-f71f-4fb8-9c07-1259a16e91eb, 1,586 rows, quoted at 16 credits, status succeeded."
+    "`v1_default`: dataset `1a7a97b8-710c-497e-b23a-151558e5d23a`, 1,586 rows, quoted at 16 credits, status succeeded.",
+    "`v3_easy_grounded`: dataset `79bbc8f4-f71f-4fb8-9c07-1259a16e91eb`, 1,586 rows, quoted at 16 credits, status succeeded."
    ]
   },
   {
