@@ -50,21 +50,27 @@ for name in systems:
     res[name] = {k: boot([x[k] for x in R]) for k in R[0]}
     for k in ("words", "wps", "long"): res[name][k] = {"v": st.mean(x[k] for x in R)}
     # per-judge breakdown
-    res[name]["by_judge"] = {j: {"usable": st.mean(float(J[j][rid]["scores"][name]["answers_question"] == 2 and J[j][rid]["scores"][name]["easy"] >= 4 and not J[j][rid]["scores"][name]["unsupported"]) for rid in ids),
+    dropped_ids = {rid for rid in ids if systems[name].get("gated") and GATES[name].get(rid, {}).get("gate") == "dropped"}
+    res[name]["n_dropped"] = len(dropped_ids)
+    res[name]["by_judge"] = {j: {"usable": st.mean(float(J[j][rid]["scores"][name]["answers_question"] == 2 and J[j][rid]["scores"][name]["easy"] >= 4 and not J[j][rid]["scores"][name]["unsupported"] and rid not in dropped_ids) for rid in ids),
+                                 "facts": st.mean(len(set(J[j][rid]["scores"][name]["facts"])) / J[j][rid]["n_facts"] for rid in ids),
+                                 "easy": st.mean(J[j][rid]["scores"][name]["easy"] for rid in ids),
                                  "unsup": st.mean(float(bool(J[j][rid]["scores"][name]["unsupported"])) for rid in ids)} for j in judges}
 # paired difference: ours vs best baseline on the primary metric
 ours = [n for n, m in systems.items() if m.get("ours")][0]
 bases = [n for n, m in systems.items() if m.get("baseline")]
-best = max(bases, key=lambda n: res[n]["usable"]["v"])
-diff = [per_row(ours, rid)["usable"] - per_row(best, rid)["usable"] for rid in ids]
-dd = boot(diff, seed=1)
+naive = [n for n in bases if systems[n].get("naive")] or bases
+best = max(naive, key=lambda n: res[n]["usable"]["v"])  # strongest prompt-only baseline
+def pdiff(b, k="usable"): return boot([per_row(ours, rid)[k] - per_row(b, rid)[k] for rid in ids], seed=1)
+dd = pdiff(best)
+diffs = {b: {k: pdiff(b, k) for k in ("usable", "facts", "unsup", "easy")} for b in bases}
 try: commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
 except Exception: commit = ""
 gc = {}
-for g in gate.values(): gc[g["gate"]] = gc.get(g["gate"], 0) + 1
+for g in (GATES.get(ours) or gate).values(): gc[g["gate"]] = gc.get(g["gate"], 0) + 1
 out_d = {"generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "commit": commit, "n_eval": len(ids), "judges": judges,
-         "primary": "usable", "ours": ours, "best_baseline": best, "diff_vs_best": dd, "gate_counts": gc,
-         "systems": {n: {"label": systems[n]["label"], "desc": systems[n]["desc"], "ours": bool(systems[n].get("ours")), "baseline": bool(systems[n].get("baseline")), "m": res[n]} for n in systems}}
+         "primary": "usable", "ours": ours, "best_baseline": best, "diff_vs_best": dd, "diffs": diffs, "gate_counts": gc,
+         "systems": {n: {"label": systems[n]["label"], "desc": systems[n]["desc"], "ours": bool(systems[n].get("ours")), "baseline": bool(systems[n].get("baseline")), "naive": bool(systems[n].get("naive")), "gated": bool(systems[n].get("gated")), "m": res[n]} for n in systems}}
 json.dump(out_d, open(out, "w"), indent=1)
 for n in systems: print(f"{n:22s} usable {res[n]['usable']['v']:.3f} [{res[n]['usable']['lo']:.3f},{res[n]['usable']['hi']:.3f}]  facts {res[n]['facts']['v']:.2f}  unsup {res[n]['unsup']['v']:.2f}  easy {res[n]['easy']['v']:.2f}  words {res[n]['words']['v']:.0f}  wps {res[n]['wps']['v']:.1f}")
 print("ours", ours, "best baseline", best, "diff", dd)

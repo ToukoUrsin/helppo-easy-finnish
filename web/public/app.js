@@ -91,7 +91,7 @@ let SVC = null, picked = null, busy = false;
 const norm = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 async function loadServices() {
   if (SVC) return;
-  try { SVC = (await get("/data/services.json")).map(s => ({ ...s, k: norm(s.s + " " + s.o + " " + s.a) })); }
+  try { SVC = (await get("/data/services.json")).map(s => ({ ...s, k: norm(s.s + " " + s.o + " " + s.a) })); const n = document.getElementById("svc-n"); if (n) n.textContent = SVC.length.toLocaleString("en"); }
   catch { $("#ask-err").textContent = "Could not load the service list. Reload the page to try again."; }
 }
 function search(q) {

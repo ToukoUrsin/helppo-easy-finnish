@@ -2,7 +2,7 @@
 @font-face{font-family:"Plex Mono";src:url(/fonts/PlexMono-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Plex Mono";src:url(/fonts/PlexMono-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
 :root{
-  --paper:#f4f1ea; --paper-2:#ebe6da; --ink:#141516; --ink-2:#3b3c3d; --dim:#5f5d58; --faint:#8d8a83; --line:#d9d3c6;
+  --paper:#f4f1ea; --paper-2:#ebe6da; --ink:#141516; --ink-2:#3b3c3d; --dim:#5f5d58; --faint:#716e67; --line:#d9d3c6;
   --amber:#f5b841; --amber-ink:#8a5a00; --bad:#b4401f; --ok:#2f6b45;
   --e:cubic-bezier(.22,.61,.21,1);
   --mono:"Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
@@ -149,3 +149,5 @@ tr.ours .bar i{background:var(--amber-ink)}
   .hint{display:none}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.nw { white-space: nowrap; }

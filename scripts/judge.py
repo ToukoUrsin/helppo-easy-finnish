@@ -51,7 +51,7 @@ def call(prompt):
         return ask(prompt, model="claude-opus-5-5", max_tokens=4000)
     from adaption import Adaption
     m = {"qwen": "qwen3.5-397b", "gemma": "gemma-4-31b-it", "glm": "glm-5.2", "deepseek": "deepseek-v4-flash"}[judge]
-    return Adaption(timeout=300).responses.create(model=m, input=prompt).output_text  # long prompts take 60-90 s
+    return Adaption(timeout=300).responses.create(model=m, input=prompt, max_output_tokens=24000).output_text  # long prompts take 60-90 s; DeepSeek reasons for up to ~6k tokens first
 def parse(t):
     t = re.sub(r"<think>.*?</think>", "", t or "", flags=re.S)
     m = re.search(r"\{.*\}", t, re.S)

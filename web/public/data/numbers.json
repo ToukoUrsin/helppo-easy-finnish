@@ -1,0 +1,411 @@
+{
+ "generated_at": "2026-12-02T10:27:25Z",
+ "commit": "ffa515e",
+ "n_eval": 199,
+ "headline": [
+  {
+   "t": "Usable Easy Finnish answers, judged blind: "
+  },
+  {
+   "em": "0% → 67%"
+  },
+  {
+   "t": " on 199 held-out questions, from the official text to the Helppo dataset."
+  }
+ ],
+ "subhead": "Helppo answers keep 91% of the key facts and score 4.8/5 for Easy Finnish. The best prompt-only baseline is about as usable (68%; difference -1 points, 95% CI -9 to 8) but keeps only 56% of the facts. The same grounding gate on full-prompt answers reached 73%, so most of the gain comes from the gate. Of the held-out rows that stay in the released dataset, 84% are usable.",
+ "columns": [
+  {
+   "key": "usable",
+   "label": "Usable answers",
+   "fmt": "pct",
+   "bar": true
+  },
+  {
+   "key": "facts",
+   "label": "Key facts kept",
+   "fmt": "pct"
+  },
+  {
+   "key": "unsup",
+   "label": "Has an invented claim",
+   "fmt": "pct"
+  },
+  {
+   "key": "easy",
+   "label": "Easy Finnish, 1–5",
+   "fmt": "num1"
+  },
+  {
+   "key": "words",
+   "label": "Words",
+   "fmt": "int"
+  }
+ ],
+ "systems": [
+  {
+   "id": "official",
+   "label": "Official text",
+   "desc": "The Suomi.fi description as published: the dataset before adaptation.",
+   "ours": false,
+   "m": {
+    "usable": {
+     "v": 0.0,
+     "lo": 0.0,
+     "hi": 0.0
+    },
+    "facts": {
+     "v": 0.9966499162479062,
+     "lo": 0.9922948073701843,
+     "hi": 0.9994974874371859
+    },
+    "unsup": {
+     "v": 0.0,
+     "lo": 0.0,
+     "hi": 0.0
+    },
+    "easy": {
+     "v": 1.1030150753768844,
+     "lo": 1.0628140703517588,
+     "hi": 1.150753768844221
+    },
+    "words": {
+     "v": 130.52763819095478
+    }
+   }
+  },
+  {
+   "id": "plain",
+   "label": "Plain prompt",
+   "desc": "gemma-4-31b on Adaption, asked in one line to answer in Easy Finnish from the text.",
+   "ours": false,
+   "m": {
+    "usable": {
+     "v": 0.678391959798995,
+     "lo": 0.6080402010050251,
+     "hi": 0.7437185929648241
+    },
+    "facts": {
+     "v": 0.5631909547738694,
+     "lo": 0.5309882747068677,
+     "hi": 0.594891122278057
+    },
+    "unsup": {
+     "v": 0.11055276381909548,
+     "lo": 0.07035175879396985,
+     "hi": 0.15577889447236182
+    },
+    "easy": {
+     "v": 4.273869346733668,
+     "lo": 4.221105527638191,
+     "hi": 4.326633165829146
+    },
+    "words": {
+     "v": 32.175879396984925
+    }
+   }
+  },
+  {
+   "id": "blueprint",
+   "label": "Full prompt",
+   "desc": "The same model with the full Easy Finnish blueprint as its system prompt.",
+   "ours": false,
+   "m": {
+    "usable": {
+     "v": 0.6432160804020101,
+     "lo": 0.5778894472361809,
+     "hi": 0.7135678391959799
+    },
+    "facts": {
+     "v": 0.7146147403685092,
+     "lo": 0.6890284757118929,
+     "hi": 0.7425879396984925
+    },
+    "unsup": {
+     "v": 0.2663316582914573,
+     "lo": 0.20603015075376885,
+     "hi": 0.32663316582914576
+    },
+    "easy": {
+     "v": 4.298994974874372,
+     "lo": 4.241206030150754,
+     "hi": 4.35678391959799
+    },
+    "words": {
+     "v": 47.29145728643216
+    }
+   }
+  },
+  {
+   "id": "blueprint_gate",
+   "label": "Full prompt + gate",
+   "desc": "The full-prompt answers passed through the same grounding gate (Claude Sonnet checks and repairs).",
+   "ours": false,
+   "m": {
+    "usable": {
+     "v": 0.7286432160804021,
+     "lo": 0.6683417085427136,
+     "hi": 0.7889447236180904
+    },
+    "facts": {
+     "v": 0.8690954773869346,
+     "lo": 0.8446817420435511,
+     "hi": 0.8922948073701842
+    },
+    "unsup": {
+     "v": 0.1507537688442211,
+     "lo": 0.10050251256281408,
+     "hi": 0.20100502512562815
+    },
+    "easy": {
+     "v": 4.78140703517588,
+     "lo": 4.743718592964824,
+     "hi": 4.821608040201005
+    },
+    "words": {
+     "v": 71.17587939698493
+    }
+   }
+  },
+  {
+   "id": "adaption_v1",
+   "label": "Adaptive Data, default",
+   "desc": "Adaption with default settings: no context, no blueprint.",
+   "ours": false,
+   "m": {
+    "usable": {
+     "v": 0.0,
+     "lo": 0.0,
+     "hi": 0.0
+    },
+    "facts": {
+     "v": 0.8841289782244556,
+     "lo": 0.8620184254606365,
+     "hi": 0.9065745393634841
+    },
+    "unsup": {
+     "v": 0.9346733668341709,
+     "lo": 0.8994974874371859,
+     "hi": 0.9698492462311558
+    },
+    "easy": {
+     "v": 2.278894472361809,
+     "lo": 2.193467336683417,
+     "hi": 2.35678391959799
+    },
+    "words": {
+     "v": 174.14572864321607
+    }
+   }
+  },
+  {
+   "id": "adaption_v3",
+   "label": "Adaptive Data + blueprint",
+   "desc": "Adaption with the official text as context and the Easy Finnish blueprint.",
+   "ours": false,
+   "m": {
+    "usable": {
+     "v": 0.48743718592964824,
+     "lo": 0.41708542713567837,
+     "hi": 0.5577889447236181
+    },
+    "facts": {
+     "v": 0.8312395309882746,
+     "lo": 0.8092127303182579,
+     "hi": 0.8523450586264657
+    },
+    "unsup": {
+     "v": 0.41708542713567837,
+     "lo": 0.34673366834170855,
+     "hi": 0.48743718592964824
+    },
+    "easy": {
+     "v": 4.28140703517588,
+     "lo": 4.223618090452261,
+     "hi": 4.334170854271357
+    },
+    "words": {
+     "v": 59.040201005025125
+    }
+   }
+  },
+  {
+   "id": "helppo",
+   "label": "Helppo dataset",
+   "desc": "Adaptive Data + blueprint, then the grounding gate (Claude Sonnet checks every claim and the Easy Finnish, repairs, drops what still fails). The released rows.",
+   "ours": true,
+   "m": {
+    "usable": {
+     "v": 0.6683417085427136,
+     "lo": 0.6030150753768844,
+     "hi": 0.7336683417085427
+    },
+    "facts": {
+     "v": 0.909715242881072,
+     "lo": 0.891247906197655,
+     "hi": 0.9275963149078728
+    },
+    "unsup": {
+     "v": 0.17587939698492464,
+     "lo": 0.12562814070351758,
+     "hi": 0.23115577889447236
+    },
+    "easy": {
+     "v": 4.796482412060302,
+     "lo": 4.756281407035176,
+     "hi": 4.834170854271357
+    },
+    "words": {
+     "v": 75.96482412060301
+    }
+   }
+  }
+ ],
+ "table_note": "199 held-out rows. Brackets: 95% bootstrap intervals over rows. Judges: Claude Opus 5.5 and DeepSeek V4 Flash; scores are the mean of both; 'usable' needs both judges, 'has an invented claim' counts when either judge found one. Per-judge results are in numbers.json in the repo.",
+ "method": [
+  {
+   "h": "What was measured"
+  },
+  {
+   "p": "Each held-out row has a citizen's question, the official Suomi.fi text and 3–6 reference facts listed from that text before any answer was written. For every row, the answers of all 7 systems were shuffled, labelled A, B, C… and judged together by Claude Opus 5.5 and, separately, by DeepSeek V4 Flash. Neither judge saw which system wrote what. They marked which reference facts each answer keeps, listed any claim the official text does not support, and rated directness, Easy Finnish (Selkokeskus guidelines) and language."
+  },
+  {
+   "p": "The primary metric was fixed before the final run: an answer is usable only if both judges say it answers directly, rate it 4–5 for Easy Finnish and find no unsupported claim. Rows the grounding gate removed from the dataset count as not usable."
+  },
+  {
+   "h": "How the dataset was made"
+  },
+  {
+   "ul": [
+    "Source: a full snapshot of the Suomi.fi Service Catalogue (30,033 services, CC0) via its open API.",
+    "Selection: 1,600 citizen-facing services with 400–3,500 characters of text and no personal contact details, stratified by service class; 200 held out for evaluation (unique service names). 1,586 rows kept after question generation.",
+    "Questions and reference facts: written by Claude Opus 5.5 from each official text (synthetic, labelled as such).",
+    "Adaptive Data (Adaption): each row's official text mapped as context, an Easy Finnish blueprint as brand control, concise length, deduplication.",
+    "Grounding gate: Claude Sonnet 5.5 checks every adapted answer claim by claim against its official text, and lists language errors and sentences that break Easy Finnish rules. Problem answers are rewritten by Claude Sonnet 5.5 from the official text and re-checked, up to three rounds; answers that still contain an unsupported claim are dropped. Of 1586 rows: 14 passed as written, 1291 were repaired, 281 were dropped."
+   ]
+  },
+  {
+   "h": "One change after a first look"
+  },
+  {
+   "p": "A first full run used an earlier gate that repaired answers with gemma-4-31b on Adaption. Judged by Claude Opus 5.5 alone, its answers were usable for 73% of rows, below the prompt-only baselines, mostly because repairs copied official wording back in. We saw that on the held-out rows, then compared repair models on a separate 30-row development set, picked Claude Sonnet 5.5, re-ran the whole dataset and the gated baseline with the same new gate, and judged everything again. The metric did not change."
+  },
+  {
+   "h": "Adaption's own scores"
+  },
+  {
+   "p": "Adaption's built-in quality score rated the default run 6.0 → 6.7 and the Easy Finnish run 6.0 → 4.1. We report both as they came. A probe suggests that on datasets with a context column the custom-rubric evaluation does not score the answer alone: a rubric that only checks whether the response is under 130 words gave 1.5 before and 0.67 after on a pilot where 60% and 100% of answers were under 130 words. So the blind judging above is the main evidence."
+  },
+  {
+   "h": "Limits"
+  },
+  {
+   "ul": [
+    "Questions and reference facts are model-written; the official texts are real. No native-speaker or Easy Language expert has reviewed the rows yet.",
+    "All judges are language models. The gate's checker and rewriter (Claude Sonnet) share a model family with one judge (Claude Opus), which may favour its style; the other judge (DeepSeek) is from a different family, 'usable' needs both, and each judge's own results are published.",
+    "The same gate applied to the full-prompt baseline is reported as its own row, so the gate's effect and Adaption's effect can be read apart.",
+    "Official texts change; each row records the service id and its last modified date."
+   ]
+  }
+ ],
+ "per_judge": {
+  "official": {
+   "opus": {
+    "usable": 0.0,
+    "facts": 0.995142378559464,
+    "easy": 1.065326633165829,
+    "unsup": 0.0
+   },
+   "deepseek": {
+    "usable": 0.010050251256281407,
+    "facts": 0.9981574539363484,
+    "easy": 1.1407035175879396,
+    "unsup": 0.0
+   }
+  },
+  "plain": {
+   "opus": {
+    "usable": 0.6984924623115578,
+    "facts": 0.5596314907872697,
+    "easy": 3.8341708542713566,
+    "unsup": 0.10050251256281408
+   },
+   "deepseek": {
+    "usable": 0.9195979899497487,
+    "facts": 0.566750418760469,
+    "easy": 4.71356783919598,
+    "unsup": 0.06532663316582915
+   }
+  },
+  "blueprint": {
+   "opus": {
+    "usable": 0.6984924623115578,
+    "facts": 0.7096314907872697,
+    "easy": 3.9648241206030153,
+    "unsup": 0.20100502512562815
+   },
+   "deepseek": {
+    "usable": 0.8241206030150754,
+    "facts": 0.7195979899497488,
+    "easy": 4.633165829145729,
+    "unsup": 0.17587939698492464
+   }
+  },
+  "blueprint_gate": {
+   "opus": {
+    "usable": 0.8140703517587939,
+    "facts": 0.8737018425460636,
+    "easy": 4.628140703517588,
+    "unsup": 0.035175879396984924
+   },
+   "deepseek": {
+    "usable": 0.7487437185929648,
+    "facts": 0.8644891122278057,
+    "easy": 4.934673366834171,
+    "unsup": 0.1306532663316583
+   }
+  },
+  "adaption_v1": {
+   "opus": {
+    "usable": 0.0,
+    "facts": 0.8864321608040201,
+    "easy": 1.7035175879396984,
+    "unsup": 0.9246231155778895
+   },
+   "deepseek": {
+    "usable": 0.09045226130653267,
+    "facts": 0.8818257956448912,
+    "easy": 2.8542713567839195,
+    "unsup": 0.8190954773869347
+   }
+  },
+  "adaption_v3": {
+   "opus": {
+    "usable": 0.5025125628140703,
+    "facts": 0.8233668341708543,
+    "easy": 3.8844221105527637,
+    "unsup": 0.38190954773869346
+   },
+   "deepseek": {
+    "usable": 0.7386934673366834,
+    "facts": 0.8391122278056952,
+    "easy": 4.678391959798995,
+    "unsup": 0.25125628140703515
+   }
+  },
+  "helppo": {
+   "opus": {
+    "usable": 0.7487437185929648,
+    "facts": 0.9149078726968174,
+    "easy": 4.683417085427136,
+    "unsup": 0.08040201005025126
+   },
+   "deepseek": {
+    "usable": 0.6834170854271356,
+    "facts": 0.9045226130653267,
+    "easy": 4.909547738693467,
+    "unsup": 0.1507537688442211
+   }
+  }
+ }
+}
