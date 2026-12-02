@@ -10,6 +10,7 @@ rows = {json.loads(l)["row_id"]: json.loads(l) for l in open(rows_p)}
 systems = json.load(open(sys_p))
 ans = {}
 for name, p in systems.items():
+    p = p["path"] if isinstance(p, dict) else p
     for l in open(p):
         d = json.loads(l); ans.setdefault(d["row_id"], {})[name] = d["answer"]
 ids = [rid for rid in rows if rows[rid]["split"] == "eval" and len(ans.get(rid, {})) == len(systems)]
