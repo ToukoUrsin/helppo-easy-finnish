@@ -14,6 +14,12 @@ for p in (j1_p, j2_p):
 judges = list(J)
 ids = sorted(set.intersection(*[set(J[j]) for j in judges]))
 gate = {json.loads(l)["row_id"]: json.loads(l) for l in open(gate_p)} if gate_p != "-" else {}
+# a gated system may name its own gate file ("gate" key); otherwise its answer file is the gate output
+GATES = {}
+for name, meta in systems.items():
+    if meta.get("gated"):
+        gp = meta.get("gate", meta["path"])
+        GATES[name] = {json.loads(l)["row_id"]: json.loads(l) for l in open(gp)}
 ans = {}
 for name, meta in systems.items():
     for l in open(meta["path"]):
@@ -28,7 +34,7 @@ def per_row(name, rid):
     facts = st.mean(len(set(s["facts"])) / n for s in sc)
     unsup = [bool(s["unsupported"]) for s in sc]
     usable_each = [s["answers_question"] == 2 and s["easy"] >= 4 and not s["unsupported"] for s in sc]
-    dropped = systems[name].get("gated") and gate.get(rid, {}).get("gate") == "dropped"
+    dropped = systems[name].get("gated") and GATES[name].get(rid, {}).get("gate") == "dropped"
     m = mech(ans[name][rid])
     return {"usable": float(all(usable_each) and not dropped), "usable_any": float(any(usable_each) and not dropped),
             "facts": facts, "unsup": float(any(unsup)), "unsup_both": float(all(unsup)),

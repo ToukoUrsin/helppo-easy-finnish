@@ -41,6 +41,9 @@ async function ask(row: any, q: string) {
 
 const TYPES: Record<string, string> = { html: "text/html; charset=utf-8", js: "text/javascript; charset=utf-8", css: "text/css; charset=utf-8", json: "application/json; charset=utf-8", woff2: "font/woff2", svg: "image/svg+xml", png: "image/png", csv: "text/csv; charset=utf-8", jsonl: "application/x-ndjson; charset=utf-8", txt: "text/plain; charset=utf-8", md: "text/markdown; charset=utf-8", ico: "image/x-icon" };
 
+const ZIP = new Set(["html", "js", "css", "json", "svg", "txt", "md"]);
+const GZ = new Map<string, Uint8Array>(); // gzip once per file, kept in memory (static files never change in a deploy)
+
 Bun.serve({
   port: Number(process.env.PORT || 8080),
   async fetch(req, server) {
@@ -68,6 +71,12 @@ Bun.serve({
     if (!(await f.exists())) return new Response("Not found", { status: 404 });
     const ext = p.split(".").pop() || "";
     const long = /\/(fonts|assets)\//.test(p);
+    const hdr: Record<string, string> = { "Content-Type": TYPES[ext] || "application/octet-stream", "Cache-Control": long ? "public, max-age=31536000, immutable" : "public, max-age=300", "Vary": "Accept-Encoding" };
+    if (ZIP.has(ext) && f.size < 3_000_000 && (req.headers.get("accept-encoding") || "").includes("gzip")) {
+      let z = GZ.get(p);
+      if (!z) { z = Bun.gzipSync(new Uint8Array(await f.arrayBuffer())); GZ.set(p, z); }
+      return new Response(z, { headers: { ...hdr, "Content-Encoding": "gzip" } });
+    }
     return new Response(f, { headers: { "Content-Type": TYPES[ext] || "application/octet-stream", "Cache-Control": long ? "public, max-age=31536000, immutable" : "public, max-age=300" } });
   },
 });

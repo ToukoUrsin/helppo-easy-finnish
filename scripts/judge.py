@@ -22,7 +22,11 @@ PROMPT = """You are a strict evaluator of answers about Finnish public services 
 
 QUESTION (Finnish): {q}
 
-OFFICIAL TEXT (the only allowed source of facts):
+SERVICE: {svc}
+ORGANISATION THAT PROVIDES IT: {org}
+AREA: {area}
+
+OFFICIAL TEXT (with the lines above, the only allowed source of facts):
 <<<
 {src}
 >>>
@@ -35,7 +39,7 @@ ANSWERS:
 
 For EACH answer label return:
 - "facts": list of the reference fact numbers that the answer states correctly (paraphrase is fine; a wrong or contradicted version does not count).
-- "unsupported": list of concrete claims in the answer that are NOT supported by the official text or that contradict it (invented prices, dates, places, conditions, steps, contact details). Empty list if none. Generic advice to contact the organisation named in the text is supported.
+- "unsupported": list of concrete claims in the answer that are NOT supported by the official text or that contradict it (invented prices, dates, places, conditions, steps, contact details). Empty list if none. Naming the service, the organisation or the area above, and generic advice to contact that organisation, are supported.
 - "answers_question": 2 = directly answers the question, 1 = partly or only after much irrelevant text, 0 = does not answer it.
 - "easy": 1-5, how well it follows Easy Finnish guidelines (short sentences, common words, terms explained, active voice, logical order, direct answer first). 5 = model Easy Finnish; 1 = standard bureaucratic Finnish.
 - "language": 1-5, grammatical correctness and naturalness of the Finnish. 5 = flawless.
@@ -47,7 +51,7 @@ def call(prompt):
         return ask(prompt, model="claude-opus-5-5", max_tokens=4000)
     from adaption import Adaption
     m = {"qwen": "qwen3.5-397b", "gemma": "gemma-4-31b-it", "glm": "glm-5.2", "deepseek": "deepseek-v4-flash"}[judge]
-    return Adaption().responses.create(model=m, input=prompt).output_text
+    return Adaption(timeout=300).responses.create(model=m, input=prompt).output_text  # long prompts take 60-90 s
 def parse(t):
     t = re.sub(r"<think>.*?</think>", "", t or "", flags=re.S)
     m = re.search(r"\{.*\}", t, re.S)
@@ -57,7 +61,7 @@ def work(rid):
     labels = {chr(65 + i): n for i, n in enumerate(names)}
     answers = "\n\n".join(f"[{L}]\n{ans[rid][n]}" for L, n in labels.items())
     facts = "\n".join(f"{i+1}. {f['fi']}" for i, f in enumerate(r["facts"]))
-    p = PROMPT.format(q=r["question_fi"], src=r["official_text"], facts=facts, answers=answers)
+    p = PROMPT.format(q=r["question_fi"], svc=r["service_name"], org=r["organisation"], area=r["area"], src=r["official_text"], facts=facts, answers=answers)
     for t in range(8):
         try:
             j = parse(call(p))
