@@ -91,64 +91,59 @@ async function loadExamples(wantId) {
 }
 
 /* ---------- ask ---------- */
-let SVC = null, picked = null, busy = false;
-const norm = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-async function loadServices() {
-  if (SVC) return;
-  try { SVC = (await get("/data/services.json")).map(s => ({ ...s, k: norm(s.s + " " + s.o + " " + s.a) })); const n = document.getElementById("svc-n"); if (n) n.textContent = SVC.length.toLocaleString("en"); }
-  catch { $("#ask-err").textContent = "Could not load the service list. Reload the page to try again."; }
-}
-function search(q) {
-  const list = $("#svc-list"); list.replaceChildren();
-  if (!SVC || q.trim().length < 2) return;
-  const terms = norm(q).split(/\s+/).filter(Boolean);
-  const score = s => { const nm = norm(s.s), or = norm(s.o); return terms.reduce((a, t) => a + (nm.startsWith(t) ? 4 : nm.includes(t) ? 3 : or.includes(t) ? 2 : 0), 0); };
-  const hits = SVC.filter(s => terms.every(t => s.k.includes(t))).map(s => [score(s), s]).sort((a, b) => b[0] - a[0]).slice(0, 6).map(x => x[1]);
-  if (!hits.length) { list.append(el("li", { class: "note" }, "No service matches. Try a shorter word.")); return; }
-  for (const s of hits) list.append(el("li", { role: "option" }, el("button", { type: "button", onclick: () => pick(s) },
-    el("span", { class: "nm", lang: "fi" }, s.s), el("span", { class: "or" }, s.o + " · " + s.a))));
-}
-function pick(s) {
-  picked = s; $("#svc-list").replaceChildren(); $("#svc").value = ""; $("#svc").hidden = true;
-  $("#picked").replaceChildren(el("div", { class: "picked" },
-    el("div", {}, el("div", { class: "nm", lang: "fi" }, s.s), el("div", { class: "or" }, s.o + " · " + s.a)),
-    el("button", { type: "button", onclick: unpick }, "Change")));
-  $("#q").placeholder = s.q || "Kirjoita kysymys";
-  $("#q").value = ""; $("#q").focus(); updateAsk();
-}
-function unpick() { picked = null; $("#picked").replaceChildren(); $("#svc").hidden = false; $("#svc").focus(); $("#q").placeholder = "Choose a service first"; updateAsk(); }
-const TRY = [["r0213", "I moved to Finland. Do I need to change my driving licence?"], ["r0152", "Voinko saada apua Kelan asioissa kirjastossa?"], ["r0613", "Can I get help paying my rent?"]];
-async function renderTries() {
+let busy = false;
+const TRY = ["I moved to Finland. Do I need to change my driving licence?", "Miten haen lapsilisää?", "Mistä saan apua velkoihin?"];
+function renderTries() {
   const box = $("#tries"); if (!box || box.childElementCount) return;
-  await loadServices(); if (!SVC) return;
-  const items = TRY.map(([id, q]) => [SVC.find(s => s.id === id), q]).filter(x => x[0]);
-  if (!items.length) return;
-  box.append(el("span", { class: "tries-l" }, "Try"), ...items.map(([s, q]) => el("button", { type: "button", class: "chip", onclick: () => { pick(s); $("#q").value = q; } }, el("span", { lang: /[äö]|Voinko/.test(q) ? "fi" : "en" }, q))));
+  box.append(el("span", { class: "tries-l" }, "Try"), ...TRY.map(q => el("button", { type: "button", class: "chip", onclick: () => { $("#q").value = q; count(); doAsk(); } }, el("span", { lang: /[äö]/.test(q) ? "fi" : "en" }, q))));
 }
-function updateAsk() { $("#ask").disabled = busy || !picked; }
-$("#svc").addEventListener("input", e => search(e.target.value));
-$("#svc").addEventListener("focus", loadServices);
-$("#ask").onclick = async () => {
-  if (busy || !picked) return;
-  const q = $("#q").value.trim() || picked.q || "";
+const count = () => { $("#count").textContent = $("#q").value.length + " / 300"; };
+$("#q").addEventListener("input", count);
+$("#q").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); doAsk(); } });
+$("#ask").onclick = () => doAsk();
+function serviceCard(s) {
+  const meta = [s.organisation, s.area].filter(Boolean).join(" · ");
+  return el("div", { class: "svc" },
+    el("p", { class: "cap" }, "Service found"),
+    el("p", { class: "nm", lang: "fi" }, s.url ? el("a", { href: s.url, rel: "noopener", target: "_blank" }, s.service) : s.service),
+    meta ? el("p", { class: "or", lang: "fi" }, meta) : null,
+    s.helppo_row ? el("p", { class: "note" }, "This service is also in the Helppo dataset: ", el("a", { href: "#/e/" + s.helppo_row }, "see its checked answer"), ".") : null);
+}
+function howFound(searches) {
+  if (!searches || !searches.length) return null;
+  const found = f => el("li", { lang: "fi" }, f.service, el("span", { class: "or" }, " · " + [f.organisation, f.area].filter(Boolean).join(" · ")));
+  const step = s => el("li", {}, el("span", { class: "qy", lang: "fi" }, "“" + (s.queries || []).join(", ") + "”"), el("ul", {}, (s.found || []).map(found)));
+  const n = searches.length + (searches.length > 1 ? " searches" : " search");
+  return el("details", { class: "how" }, el("summary", {}, svg('<path d="M9 5l7 7-7 7"/>'), "How Adaption found it (" + n + ")"), el("ol", {}, searches.map(step)));
+}
+async function doAsk() {
+  if (busy) return;
+  const q = $("#q").value.trim();
   $("#ask-err").textContent = "";
   if (q.length < 3) { $("#ask-err").textContent = "Write a question first."; $("#q").focus(); return; }
-  busy = true; updateAsk();
+  busy = true; $("#ask").disabled = true;
   $("#ask").replaceChildren(el("span", { class: "spin", "aria-hidden": "true" }), "Asking…");
-  const out = $("#ask-out"); out.replaceChildren(el("div", { class: "out" }, el("p", { class: "note" }, "Reading the official text…")));
+  const out = $("#ask-out"); out.replaceChildren(el("div", { class: "out" }, el("p", { class: "note" }, "Searching the catalogue and writing the answer. This takes about 5–15 seconds.")));
   try {
-    const r = await fetch("/api/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ row_id: picked.id, question: q }) });
-    const j = await r.json();
-    if (!r.ok) throw new Error(j.error || "The request failed.");
-    const box = el("div", { class: "out" }, el("p", { class: "cap" }, j.cached ? "Saved answer from the dataset" : "Live answer · " + j.model + " on Adaption"));
-    if (j.cached) box.append(el("p", { class: "note" }, j.reason + " Here is the dataset's answer to its own question for this service: “", el("span", { lang: "fi" }, j.question), "”"));
-    box.append(el("div", { class: "ans" }, renderEasy(j.answer)));
-    if (!j.cached) box.append(el("p", { class: "note" }, "Written only from the official text. Check important details with " + picked.o + "."));
+    const r = await fetch("/api/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question: q }) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || "The request failed. Try again in a moment.");
+    const box = el("div", { class: "out" });
+    box.append(el("p", { class: "cap" }, j.cached ? "Saved answer from an earlier live run" + (j.at ? " (" + j.at + ")" : "") : "Live answer · " + j.model + " on Adaption · " + j.seconds + " s"));
+    if (j.cached && j.reason) box.append(el("p", { class: "note" }, j.reason));
+    if (!j.service) {
+      box.append(el("p", {}, "No service in the catalogue fits this question well enough. Try other words, or name the town or the benefit."));
+    } else {
+      box.append(serviceCard(j.service), el("div", { class: "ans" }, renderEasy(j.answer)));
+      box.append(el("p", { class: "note" }, "Written only from this service's official text on Suomi.fi. Not checked by a person: check important details with " + (j.service.organisation || "the organisation") + "."));
+      if (j.service.text) box.append(el("details", { class: "how" }, el("summary", {}, svg('<path d="M9 5l7 7-7 7"/>'), "Official text the answer used"), el("div", { class: "official", lang: "fi" }, j.service.text.split(/\n+/).map(t => t.trim()).filter(Boolean).map(t => el("p", {}, rich(t))))));
+    }
+    const h = howFound(j.searches); if (h) box.append(h);
     out.replaceChildren(box);
   } catch (e) {
-    out.replaceChildren(); $("#ask-err").textContent = (e.message || "The request failed.") + " Try again in a moment.";
-  } finally { busy = false; $("#ask").replaceChildren("Ask"); updateAsk(); }
-};
+    out.replaceChildren(); $("#ask-err").textContent = e.message || "The request failed. Try again in a moment.";
+  } finally { busy = false; $("#ask").disabled = false; $("#ask").replaceChildren("Ask"); }
+}
 
 /* ---------- results ---------- */
 async function loadResults() {
@@ -157,10 +152,9 @@ async function loadResults() {
   let N;
   try { N = await get("/data/numbers.json"); } catch { v.replaceChildren(el("p", { class: "err" }, "Could not load the results. Reload the page to try again.")); return; }
   const head = el("h1", { class: "big" }, N.headline.map(s => s.em ? el("em", {}, s.em) : s.t));
-  const cols = N.columns;
-  const table = el("table", {},
+  const mkTable = (cols, systems) => el("table", {},
     el("thead", {}, el("tr", {}, el("th", {}, "System"), cols.map(c => el("th", { class: "num" }, c.label, c.hint ? el("span", { class: "th-h" }, c.hint) : null)))),
-    el("tbody", {}, N.systems.map(s => el("tr", { class: s.ours ? "ours" : "" },
+    el("tbody", {}, systems.map(s => el("tr", { class: s.ours ? "ours" : "" },
       el("td", {}, el("span", { class: "sys" }, s.label), el("span", { class: "desc" }, s.desc)),
       cols.map(c => {
         const m = s.m[c.key]; if (!m) return el("td", { class: "num" }, "–");
@@ -168,9 +162,11 @@ async function loadResults() {
         return el("td", { class: "num", "data-l": c.label + (c.hint ? " (" + c.hint + ")" : "") }, val, m.lo != null ? el("span", { class: "ci" }, c.fmt === "pct" ? pct(m.lo) + "–" + pct(m.hi) : m.lo.toFixed(1) + "–" + m.hi.toFixed(1)) : null,
           c.bar ? el("div", { class: "bar" }, el("i", { style: "width:" + Math.max(2, Math.round((c.fmt === "pct" ? m.v : m.v / c.max) * 100)) + "%" })) : null);
       })))));
+  const table = mkTable(N.columns, N.systems);
+  const extra = (N.tables || []).flatMap(t => [el("h2", { class: "t2" }, t.title), el("div", { class: "table-wrap" }, mkTable(t.columns, t.systems)), el("p", { class: "note" }, t.note)]);
   const prose = el("div", { class: "prose" }, N.method.map(b => b.h ? el("h2", {}, b.h) : b.ul ? el("ul", {}, b.ul.map(t => el("li", {}, t))) : el("p", {}, b.p)));
   v.replaceChildren(head, el("p", { class: "lede" }, N.subhead), el("div", { class: "table-wrap" }, table),
-    el("p", { class: "note" }, N.table_note), prose);
+    el("p", { class: "note" }, N.table_note), ...extra, prose);
   v.dataset.done = 1;
 }
 
@@ -197,7 +193,7 @@ function route() {
   for (const s of ["ex", "ask", "results", "data"]) $("#v-" + s).hidden = s !== current;
   document.querySelectorAll(".nav a").forEach(a => a.getAttribute("data-v") === current ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
   if (current === "ex") loadExamples(p === "e" ? arg : null);
-  if (current === "ask") { loadServices(); renderTries(); }
+  if (current === "ask") renderTries();
   if (current === "results") loadResults();
   if (current === "data") loadData();
   if (current !== "ex") window.scrollTo(0, 0);

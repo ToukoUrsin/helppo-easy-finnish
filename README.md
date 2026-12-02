@@ -4,7 +4,7 @@ An instruction dataset of 1,305 real Finnish public services, each with a citize
 
 **Live demo:** https://hk-adaption-dataset-chall.fly.dev (examples, ask your own question, results, downloads)
 
-**The number:** on 199 held-out questions, answers that two blind judges both rated usable went from **0% (official text) to 67% (Helppo)**. Helppo answers keep **91% of the key facts**; the best prompt-only baseline is about as usable (68%, difference −1 point, 95% CI −9 to 8) but keeps only 56% (difference 35 points, CI 31 to 38). Every number here is in [`web/public/data/numbers.json`](web/public/data/numbers.json), computed by `scripts/metrics.py` on commit `0f481f7`.
+**The number:** on 199 held-out questions, answers that two blind judges both rated usable went from **0% (official text) to 67% (Helppo)**. Helppo answers keep **91% of the key facts**; the best prompt-only baseline is about as usable (68%, difference −1 point, 95% CI −9 to 8) but keeps only 56% (difference 35 points, CI 31 to 38). Every number here is in [`data/release/numbers.json`](data/release/numbers.json), computed by `scripts/metrics.py` on commit `0f481f7`.
 
 Built by Touko Ursin with AI agents (Claude).
 
@@ -26,7 +26,7 @@ The assistant this dataset is for answers one question about one real service: d
 | [`data/release/eval_judgements.jsonl`](data/release/eval_judgements.jsonl) | 398 | Every blind judgement on the held-out rows (both judges, all systems). |
 | [`data/SAMPLES.md`](data/SAMPLES.md) | 10 | Ten held-out rows in every version, with English glosses. |
 
-**Source and licence.** All official texts come from the [Suomi.fi Service Catalogue](https://www.suomi.fi/palvelut) open API (Digital and Population Data Services Agency), licensed CC0 1.0. I took a full snapshot (30,033 services) on 1–2 December 2026 and kept citizen-facing services with 400–3,500 characters of description and no personal contact details; 1,600 were sampled, stratified by service class, and 200 service names were held out for evaluation. The released dataset is CC0 1.0 as well. Code is MIT.
+**Source and licence.** All official texts come from the [Suomi.fi Service Catalogue](https://palvelutietovaranto.suomi.fi/) open API (Digital and Population Data Services Agency), licensed CC0 1.0. I took a full snapshot (30,033 services) on 1–2 December 2026 and kept citizen-facing services with 400–3,500 characters of description and no personal contact details; 1,600 were sampled, stratified by service class, and 200 service names were held out for evaluation. The released dataset is CC0 1.0 as well. Code is MIT.
 
 **What is real and what is synthetic.** The official texts, services, organisations and links are real. The questions (in Finnish and English) and the 3–6 reference facts per row were written by Claude Opus 5.5 from each official text and are synthetic; every row says so (`question_synthetic: true`). No personal data: rows with personal contact details were excluded before anything was generated.
 

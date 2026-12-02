@@ -59,19 +59,6 @@ first = C.get("first")
 ex.sort(key=lambda x: (x["id"] != first, x["id"]))
 json.dump(ex, open(os.path.join(pub, "examples.json"), "w"), ensure_ascii=False, separators=(",", ":"))
 json.dump(ex[0], open(os.path.join(pub, "first.json"), "w"), ensure_ascii=False, separators=(",", ":"))
-json.dump([{"id": rid, "s": rows[rid]["service_name"], "o": rows[rid]["organisation"], "a": rows[rid]["area"], "q": rows[rid]["question_fi"]} for rid in kept],
-          open(os.path.join(pub, "services.json"), "w"), ensure_ascii=False, separators=(",", ":"))
-# server-side lookup for /api/ask, with two in-context examples from the same service class (train split)
-byc = {}
-for rid in kept:
-    if rows[rid]["split"] == "train": byc.setdefault(rows[rid].get("service_class") or "", []).append(rid)
-ask = {}
-for rid in kept:
-    r = rows[rid]; pool = [x for x in byc.get(r.get("service_class") or "", []) if x != rid]
-    exs = sorted(pool, key=lambda x: abs(len(rows[x]["official_text"]) - len(r["official_text"])))[:2]
-    ask[rid] = {"context": r["context"], "question_fi": r["question_fi"], "answer": final[rid]["answer"], "ex": exs}
-os.makedirs(os.path.join(C["web"], "data"), exist_ok=True)
-json.dump(ask, open(os.path.join(C["web"], "data", "ask.json"), "w"), ensure_ascii=False, separators=(",", ":"))
 # release files are also served by the demo
 dst = os.path.join(pub, "release"); os.makedirs(dst, exist_ok=True)
 for fn in os.listdir(rel): shutil.copy(os.path.join(rel, fn), os.path.join(dst, fn))

@@ -1,0 +1,158 @@
+{
+ "i moved to finland do i need to change my driving licence": {
+  "model": "deepseek-v4-flash",
+  "seconds": 14.7,
+  "searches": [
+   {
+    "queries": [
+     "ulkomaisen ajokortin vaihto"
+    ],
+    "found": [
+     {
+      "service": "Ulkomaisen ajokortin vaihto suomalaiseen ajokorttiin",
+      "organisation": "Liikenne- ja viestintävirasto Traficom",
+      "area": "koko Suomi"
+     },
+     {
+      "service": "Uuden ajokortin tilaaminen",
+      "organisation": "Liikenne- ja viestintävirasto Traficom",
+      "area": "koko Suomi"
+     }
+    ]
+   },
+   {
+    "queries": [
+     "ajokortti"
+    ],
+    "found": [
+     {
+      "service": "Kulttuurikortti",
+      "organisation": "Turun kaupunki",
+      "area": "Turku"
+     },
+     {
+      "service": "Ajokortti- ja ammattipätevyystietojen tarkistaminen ja ajokortti- tai ammattipätevyysotteen tilaus",
+      "organisation": "Liikenne- ja viestintävirasto Traficom",
+      "area": "koko Suomi"
+     }
+    ]
+   }
+  ],
+  "service": {
+   "service": "Ulkomaisen ajokortin vaihto suomalaiseen ajokorttiin",
+   "organisation": "Liikenne- ja viestintävirasto Traficom",
+   "area": "koko Suomi",
+   "text": "Ulkomaisen ajokortin voi vaihtaa suomalaiseen ajokorttiin tietyin edellytyksin. Tarve ja ajankohta riippuvat siitä, minkä maan ajokortista on kyse.\n\nUlkomaisen ajokortin voi vaihtaa suomalaiseen ajokorttiin tietyin edellytyksin. Tarve ja ajankohta vaihtamiselle riippuu siitä, minkä maaryhmän ajokortista on kyse. \n\nJätä hakemus ajokortin vaihtamisesta Traficomin palveluntuottajan palvelupisteellä.\n\nEU- ja ETA-valtion ajokortti\n\nVoit ajaa ajokortilla niin kauan kuin se on voimassa. Ajokortti pitää vaihtaa viimeistään, kun sen voimassaolo on päättymässä\n\nSopimusvaltion ajokortti\n\nSopimusvaltiossa myönnetyllä ajokortilla saa ajaa 2 vuoden ajan siitä, kun henkilö on muuttanut Suomeen vakituisesti. Kortti pitää vaihtaa tämän 2 vuoden kuluessa.\n\nVaihtaminen kannattaa aloittaa hyvissä ajoin ennen määräajan umpeutumista. \n\nMuun Suomen tunnustaman valtion ajokortti\n\nMuussa Suomen tunnustamassa valtiossa myönnetyllä ajokortilla saa ajaa Suomessa turistina ilman määräaikaa.\n\nAjokortti pitää vaihtaa 1 vuoden kuluessa siitä, kun henkilön osoitetieto on lisätty väestörekisteriin.\nLisäämisellä tarkoitetaan myös tilapäistä osoitetta\n\nEri maaryhmien ajokorttien vaihtamisesta on kerrottu tarkemmin Traficomin sivuilla.\n\nToimi näin: Lue ohjeet ajokortin vaihtamisesta. Jätä hakemus ajokortin vaihtamisesta Traficomin palveluntuottajan palvelupisteellä.",
+   "id": "e43c932e-13e2-472b-b9cf-afed26caf0c2",
+   "url": "https://www.suomi.fi/palvelut/palvelu/e43c932e-13e2-472b-b9cf-afed26caf0c2",
+   "helppo_row": "r0213"
+  },
+  "answer": "Se riippuu siitä, mistä maasta ajokorttisi on.\n\nEU- tai ETA-maan ajokortilla voit ajaa niin kauan kuin se on voimassa. Vaihda kortti viimeistään, kun sen voimassaolo päättyy.\n\nSopimusvaltion ajokortilla voit ajaa 2 vuotta siitä, kun olet muuttanut Suomeen vakituisesti. Vaihda kortti 2 vuoden kuluessa. Aloita vaihto hyvissä ajoin.\n\nMuun Suomen tunnustaman valtion ajokortilla voit ajaa Suomessa turistina ilman määräaikaa. Vaihda kortti 1 vuoden kuluessa siitä, kun osoitetietosi on lisätty väestörekisteriin. Myös tilapäinen osoite lasketaan.\n\nLue ohjeet ajokortin vaihtamisesta. Jätä hakemus Traficomin palveluntuottajan palvelupisteellä. Tarkemmat tiedot ovat Traficomin sivuilla.",
+  "question": "I moved to Finland. Do I need to change my driving licence?",
+  "at": "live run, 2 Dec 2026"
+ },
+ "miten haen lapsilisää": {
+  "model": "deepseek-v4-flash",
+  "seconds": 8,
+  "searches": [
+   {
+    "queries": [
+     "lapsilisä hakeminen"
+    ],
+    "found": [
+     {
+      "service": "Oleskelulupahakemus perhesiteen perusteella huoltajalle, jonka lapsi asuu Suomessa",
+      "organisation": "Maahanmuuttovirasto",
+      "area": "koko Suomi"
+     },
+     {
+      "service": "Kelan tuet lapsiperheille",
+      "organisation": "Kela",
+      "area": "koko Suomi"
+     }
+    ]
+   },
+   {
+    "queries": [
+     "varhaiskasvatus hakeminen"
+    ],
+    "found": [
+     {
+      "service": "Paikan hakeminen varhaiskasvatukseen",
+      "organisation": "Oulun kaupunki",
+      "area": "koko Suomi"
+     },
+     {
+      "service": "Esiopetusta täydentävä varhaiskasvatus",
+      "organisation": "Toivakan kunta",
+      "area": "Toivakka"
+     }
+    ]
+   }
+  ],
+  "service": {
+   "service": "Kelan tuet lapsiperheille",
+   "organisation": "Kela",
+   "area": "koko Suomi",
+   "text": "Kela tukee lapsiperheitä lapsen syntyessä ja kasvaessa. Vanhemmilla on oikeus perhevapaisiin sekä erilaisiin Kelan maksamiin etuuksiin. \n\n* äitiysavustus\n* adoptiotuki\n* erityisraskausraha\n* raskausraha\n* vanhempainraha\n* lapsilisä\n* lastenhoidon tuet\n* elatustuki\n* elatusapuvelan maksuvapautus\n* erityishoitoraha\n\nKela tarjoaa tukea myös muissa elämäntilanteissa. Lisätietoja Kelan verkkosivuilta.\n\nToimi näin: Kelan etuuksia pitää yleensä itse hakea. Voit myös valtuuttaa toisen henkilön asioimaan puolestasi. Sairaanhoitokorvauksia, lääkekorvauksia ja matkakorvauksia voit kuitenkin saada suorakorvauksena ilman hakemusta. \n\nUseimpia etuuksia voi hakea verkossa Kelan asiointipalvelu OmaKelassa. Voit myös lähettää hakemuksen liitteitä ja ilmoittaa muutoksista sekä tarkistaa hakemuksesi tilanteen ja tuen maksupäivät.\n\nJos tarvitset neuvoja, soita Kelan puhelinpalveluun tai tule käymään palvelupisteessä.",
+   "id": "aeb60b1d-2872-4841-9704-652246948990",
+   "url": "https://www.suomi.fi/palvelut/palvelu/aeb60b1d-2872-4841-9704-652246948990",
+   "helppo_row": null
+  },
+  "answer": "Lapsilisä on Kelan maksama tuki. Kelan etuuksia pitää yleensä itse hakea. Voit hakea lapsilisää verkossa Kelan asiointipalvelu OmaKelassa. OmaKelassa voit myös lähettää hakemuksen liitteitä ja ilmoittaa muutoksista. Voit tarkistaa sieltä hakemuksesi tilanteen ja tuen maksupäivät. Jos tarvitset neuvoja, soita Kelan puhelinpalveluun tai tule käymään Kelan palvelupisteessä.",
+  "question": "Miten haen lapsilisää?",
+  "at": "live run, 2 Dec 2026"
+ },
+ "mistä saan apua velkoihin": {
+  "model": "deepseek-v4-flash",
+  "seconds": 14,
+  "searches": [
+   {
+    "queries": [
+     "apua velkoihin velkaneuvonta taloudellinen apu"
+    ],
+    "found": [
+     {
+      "service": "Talous- ja velkaneuvonta",
+      "organisation": "Sastamalan kaupunki",
+      "area": "Tampere, Lempäälä, Mänttä-Vilppula ym."
+     },
+     {
+      "service": "Talous- ja velkaneuvonta",
+      "organisation": "Oikeuspalveluvirasto",
+      "area": "koko Suomi"
+     }
+    ]
+   },
+   {
+    "queries": [
+     "velka maksuvaikeudet talousapu"
+    ],
+    "found": [
+     {
+      "service": "Keskusteluapua velkahuoliin ja maksuvaikeuksiin",
+      "organisation": "Takuusäätiö",
+      "area": "koko Suomi"
+     },
+     {
+      "service": "Talous- ja velkaneuvonta",
+      "organisation": "Sastamalan kaupunki",
+      "area": "Tampere, Lempäälä, Mänttä-Vilppula ym."
+     }
+    ]
+   }
+  ],
+  "service": {
+   "service": "Talous- ja velkaneuvonta",
+   "organisation": "Oikeuspalveluvirasto",
+   "area": "koko Suomi",
+   "text": "Talous- ja velkaneuvonta auttaa sinua niin pienten kuin suurten talouskysymysten kanssa. Palvelumme on luottamuksellista ja maksutonta.\n\nTalous- ja velkaneuvonta auttaa niin pienten kuin suurten talouskysymysten kanssa. Palvelumme on luottamuksellista ja maksutonta.\n\nTalous- ja velkaneuvonnasta saa:\n* neuvoja kaikenlaisiin arjen talousasioihin, kuten rahankäytön suunnitteluun ja budjetissa pysymiseen.\n* apua velkoihin liittyvissä kysymyksissä ja ylivelkatilanteessa.\n\nTalous- ja velkaneuvoja: \n* auttaa punnitsemaan erilaisia ratkaisuvaihtoehtoja ja laatimaan maksusopimuksia.\n* avustaa järjestelylainan ja velkajärjestelyn hakemisessa.\n* toimii asiantuntijana ja avustajana, asiakas tekee omaa talouttaan koskevat päätökset.\n\nVoit ottaa meihin yhteyttä, vaikka sinulla ei olisi velkaa tai sitä on vähän. \n\nTalous- ja velkaneuvontaa tarjotaan valtion oikeusaputoimistoissa, joita on 23 ympäri Suomen. Voit asioida missä tahansa toimistossa.\n\nToimi näin: Tutustu talousasioiden ja velka-asioiden hoitamiseen talous- ja velkaneuvonnan verkkosivuilla.\n\nJos haluat jutella tilanteestasi talous- ja velkaneuvojan kanssa, ota yhteyttä talous- ja velkaneuvontaan jollain seuraavista tavoista:\n\nSoita toimistoon\nVoit saada talous- ja velkaneuvontaa puhelimitse. Löydät talous- ja velkaneuvonnan toimistokohtaiset puhelinnumerot ja neuvonta-ajat toimistojen palvelupaikkalistauksen kautta.\n\nAsioi sähköisesti\nAsioi sähköisessä asioinnissa sinulle sopivaan aikaan.\n\nSovi tapaaminen\nJos toivot tapaamista talous- ja velkaneuvojan kanssa, ota ensin yhteyttä puhelimitse tai sähköisen asioinnin kautta. Voit tavata talous- ja velkaneuvojan myös videon välityksellä omalta laitteeltasi tai kunnan asiointipisteeltä.\n\nVieraile talousneuvolassa\nTalousneuvola on matalan kynnyksen palvelu, jossa voit keskustella ilman ajanvarausta arjen raha-asioista eri ammattilaisten kanssa. Ajantasaisen listauksen talousneuvoloista löydät oikean palstan linkin kautta.\n\nKysy chatissa\nKeskustele nimettömästi asiantuntijan kanssa. Palveluun ei tarvitse kirjautua ja neuvonta on yleisluontoista.\n\nEdellytykset: Palvelu on tarkoitettu yksityishenkilöille sekä pienimuotoista yritystoimintaa harjoittaville ammatin- ja elinkeinonharjoittajille. Talous- ja velkaneuvonnan henkilökunnalla on vaitiolovelvollisuus.",
+   "id": "a98a3ddd-994d-44fd-a2bf-94388dc78eeb",
+   "url": "https://www.suomi.fi/palvelut/palvelu/a98a3ddd-994d-44fd-a2bf-94388dc78eeb",
+   "helppo_row": "r0829"
+  },
+  "answer": "Talous- ja velkaneuvonta auttaa sinua velka-asioissa. Se on koko Suomen palvelu. Palvelu on maksutonta ja luottamuksellista.\n\nTalous- ja velkaneuvoja auttaa sinua punnitsemaan erilaisia ratkaisuvaihtoehtoja. Hän auttaa laatimaan maksusopimuksia. Hän avustaa järjestelylainan ja velkajärjestelyn hakemisessa. Sinä teet päätökset omasta taloudestasi.\n\nPalvelusta ei saa rahaa. Voit ottaa yhteyttä, vaikka sinulla ei olisi velkaa tai sitä on vähän.\n\nPalvelua on valtion oikeusaputoimistoissa. Niitä on 23 ympäri Suomen. Voit asioida missä tahansa toimistossa. Voit soittaa toimistoon. Voit asioida sähköisesti. Voit myös sopia tapaamisen.",
+  "question": "Mistä saan apua velkoihin?",
+  "at": "live run, 2 Dec 2026"
+ }
+}

@@ -6,7 +6,7 @@ still contain an unsupported claim are dropped from the final dataset.
 Usage: python3 scripts/gate.py ROWS_JSONL ANSWERS_JSONL OUT_JSONL [SPLIT=all]"""
 import json, sys, os, re, time, concurrent.futures as cf
 from adaption import Adaption
-c = Adaption()
+c = Adaption(timeout=300)
 MODEL = os.environ.get("REPAIRER", "gemma-4-31b-it"); VERIFIER = os.environ.get("VERIFIER", "claude-sonnet-5-5")
 ROUNDS = int(os.environ.get("ROUNDS", "2"))
 rows_p, ans_p, out = sys.argv[1:4]
@@ -52,6 +52,22 @@ Draft answer:
 
 Problems found in the draft: {claims}
 Rewrite the answer so that it contains only facts from the official text and correct, natural Finnish. Remove or correct the unsupported parts, fix the language errors and simplify the hard sentences; do not add anything new. Write Easy Finnish: the direct answer first, one idea per sentence, short sentences, everyday words, explain any official term in simple words, active voice. Never copy long sentences from the official text; say the same fact in simpler words. Return only the new answer."""
+# REPAIR_MODE=minimal: edit only the flagged sentences and keep the rest of the Adaption draft word for word
+REPAIR_MIN = """Official text:
+<<<
+{src}
+>>>
+
+Question: {q}
+
+Draft answer:
+<<<
+{a}
+>>>
+
+Problems found in the draft: {claims}
+Edit the draft as little as possible. Change only the sentences these problems name; copy every other sentence exactly as it is, in the same order. For a claim the text does not support, correct it to what the text says or delete it. For a language error, fix the words. For a sentence that breaks Easy Finnish rules, use the simpler version or split it into short sentences. Do not add new facts or new sentences beyond what a fix needs. Return only the edited answer."""
+MODE = os.environ.get("REPAIR_MODE", "rewrite")
 def llm(prompt, instructions=None, model=None):
     if (model or MODEL).startswith("claude"):
         sys.path.insert(0, os.path.dirname(__file__)); from llm import ask
@@ -59,6 +75,7 @@ def llm(prompt, instructions=None, model=None):
     for t in range(8):
         try:
             kw = {"instructions": instructions} if instructions else {}
+            if not (model or MODEL).startswith("gemma"): kw["max_output_tokens"] = 24000  # reasoning models need room
             txt = (c.responses.create(model=model or MODEL, input=prompt, **kw).output_text or "").strip()
             txt = re.sub(r"<think>.*?</think>", "", txt, flags=re.S).strip()
             if txt: return txt
@@ -89,7 +106,7 @@ def work(rid):
         cur, u, l, h, rounds = a, u1, l1, h1, 0
         while (u or l or h) and rounds < ROUNDS:
             probs = [f"Not supported by the official text: {x}" for x in u] + [f"Language error: {x}" for x in l] + [f"Not Easy Finnish: {x}" for x in h]
-            cur = llm(REPAIR.format(src=r["context"], q=r["question_fi"], a=cur, claims=json.dumps(probs, ensure_ascii=False)), bp)
+            cur = llm((REPAIR_MIN if MODE == "minimal" else REPAIR).format(src=r["context"], q=r["question_fi"], a=cur, claims=json.dumps(probs, ensure_ascii=False)), bp)
             u, l, h = verify(r, cur); rounds += 1
         if not cur.strip(): u = u or ["repair returned an empty answer"]
         return {"row_id": rid, "answer": cur, "gate": "dropped" if u else "repaired", "rounds": rounds, "claims": u1, "language": l1, "hard": h1, "claims_after": u, "language_after": l, "hard_after": h, "draft": a}

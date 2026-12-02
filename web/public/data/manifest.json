@@ -52,10 +52,17 @@
    "desc": "Every blind judgement on the held-out rows, both judges, all systems."
   },
   {
+   "name": "eval_gate_results.jsonl",
+   "path": "/data/release/eval_gate_results.jsonl",
+   "rows": 199,
+   "bytes": 14203,
+   "desc": "For each held-out row, what the grounding gate did to the Helppo answer and to the full-prompt baseline (pass, repaired, dropped): needed to recompute 'usable'."
+  },
+  {
    "name": "numbers.json",
    "path": "/data/release/numbers.json",
    "rows": null,
-   "bytes": 12198,
+   "bytes": 18223,
    "desc": "Every number on the Results page."
   }
  ],

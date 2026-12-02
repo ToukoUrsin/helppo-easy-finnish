@@ -1,6 +1,6 @@
 FROM oven/bun:1-slim
 WORKDIR /app
-COPY server.ts blueprint.txt ./
+COPY server.ts blueprint.txt assistant.txt ./
 COPY data ./data
 COPY public ./public
 ENV PORT=8080

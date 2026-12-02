@@ -14,17 +14,29 @@ J = {"opus": "Claude Opus 5.5", "deepseek": "DeepSeek V4 Flash", "glm": "GLM 5.2
 jn = [J.get(j, j) for j in M["judges"]]
 o, b = S[ours]["m"], S[best]["m"]
 d = M["diff_vs_best"]
+pj = lambda k, j: S[k]["m"]["by_judge"][j]["usable"]
+A = json.load(open(os.path.join(runs, "assistant_metrics.json")))  # live assistant eval (scripts/assistant_metrics.py)
+F = json.load(open(os.path.join(runs, "ft_metrics.json"))) if os.path.exists(os.path.join(runs, "ft_metrics.json")) else None  # AutoScientist model eval
+AS = json.load(open(os.path.join(runs, "autoscientist_final", "summary.json"))) if os.path.exists(os.path.join(runs, "autoscientist_final", "summary.json")) else None
+fa = A["fits"]
 N = {
  "generated_at": M["generated_at"], "commit": M["commit"], "n_eval": n,
- "headline": [{"t": "Usable Easy Finnish answers, judged blind: "}, {"em": f"{p(S['official']['m']['usable']['v'])} → {p(o['usable']['v'])}"}, {"t": f" on {n} held-out questions, from the official text to the Helppo dataset."}],
- "subhead": f"Helppo answers keep {p(o['facts']['v'])} of the key facts and score {o['easy']['v']:.1f}/5 for Easy Finnish. The best prompt-only baseline is about as usable ({p(b['usable']['v'])}; difference {sg(d['v'])} {'point' if abs(round(d['v']*100)) == 1 else 'points'}, 95% CI {sg(d['lo'], False)} to {sg(d['hi'], False)}) but keeps only {p(b['facts']['v'])} of the facts. The same grounding gate on full-prompt answers reached {p(S['blueprint_gate']['m']['usable']['v'])}, so most of the gain comes from the gate. Of the held-out rows that stay in the released dataset, {p(o['usable']['v'] * n / (n - o['n_dropped']))} are usable.",
+ "headline": [{"t": "Easy Finnish answers that keep "}, {"em": f"{p(o['facts']['v'])} of the facts"}, {"t": f". Prompting alone keeps {p(b['facts']['v'])}."}],
+ "subhead": f"On the primary metric, usable answers, Helppo ({p(o['usable']['v'])}) ties the best prompt-only baseline ({p(b['usable']['v'])}; difference {sg(d['v'])} {'point' if abs(round(d['v']*100)) == 1 else 'points'}, 95% CI {sg(d['lo'], False)} to {sg(d['hi'], False)}); the official text scores {p(S['official']['m']['usable']['v'])}. The difference is in what the answers keep: {p(o['facts']['v'])} of the key facts against {p(b['facts']['v'])}. The same grounding gate on full-prompt answers reached {p(S['blueprint_gate']['m']['usable']['v'])} usable, so most of the gain comes from the gate, not from Adaptive Data. The live assistant built on this work found a fitting service for {p(fa['assistant']['v'])} of the same questions out of {A['catalogue_services']:,}, against {p(fa['bm25_stem_top1']['v'])} for keyword search.",
  "columns": [{"key": "usable", "label": "Usable answers", "fmt": "pct", "bar": True},
              {"key": "facts", "label": "Key facts kept", "fmt": "pct"},
              {"key": "unsup", "label": "Invented claim", "hint": "lower is better", "fmt": "pct"},
              {"key": "easy", "label": "Easy Finnish, 1–5", "fmt": "num1"},
              {"key": "words", "label": "Words", "fmt": "int"}],
  "systems": [dict(id=k, label=v["label"], desc=v["desc"], ours=v["ours"], m={c: v["m"][c] for c in ("usable", "facts", "unsup", "easy", "words")}) for k, v in S.items()],
- "table_note": f"{n} held-out rows. Brackets: 95% bootstrap intervals over rows. Judges: {' and '.join(jn)}; scores are the mean of both; 'usable' needs both judges, 'invented claim' counts when either judge found one. Per-judge results are in numbers.json in the repo.",
+ "table_note": f"{n} held-out rows. Brackets: 95% bootstrap intervals over rows. Judges: {' and '.join(jn)}; scores are the mean of both; 'usable' needs both judges, 'invented claim' counts when either judge found one. The judges disagree on order: {J['opus']} rates Helppo most usable ({p(pj(ours, 'opus'))}, plain prompt {p(pj(best, 'opus'))}), {J['deepseek']} rates the plain prompt highest ({p(pj(best, 'deepseek'))}) and Helppo at {p(pj(ours, 'deepseek'))}. Both put Helppo first on facts kept. Per-judge results are in numbers.json.",
+ "tables": [{"title": f"The live assistant: finding the right service for a question ({fa['n']} held-out questions, {A['catalogue_services']:,} services)",
+   "columns": [{"key": "fits", "label": "Points to a fitting service", "fmt": "pct", "bar": True}, {"key": "exact", "label": "The exact service the question came from", "fmt": "pct"}],
+   "systems": [
+     {"id": "assistant", "label": "Helppo assistant", "desc": f"{A.get('model', 'deepseek-v4-flash')} on Adaption with Adaption file_search over the catalogue dataset (up to 3 searches).", "ours": True, "m": {"fits": fa["assistant"], "exact": A["exact"]["assistant"]}},
+     {"id": "bm25", "label": "Keyword search", "desc": "BM25 on Finnish word stems over the same catalogue text, top result.", "m": {"fits": fa["bm25_stem_top1"], "exact": A["exact"]["baselines"]["stem_top1"]}},
+     {"id": "gold", "label": "Check: the service the question was written from", "desc": "Shows how often the judges accept the intended service.", "m": {"fits": fa["written_from_service"]}}],
+   "note": f"Fitting service: both {' and '.join(J.get(j, j) for j in fa['judges'])}, judging blind with the three services shuffled, say the service is a right place for this person (right topic, a provider that serves where they live, or a national service). No pick counts as a miss. Difference against keyword search {sg(fa['diff_vs_bm25']['v'])} points (95% CI {sg(fa['diff_vs_bm25']['lo'], False)} to {sg(fa['diff_vs_bm25']['hi'], False)}). The assistant said nothing fits for {p(A['not_found'])} of questions; median time {A['seconds_median']:.0f} s."}],
  "method": [
   {"h": "What was measured"},
   {"p": f"Each held-out row has a citizen's question, the official Suomi.fi text and 3–6 reference facts listed from that text before any answer was written. For every row, the answers of all {len(S)} systems were shuffled, labelled A, B, C… and judged together by {jn[0]} and, separately, by {jn[1]}. Neither judge saw which system wrote what. They marked which reference facts each answer keeps, listed any claim the official text does not support, and rated directness, Easy Finnish (Selkokeskus guidelines) and language."},
@@ -37,18 +49,33 @@ N = {
     "Adaptive Data (Adaption): each row's official text mapped as context, an Easy Finnish blueprint as brand control, concise length, deduplication.",
     f"Grounding gate: Claude Sonnet 5.5 checks every adapted answer claim by claim against its official text, and lists language errors and sentences that break Easy Finnish rules. Problem answers are rewritten by Claude Sonnet 5.5 from the official text and re-checked, up to three rounds; answers that still contain an unsupported claim are dropped. Of {total_g:,} rows: {gc.get('pass',0):,} passed as written, {gc.get('repaired',0):,} were repaired, {gc.get('dropped',0):,} were dropped."]},
   {"h": "One change after a first look"},
-  {"p": f"A first full run used an earlier gate that repaired answers with gemma-4-31b on Adaption. Judged by {J['opus']} alone, its answers were usable for {p(PREV['systems']['helppo']['m']['usable']['v'])} of rows, below the prompt-only baselines, mostly because repairs copied official wording back in. We saw that on the held-out rows, then compared repair models on a separate 30-row development set, picked Claude Sonnet 5.5, re-ran the whole dataset and the gated baseline with the same new gate, and judged everything again. The metric did not change."},
+  {"p": f"A first full run used an earlier gate that repaired answers with gemma-4-31b on Adaption. Judged by {J['opus']} alone, its answers were usable for {p(PREV['systems']['helppo']['m']['usable']['v'])} of rows, below the prompt-only baselines in that same judging round ({p(PREV['systems']['plain']['m']['usable']['v'])} and {p(PREV['systems']['blueprint']['m']['usable']['v'])}), mostly because repairs copied official wording back in (Easy Finnish {PREV['systems']['helppo']['m']['easy']['v']:.1f}/5). We saw that on the held-out rows, then compared repair models on a separate 30-row development set, picked Claude Sonnet 5.5, re-ran the whole dataset and the gated baseline with the same new gate, and judged everything again. The metric did not change."},
+  {"h": "The live assistant"},
+  {"p": f"The Ask page answers any question about a Finnish public service. All {A['catalogue_services']:,} citizen services in the Suomi.fi snapshot with 300–8,000 characters of text are an Adaption dataset with a retrieval index (dataset {A['dataset_id']}). Each question goes to Adaption's Responses API ({A.get('model', 'deepseek-v4-flash')}) with Adaption's file_search tool on that index: the model searches, picks one service and answers in Easy Finnish from that service's text, with the same blueprint used to build the dataset. Live answers are not passed through the grounding gate."},
+  {"p": f"Measured on the {A['n']} held-out questions (asked in Finnish, never shown to the assistant before): it named a fitting service for {p(fa['assistant']['v'])} (95% CI {p(fa['assistant']['lo'])}–{p(fa['assistant']['hi'])}) and the exact service the question was written from for {p(A['exact']['assistant']['v'])}. Keyword search over the same texts: {p(fa['bm25_stem_top1']['v'])} and {p(A['exact']['baselines']['stem_top1']['v'])}. Script: scripts/eval_assistant.py, judged by scripts/judge_assistant.py."},
+  {"h": "AutoScientist"},
+  *([{"p": F["text"]}] if F else [{"p": "AutoScientist fine-tuned Qwen3.5-4B on the 1,147-row train split; results are in the README."}]),
   {"h": "Adaption's own scores"},
   {"p": f"Adaption's built-in quality score rated the default run {q['v1_default'].get('score_before')} → {q['v1_default'].get('score_after')} and the Easy Finnish run {q['v3_easy_grounded'].get('score_before')} → {q['v3_easy_grounded'].get('score_after')}. We report both as they came. A probe suggests that on datasets with a context column the custom-rubric evaluation does not score the answer alone: a rubric that only checks whether the response is under 130 words gave 1.5 before and 0.67 after on a pilot where 60% and 100% of answers were under 130 words. So the blind judging above is the main evidence."},
   {"h": "Limits"},
   {"ul": ["Questions and reference facts are model-written; the official texts are real. No native-speaker or Easy Language expert has reviewed the rows yet.",
           "All judges are language models. The gate's checker and rewriter (Claude Sonnet) share a model family with one judge (Claude Opus), which may favour its style; the other judge (DeepSeek) is from a different family, 'usable' needs both, and each judge's own results are published.",
-          "The same gate applied to the full-prompt baseline is reported as its own row, so the gate's effect and Adaption's effect can be read apart.",
+          "The same gate applied to the full-prompt baseline is reported as its own row, so the gate's effect and Adaption's effect can be read apart. Which held-out rows each gate dropped is in eval_gate_results.jsonl.",
+          "The live assistant's answers are written on the spot and not checked by the gate or a person; the page says so.",
           "Official texts change; each row records the service id and its last modified date."]},
  ],
  "per_judge": {k: v["m"].get("by_judge") for k, v in S.items()},
 }
+if F: N["finetune"] = F
+N["assistant"] = A
 os.makedirs(out, exist_ok=True)
+# which held-out rows each gate dropped (needed to recompute 'usable' from eval_judgements.jsonl)
+ev_ids = [json.loads(l)["row_id"] for l in open(os.path.join(rel, "eval_judgements.jsonl"))]
+ev_ids = list(dict.fromkeys(ev_ids))
+SY = json.load(open(os.path.join(runs, "sys_final.json")))
+G = {k: {json.loads(l)["row_id"]: json.loads(l).get("gate") for l in open(v["path"])} for k, v in SY.items() if v.get("gated")}
+with open(os.path.join(rel, "eval_gate_results.jsonl"), "w") as f:
+    for rid in ev_ids: f.write(json.dumps({"row_id": rid, **{k: G[k].get(rid) for k in G}}) + "\n")
 json.dump(N, open(os.path.join(out, "numbers.json"), "w"), ensure_ascii=False, indent=1)
 # manifest for the Data page
 def rows_in(fn):
@@ -65,6 +92,7 @@ DESC = {
  "adaption_v1_default.csv": "Raw Adaption output, default settings (ablation).",
  "adaption_v3_easy.csv": "Raw Adaption output, Easy Finnish blueprint + context, before the grounding gate.",
  "eval_judgements.jsonl": "Every blind judgement on the held-out rows, both judges, all systems.",
+ "eval_gate_results.jsonl": "For each held-out row, what the grounding gate did to the Helppo answer and to the full-prompt baseline (pass, repaired, dropped): needed to recompute 'usable'.",
  "numbers.json": "Every number on the Results page.",
 }
 files = []
@@ -88,4 +116,4 @@ man = {"title": "Get the data",
   {"p": "Data: CC0 1.0 (source: Suomi.fi Service Catalogue, CC0, Digital and Population Data Services Agency). Code: MIT."},
  ]}
 json.dump(man, open(os.path.join(out, "manifest.json"), "w"), ensure_ascii=False, indent=1)
-print("ok", p(o["usable"]["v"]), "vs", best, p(b["usable"]["v"]))
+print("ok", p(o["usable"]["v"]), "vs", best, p(b["usable"]["v"]), "facts", p(o["facts"]["v"]), p(b["facts"]["v"]), "assistant fits", p(fa["assistant"]["v"]), "bm25", p(fa["bm25_stem_top1"]["v"]))
