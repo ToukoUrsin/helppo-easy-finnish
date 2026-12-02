@@ -45,7 +45,7 @@ def call(prompt):
         from llm import ask
         return ask(prompt, model="claude-opus-5-5", max_tokens=4000)
     from adaption import Adaption
-    m = {"qwen": "qwen3.5-397b", "gemma": "gemma-4-31b-it"}[judge]
+    m = {"qwen": "qwen3.5-397b", "gemma": "gemma-4-31b-it", "glm": "glm-5.2", "deepseek": "deepseek-v4-flash"}[judge]
     return Adaption().responses.create(model=m, input=prompt).output_text
 def parse(t):
     t = re.sub(r"<think>.*?</think>", "", t or "", flags=re.S)
@@ -57,15 +57,16 @@ def work(rid):
     answers = "\n\n".join(f"[{L}]\n{ans[rid][n]}" for L, n in labels.items())
     facts = "\n".join(f"{i+1}. {f['fi']}" for i, f in enumerate(r["facts"]))
     p = PROMPT.format(q=r["question_fi"], src=r["official_text"], facts=facts, answers=answers)
-    for t in range(4):
+    for t in range(8):
         try:
             j = parse(call(p))
             res = {labels[L]: j[L] for L in labels}
             return {"row_id": rid, "judge": judge, "n_facts": len(r["facts"]), "labels": labels, "scores": res}
         except Exception as e:
-            print("retry", rid, str(e)[:160], flush=True); time.sleep(5 * (t + 1))
+            print("retry", rid, str(e)[:160], flush=True)
+            time.sleep(60 if ("429" in str(e) or "Rate limit" in str(e)) else 5 * (t + 1))
     return None
-with open(out, "a") as f, cf.ThreadPoolExecutor(8) as ex:
+with open(out, "a") as f, cf.ThreadPoolExecutor(int(os.environ.get("WORKERS", "6"))) as ex:
     for k, x in enumerate(ex.map(work, todo)):
         if x: f.write(json.dumps(x, ensure_ascii=False) + "\n"); f.flush()
         if k % 20 == 0: print("judged", k, "/", len(todo), flush=True)

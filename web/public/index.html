@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Helppo: public services in Easy Finnish</title>
+<meta name="description" content="An Easy Finnish (selkosuomi) dataset of Finnish public services, built with Adaption's Adaptive Data from the official Suomi.fi Service Catalogue.">
+<meta name="theme-color" content="#f4f1ea">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='7' fill='%23F5B841'/%3E%3C/svg%3E">
+<link rel="preload" href="/fonts/InterTight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=1">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#/">helppo<i>.</i></a>
+  <nav class="nav" aria-label="Main">
+    <a href="#/" data-v="ex">Examples</a>
+    <a href="#/ask" data-v="ask">Ask</a>
+    <a href="#/results" data-v="results">Results</a>
+    <a href="#/data" data-v="data">Data</a>
+  </nav>
+</header>
+<main>
+  <section class="view" id="v-ex" aria-live="polite">
+    <div class="ex">
+      <div class="ex-left">
+        <p class="cap ex-meta" id="ex-meta">Suomi.fi Service Catalogue</p>
+        <h1 class="ex-q" id="ex-q">A citizen's question about a real Finnish public service</h1>
+        <p class="ex-qen" id="ex-qen">Each row pairs a question, the official text, and an answer in Easy Finnish.</p>
+        <div class="ex-nav">
+          <button class="icon-btn" id="prev" aria-label="Previous example"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <span class="pos" id="pos">… / …</span>
+          <button class="icon-btn" id="next" aria-label="Next example"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+          <button class="text-btn" id="rand">Random</button>
+        </div>
+        <p class="hint">Arrow keys move between examples.</p>
+      </div>
+      <div class="ex-right">
+        <div class="seg" role="group" aria-label="Which text to show">
+          <button id="t-easy" aria-pressed="true">Easy Finnish <span class="n" id="n-easy"></span></button>
+          <button id="t-off" aria-pressed="false">Official text <span class="n" id="n-off"></span></button>
+        </div>
+        <div class="ans" id="ans"><p class="skel">Loading the example…</p></div>
+        <details class="gloss" id="gloss" open><summary><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>In English</summary><div class="en" id="en"></div></details>
+        <div class="facts" id="facts"></div>
+        <p class="src" id="src"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="view narrow" id="v-ask" hidden>
+    <h1 class="h1">Ask about a real service</h1>
+    <p class="lede">Pick one of 1,586 Finnish public services, then ask in Finnish or English. The answer comes in Easy Finnish, written only from that service's official text by a model hosted on Adaption, guided by two rows of this dataset.</p>
+    <div class="field">
+      <label for="svc">Service</label>
+      <input class="input" id="svc" type="search" autocomplete="off" placeholder="Try: Kela, oleskelulupa, Helsinki, library" aria-controls="svc-list">
+      <ul class="results" id="svc-list" role="listbox"></ul>
+      <div id="picked"></div>
+    </div>
+    <div class="field">
+      <label for="q">Your question</label>
+      <textarea class="input" id="q" maxlength="300" rows="3" placeholder="Choose a service first"></textarea>
+      <button class="primary" id="ask" disabled>Ask</button>
+      <p class="err" id="ask-err" role="alert"></p>
+    </div>
+    <div id="ask-out"></div>
+  </section>
+
+  <section class="view" id="v-results" hidden><p class="skel">Loading results…</p></section>
+  <section class="view" id="v-data" hidden><p class="skel">Loading…</p></section>
+</main>
+<footer class="foot">
+  <span>Built by Touko Ursin with AI agents (Claude).</span>
+  <span>Source texts: <a href="https://www.suomi.fi/palvelut" rel="noopener">Suomi.fi Service Catalogue</a>, CC0.</span>
+  <span>Dataset made with <a href="https://adaptionlabs.ai" rel="noopener">Adaption</a> Adaptive Data.</span>
+</footer>
+<script src="/app.js?v=1" defer></script>
+</body>
+</html>

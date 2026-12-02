@@ -8,7 +8,7 @@ c = Adaption()
 src, out, mode = sys.argv[1], sys.argv[2], sys.argv[3]
 model = sys.argv[4] if len(sys.argv) > 4 else "gemma-4-31b-it"
 split = sys.argv[5] if len(sys.argv) > 5 else "eval"
-bp = open(os.path.join(os.path.dirname(__file__), "blueprint.txt")).read()
+bp = open(os.path.join(os.path.dirname(__file__), os.environ.get("BLUEPRINT", "blueprint_v3.txt"))).read()
 rows = [json.loads(l) for l in open(src)]
 rows = [r for r in rows if split == "all" or r["split"] == split]
 done = set()
@@ -28,6 +28,7 @@ def work(r):
             if txt: return {"row_id": r["row_id"], "answer": txt, "model": model, "mode": mode}
         except Exception as e:
             print("retry", r["row_id"], str(e)[:200], flush=True)
+            if "429" in str(e) or "Rate limit" in str(e): time.sleep(60); continue
         time.sleep(3 * (t + 1))
     return None
 with open(out, "a") as f, cf.ThreadPoolExecutor(8) as ex:
