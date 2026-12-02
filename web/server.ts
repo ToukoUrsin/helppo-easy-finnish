@@ -42,6 +42,18 @@ function lookup(service: string, org: string, area?: string) {
   return hit ? { id: hit[0], url: URL0 + hit[0], helppo_row: LIVE.helppo[hit[0]] || null } : { id: null, url: null, helppo_row: null };
 }
 
+// The model forgets the summary rule now and then, so the server names the question's language in the input.
+function qLang(q: string) {
+  const w = q.toLowerCase().match(/\p{L}+/gu) || [];
+  const n = (re: RegExp) => w.filter(x => re.test(x)).length;
+  const sv = n(/^(jag|och|hur|är|att|för|min|mitt|mina|kan|vad|var|när|ansöker|söker|om|det|ett|till|med|behöver|mig|vi|barn|bidrag)$/) + (/å/.test(q) ? 2 : 0);
+  const en = n(/^(the|i|my|how|what|do|does|to|is|in|of|for|can|where|need|and|a|an|get|apply|should|we|our|me|am|have|lost|want)$/);
+  if (sv >= 2 && sv > en) return "sv";
+  if (en >= 2 && !/[äöå]/i.test(q)) return "en";
+  return "fi";
+}
+const LANG_NOTE: Record<string, string> = { en: "\n\n(Kysymys on englanniksi. Kirjoita vastauksen loppuun lyhyt tiivistelmä englanniksi omalle rivilleen, alkaen sanoilla \"In English:\".)", sv: "\n\n(Kysymys on ruotsiksi. Kirjoita vastauksen loppuun lyhyt tiivistelmä ruotsiksi omalle rivilleen, alkaen sanoilla \"På svenska:\".)", fi: "" };
+
 async function ask(q: string) {
   const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 50_000);
   const t0 = Date.now();
@@ -49,7 +61,7 @@ async function ask(q: string) {
     const call = () => fetch("https://api.prod.adaptionlabs.ai/api/v1/responses", {
       method: "POST", signal: ctl.signal,
       headers: { Authorization: "Bearer " + KEY, "Content-Type": "application/json" },
-      body: JSON.stringify({ model: MODEL, instructions: INSTRUCTIONS, input: q, temperature: 0.2, max_output_tokens: 8000, max_tool_calls: 3,
+      body: JSON.stringify({ model: MODEL, instructions: INSTRUCTIONS, input: q + LANG_NOTE[qLang(q)], temperature: 0.2, max_output_tokens: 8000, max_tool_calls: 3,
         tools: [{ type: "file_search", dataset_ids: [CATALOGUE], search_mode: "hybrid" }] }),
     });
     let r = await call();
@@ -105,6 +117,7 @@ Bun.serve({
       }
     }
     if (url.pathname === "/healthz") return new Response("ok");
+    if (/^\/(ask|results|data|e\/r\d{4})\/?$/.test(url.pathname)) return new Response(null, { status: 302, headers: { Location: "/#" + url.pathname.replace(/\/$/, "") } }); // the app routes by hash
     let p = decodeURIComponent(url.pathname);
     if (p.includes("..")) return new Response("Not found", { status: 404 });
     if (p === "/" || !p.includes(".")) p = "/index.html";

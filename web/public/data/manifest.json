@@ -80,10 +80,17 @@
    "desc": "The live-assistant evaluation: for each held-out question, the service the assistant named, the Adaption search-only pick, and both judges' blind fits verdicts."
   },
   {
+   "name": "eval_judgements_earlier_run.jsonl",
+   "path": "/data/release/eval_judgements_earlier_run.jsonl",
+   "rows": 398,
+   "bytes": 521704,
+   "desc": "An earlier full judging run of 7 systems on the same held-out rows (before iteration 3), released to show how much judge scores move between runs."
+  },
+  {
    "name": "numbers.json",
    "path": "/data/release/numbers.json",
    "rows": null,
-   "bytes": 28926,
+   "bytes": 29743,
    "desc": "Every number on the Results page."
   }
  ],
@@ -94,7 +101,7 @@
   {
    "ul": [
     "`question_fi` / `question_en`: a citizen's question (model-written).",
-    "`official_text`: the service description as published in the Suomi.fi Service Catalogue.",
+    "`official_text`: the service description as published in the Suomi.fi Service Catalogue (summary and description joined; in 261 rows the description repeats the summary, kept because it is the exact text every system and judge saw).",
     "`answer_easy_fi`: the Easy Finnish answer (Adaptive Data iteration 3 + grounding gate); `answer_easy_en`: English gloss.",
     "`reference_facts`: the facts a good answer must keep; `source_url`, `service_id`, `organisation`, `area`, `split` (train/eval)."
    ]

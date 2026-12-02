@@ -19,6 +19,18 @@ A = json.load(open(os.path.join(runs, "assistant_metrics.json")))  # live assist
 F = json.load(open(os.path.join(runs, "ft_metrics.json"))) if os.path.exists(os.path.join(runs, "ft_metrics.json")) else None  # AutoScientist model eval
 AS = json.load(open(os.path.join(runs, "autoscientist_final", "summary.json"))) if os.path.exists(os.path.join(runs, "autoscientist_final", "summary.json")) else None
 fa = A["fits"]
+def _er():  # earlier full judging run (7 systems), for the judge-variance note
+    U = lambda s: s["answers_question"] == 2 and s["easy"] >= 4 and not s["unsupported"]
+    L = [json.loads(l) for l in open(os.path.join(rel, "eval_judgements_earlier_run.jsonl"))]
+    by = {}
+    for x in L: by.setdefault(x["row_id"], {})[x["judge"]] = x["scores"]
+    ids = [r for r in by if len(by[r]) == 2]
+    return {"plain": sum(all(U(by[r][j]["plain"]) for j in by[r]) for r in ids) / len(ids), "n_sys": len(L[0]["scores"])}
+ER = _er()
+dup_n = 0
+for l in open(os.path.join(rel, "helppo_easy_finnish.jsonl")):
+    t = json.loads(l)["official_text"]; ps = [x.strip() for x in t.split("\n") if x.strip()]
+    dup_n += len(ps) > 1 and ps[0] in "\n".join(ps[1:])
 so_txt = f", against {p(fa['search_only']['v'])} for Adaption's file search alone" if "search_only" in fa else ""
 N = {
  "generated_at": M["generated_at"], "commit": M["commit"], "n_eval": n,
@@ -64,7 +76,8 @@ N = {
   {"ul": ["Questions and reference facts are model-written; the official texts are real. No native-speaker or Easy Language expert has reviewed the rows yet.",
           "All judges are language models. The gate's checker and rewriter (Claude Sonnet) share a model family with one judge (Claude Opus), which may favour its style; the other judge (DeepSeek) is from a different family, 'usable' needs both, and each judge's own results are published.",
           "The same gate applied to the full-prompt baseline is reported as its own row, so the gate's effect and Adaption's effect can be read apart. Which held-out rows each gate dropped is in eval_gate_results.jsonl.",
-          "The live assistant's answers are written on the spot and not checked by the gate or a person; the page says so.",
+          f"Judge scores move between runs. With the same judge prompt, the same plain-prompt answers were usable {p(ER['plain'])} of the time in an earlier run that showed the judges {ER['n_sys']} systems side by side, and {p(S['plain']['m']['usable']['v'])} in the final run with {len(S)}. A swing that size is close to Helppo's margin over the best baseline; the confidence intervals cover the sample of rows, not judge variance. The earlier run is released as eval_judgements_earlier_run.jsonl.",
+          "The live assistant's answers are written on the spot and not checked by the gate or a person; the page says so. Its answer rules were edited after the evaluation (mention a missing fact only when asked; the server names the question's language so English and Swedish questions get a summary); how it finds the service is unchanged. Phone numbers and email addresses are removed from its catalogue index, so it points to the service's Suomi.fi page for contact details.",
           "The synthetic questions often name the person's town, which makes finding the right local service easier than for real questions. Few rows come from some big national providers (for example Kela), because the sample is stratified by service class, not by how often people need a service.",
           "43 official texts end in '...' because the catalogue's own summary is cut there; answers are written from the text as published.",
           "Gate repairs make answers longer: Helppo answers average {round(o['words']['v'])} words against {round(S['official']['m']['words']['v'])} for the official texts.",
@@ -77,7 +90,7 @@ if F:
     fs_ = F["systems"]
     N["tables"].append({"title": f"AutoScientist: the model fine-tuned on Helppo against its base model ({F['n']} held-out rows)",
       "columns": [c for c in N["columns"] if c["key"] != "words"],
-      "systems": [{"id": "ft_lora", "label": "Qwen3.5-4B + AutoScientist LoRA", "desc": f"Fine-tuned by Adaption AutoScientist on the {F['train_rows']:,}-row train split.", "ours": True, "m": {k: fs_["ft_lora"][k] for k in ("usable", "facts", "unsup", "easy")}},
+      "systems": [{"id": "ft_lora", "label": "Qwen3.5-4B + AutoScientist LoRA", "desc": f"Fine-tuned by Adaption AutoScientist on the {F['train_rows']:,}-row train split of the iteration 2 release.", "ours": True, "m": {k: fs_["ft_lora"][k] for k in ("usable", "facts", "unsup", "easy")}},
                   {"id": "ft_base", "label": "Qwen3.5-4B base", "desc": "The same model and input, no fine-tuning.", "m": {k: fs_["ft_base"][k] for k in ("usable", "facts", "unsup", "easy")}}],
       "note": f"Same blind judging and the same 'usable' definition as the first table, on the first {F['n']} held-out rows (a small sample: 95% CI for the difference in usable {round(F['diff_usable']['lo'] * 100)} to {round(F['diff_usable']['hi'] * 100)} points). Method under AutoScientist below."})
     with open(os.path.join(rel, "autoscientist_eval.jsonl"), "w") as f:
@@ -130,6 +143,7 @@ DESC = {
  "eval_gate_results.jsonl": "For each held-out row, what the grounding gate did to the Helppo answer and to the full-prompt baseline (pass, repaired, dropped): needed to recompute 'usable'.",
  "autoscientist_eval.jsonl": "The AutoScientist evaluation: base and fine-tuned Qwen3.5-4B answers on held-out rows, with both judges' scores.",
  "assistant_eval.jsonl": "The live-assistant evaluation: for each held-out question, the service the assistant named, the Adaption search-only pick, and both judges' blind fits verdicts.",
+ "eval_judgements_earlier_run.jsonl": "An earlier full judging run of 7 systems on the same held-out rows (before iteration 3), released to show how much judge scores move between runs.",
  "numbers.json": "Every number on the Results page.",
 }
 files = []
@@ -142,7 +156,7 @@ man = {"title": "Get the data",
  "files": files,
  "card": [
   {"h": "One row"},
-  {"ul": ["`question_fi` / `question_en`: a citizen's question (model-written).", "`official_text`: the service description as published in the Suomi.fi Service Catalogue.",
+  {"ul": ["`question_fi` / `question_en`: a citizen's question (model-written).", f"`official_text`: the service description as published in the Suomi.fi Service Catalogue (summary and description joined; in {dup_n} rows the description repeats the summary, kept because it is the exact text every system and judge saw).",
           "`answer_easy_fi`: the Easy Finnish answer (Adaptive Data iteration 3 + grounding gate); `answer_easy_en`: English gloss.",
           "`reference_facts`: the facts a good answer must keep; `source_url`, `service_id`, `organisation`, `area`, `split` (train/eval)."]},
   {"h": "Adaption runs"},

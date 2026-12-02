@@ -154,7 +154,7 @@ tr.ours .bar i{background:var(--amber-ink)}
 @media (max-width:480px){
   html{font-size:16px}
   .nav{gap:14px}
-  .nav a{font-size:14px}
+  .nav a{font-size:14px;display:inline-flex;align-items:center;min-height:44px;padding:0 2px}
   .brand{font-size:21px}
   .seg button{padding:0 12px;font-size:14px;gap:6px}
   .hint{display:none}
